@@ -58,10 +58,12 @@ writeFileSync(
   JSON.stringify({ generatedAt: new Date().toISOString(), cssVariables: nativeCssVars, source: "tokens/tokens.json" }, null, 2) + "\n",
 );
 
-// ---- (d) optional copy into the Expo app theme dir -------------------------
-const copyIdx = process.argv.indexOf("--copy-to");
-if (copyIdx !== -1 && process.argv[copyIdx + 1]) {
-  const dest = resolve(process.argv[copyIdx + 1]);
+// ---- (d) optional copies into the Expo app theme dirs ----------------------
+const copyIdxs = process.argv.flatMap((a, i) => (a === "--copy-to" ? [i] : []));
+for (const i of copyIdxs) {
+  const destArg = process.argv[i + 1];
+  if (!destArg) continue;
+  const dest = resolve(process.cwd(), destArg);
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(join(dist, "tokens.native.ts"), dest);
   console.log(`copied tokens.native.ts → ${dest}`);

@@ -1,4 +1,4 @@
-// AUTO-GENERATED from tokens/tokens.json — do not edit. Run: pnpm tokens
+// AUTO-GENERATED from tokens/tokens.json — do not edit. Run: npm run tokens
 export const tokens = {
   "$description": "Single source of truth for the OneClick design system. DTCG-flavored. Consumed by a Style-Dictionary-style emission (src/emit.mjs) into web CSS variables and native TS objects.",
   "color": {
@@ -20,6 +20,16 @@ export const tokens = {
       "success": "#0E9F6E",
       "warning": "#C2410C",
       "danger": "#DC2626"
+    },
+    "showcase": {
+      "$description": "Deliberate showcase palette for the pinned vercel/commerce fork (Tailwind values, light theme). Added 2026-11-14 per the DR-4 deliberate-token contract; not the OneClick product palette. Fork is MIT; values are Tailwind CSS defaults.",
+      "accent": "#2563EB",
+      "ink": "#171717",
+      "muted": "#737373",
+      "line": "#E5E5E5",
+      "subtle": "#D4D4D4",
+      "panel": "#F5F5F5",
+      "bg": "#FAFAFA"
     }
   },
   "spacing": {

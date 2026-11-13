@@ -16,7 +16,7 @@
     "demo": "npm run build && npm run ocex -- run --project apps/fixture-web",
     "dev:mobile": "npm run start --workspace @oneclick/mobile",
     "dev:web": "npm run dev --workspace @oneclick/web-shell",
-    "tokens": "npm run build --workspace @oneclick/design-tokens",
+    "tokens": "npm run build --workspace @oneclick/design-tokens && node packages/design-tokens/src/emit.mjs --copy-to apps/mobile/src/theme/tokens.native.ts --copy-to showcase/commerce-native/src/theme/tokens.native.ts",
     "showcase:web": "cd showcase/commerce-web && npx --yes pnpm@9 install --frozen-lockfile && npx --yes pnpm@9 run build",
     "showcase:web:dev": "cd showcase/commerce-web && npx --yes pnpm@9 install --frozen-lockfile && npx --yes pnpm@9 run dev"
   },

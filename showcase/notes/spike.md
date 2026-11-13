@@ -28,3 +28,12 @@ Note on `/`: verdict NATIVE is provisional by the same rule — the homepage rea
 ## Decision (2026-11-14, honest constraint)
 
 The showcase migration runtime work — static-catalog rewire, 4-route RSC→client extraction, native build — is real multi-hour work and is NOT done yet. The fixture-web pipeline proof (all green, tests 37/37) is ready today; the commerce proof awaits the extraction sessions. Every number above comes from `ocex analyze` on this branch.
+
+## The 4 scoped migration units + per-route extraction risk (2026-11-14, task 4.1 verify)
+
+1. **Catalog grid** — `app/page.tsx` + `components/grid/*` + `three-items.tsx`. RSC async fetch → client; data via STATIC_CATALOG seam (done). `next/image fill` + `object-contain` → `expo-image contentFit="contain"`; embla carousel → snap ScrollView; CSS grid → RN flexbox; token-map spacing/radius. Extraction risk: **MEDIUM** — no server actions; layout math only.
+2. **Product detail** — `app/product/[handle]/page.tsx`. async RSC + `generateMetadata` (drops — no RN analog) + JSON-LD `dangerouslySetInnerHTML` (drops — web-only) + `Prose` HTML description (native: plain `description` text) + VariantSelector `searchParams`/router (URL state → local `useState`). Extraction risk: **HIGH** — three web-only idioms to remove; variant→URL wiring rewritten to state.
+3. **Cart** — `components/cart/*` (context, modal, actions, open-cart). Server actions (`addItem`/`redirectToCheckout`) + cookies + Shopify cart API → in-memory reducer context (no network); headlessui `Dialog`/`Transition` → RN `/cart` screen + header badge; `useOptimistic` → plain reducer; checkout handoff (`redirectToCheckout` → external URL) → `/checkout` stub screen. Extraction risk: **HIGH** — the state machine is rewritten, not ported.
+4. **Checkout-stub** — does not exist upstream (Shopify-hosted checkout). New native screen, explicitly labeled non-functional; no web-only code to extract. Extraction risk: **LOW**.
+
+Escalation expectations recorded up front: `next/*` imports (E_WEBONLY_IMPORT) are hand-resolved to expo-router/expo-image — recorded as human decisions in audit-summary.md, never auto-resolved. Grid/radius off-grid values: none authored (native styles snap to tokens). `document.cookie` welcome-toast: DROP (documented, cosmetic).

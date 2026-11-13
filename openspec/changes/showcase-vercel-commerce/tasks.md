@@ -22,7 +22,7 @@
 
 ## Task 4 — The migration — proof, not theater
 
-- [ ] 4.1 Spike: run `ocex analyze` on the pinned commerce fork; record raw matrix + top 10 extraction issues in `showcase/notes/spike.md` (not committed evidence — working notes). Verify: file exists and names the 4 routes to migrate with per-route extraction risk.
+- [x] 4.1 Spike: run `ocex analyze` on the pinned commerce fork; record raw matrix + top 10 extraction issues in `showcase/notes/spike.md` (not committed evidence — working notes). Verify: file exists and names the 4 routes to migrate with per-route extraction risk.
 - [ ] 4.2 Extract catalog grid route to client components + token-mapped styles; transform via pipeline; verify: route passes `verify` for the NATIVE path or escalations are listed with human decisions recorded.
 - [ ] 4.3 Same for product detail, cart, checkout-stub: one route at a time, each through `ocex run`; escalations signed by hand (12px/16px-type calls never auto-resolved). Verify: each route's ledger entries end in `verified`/`healed→verified`/`escalated` with notes — nothing silently green.
 - [ ] 4.4 Build `showcase/commerce-native` (Expo Router, static `catalog.json`, cart context, checkout stub clearly labeled); run pipeline verification over both sides; verify: `expo export --platform web` from the native app succeeds and `ocex verify` exits 0 for migrated routes.

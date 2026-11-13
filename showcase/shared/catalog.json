@@ -1,0 +1,100 @@
+{
+  "note": "Static catalog snapshot for the OneClick Expo showcase pair (showcase/commerce-web and showcase/commerce-native). Authored by OneClick Expo to the upstream `Product` type shape; upstream vercel/commerce is Shopify-Storefront-backed and ships no authentic sample env, so prices and products here are fictional demo data, images are Unsplash (permissive license), IDs are deterministic (prod_001..prod_006). Not upstream data.",
+  "currency": "USD",
+  "products": [
+    {
+      "id": "prod_001",
+      "handle": "halo-headphones-carbon",
+      "availableForSale": true,
+      "title": "Halo Headphones — Carbon",
+      "description": "Over-ear wireless headphones with a machined carbon shell, 42-hour battery, and a closed-back soundstage tuned for quiet concentration.",
+      "descriptionHtml": "<p>Over-ear wireless headphones with a machined carbon shell, 42-hour battery, and a closed-back soundstage tuned for quiet concentration.</p>",
+      "options": [{ "id": "opt_color_prod_001", "name": "Color", "values": ["Carbon"] }],
+      "priceRange": { "minVariantPrice": { "amount": "249.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "249.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&q=80", "altText": "Halo over-ear headphones, carbon", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&q=80", "altText": "Halo over-ear headphones, carbon", "width": 1200, "height": 800 }],
+      "variants": [{ "id": "var_001_carbon", "title": "Carbon", "availableForSale": true, "selectedOptions": [{ "name": "Color", "value": "Carbon" }], "price": { "amount": "249.00", "currencyCode": "USD" } }],
+      "tags": ["audio", "wireless"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    },
+    {
+      "id": "prod_002",
+      "handle": "atlas-field-watch",
+      "availableForSale": true,
+      "title": "Atlas Field Watch",
+      "description": "A 38mm brushed-steel field watch with a brushed automatic movement, 100m rating, and a leather strap that ages honestly.",
+      "descriptionHtml": "<p>A 38mm brushed-steel field watch with a brushed automatic movement, 100m rating, and a leather strap that ages honestly.</p>",
+      "options": [{ "id": "opt_strap_prod_002", "name": "Strap", "values": ["Tan leather"] }],
+      "priceRange": { "minVariantPrice": { "amount": "320.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "320.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=80", "altText": "Atlas field watch with leather strap", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=80", "altText": "Atlas field watch with leather strap", "width": 1200, "height": 800 }],
+      "variants": [{ "id": "var_002_tan", "title": "Tan leather", "availableForSale": true, "selectedOptions": [{ "name": "Strap", "value": "Tan leather" }], "price": { "amount": "320.00", "currencyCode": "USD" } }],
+      "tags": ["watch", "field"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    },
+    {
+      "id": "prod_003",
+      "handle": "pulse-smartwatch",
+      "availableForSale": true,
+      "title": "Pulse Smartwatch — Slate",
+      "description": "A 46mm smartwatch with dual-frequency GPS, multi-day battery, titanium case, and training readiness built for people who actually train.",
+      "descriptionHtml": "<p>A 46mm smartwatch with dual-frequency GPS, multi-day battery, titanium case, and training readiness built for people who actually train.</p>",
+      "options": [{ "id": "opt_size_prod_003", "name": "Size", "values": ["46mm"] }],
+      "priceRange": { "minVariantPrice": { "amount": "399.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "399.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=1200&q=80", "altText": "Pulse smartwatch, slate titanium case", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=1200&q=80", "altText": "Pulse smartwatch, slate titanium case", "width": 1200, "height": 800 }],
+      "variants": [{ "id": "var_003_46", "title": "46mm", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "46mm" }], "price": { "amount": "399.00", "currencyCode": "USD" } }],
+      "tags": ["watch", "smart", "gps"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    },
+    {
+      "id": "prod_004",
+      "handle": "stride-runner-bone",
+      "availableForSale": true,
+      "title": "Stride Runner — Bone",
+      "description": "A neutral road runner with a nitrogen-infused midsole, 8mm drop, and an engineered-mesh upper that disappears on the second mile.",
+      "descriptionHtml": "<p>A neutral road runner with a nitrogen-infused midsole, 8mm drop, and an engineered-mesh upper that disappears on the second mile.</p>",
+      "options": [{ "id": "opt_size_prod_004", "name": "Size", "values": ["US 9", "US 10", "US 11"] }],
+      "priceRange": { "minVariantPrice": { "amount": "150.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "150.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1560343090-f0409b154c2e?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1560343090-f0409b154c2e?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 }],
+      "variants": [
+        { "id": "var_004_9", "title": "US 9", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "US 9" }], "price": { "amount": "150.00", "currencyCode": "USD" } },
+        { "id": "var_004_10", "title": "US 10", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "US 10" }], "price": { "amount": "150.00", "currencyCode": "USD" } },
+        { "id": "var_004_11", "title": "US 11", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "US 11" }], "price": { "amount": "150.00", "currencyCode": "USD" } }
+      ],
+      "tags": ["running", "shoe"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    },
+    {
+      "id": "prod_005",
+      "handle": "field-duffel-cognac",
+      "availableForSale": true,
+      "title": "Field Duffel — Cognac",
+      "description": "A 40L full-grain leather duffel with a brass tread plate, boot-to-beach to camera-trip versatility, and a lifetime carry guarantee.",
+      "descriptionHtml": "<p>A 40L full-grain leather duffel with a brass tread plate, boot-to-beach to camera-trip versatility, and a lifetime carry guarantee.</p>",
+      "options": [{ "id": "opt_size_prod_005", "name": "Size", "values": ["40L"] }],
+      "priceRange": { "minVariantPrice": { "amount": "450.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "450.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&q=80", "altText": "Field duffel in cognac leather", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&q=80", "altText": "Field duffel in cognac leather", "width": 1200, "height": 800 }],
+      "variants": [{ "id": "var_005_40", "title": "40L", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "40L" }], "price": { "amount": "450.00", "currencyCode": "USD" } }],
+      "tags": ["travel", "leather", "duffel"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    },
+    {
+      "id": "prod_006",
+      "handle": "studio-monitor-speakers",
+      "availableForSale": false,
+      "title": "Duo Studio Monitors — Pair",
+      "description": "Nearfield 5-inch studio monitors with aramid woofers, room-compensation DSP, and a balanced 6.35mm input. Sold as a pair; backordered.",
+      "descriptionHtml": "<p>Nearfield 5-inch studio monitors with aramid woofers, room-compensation DSP, and a balanced 6.35mm input. Sold as a pair; backordered.</p>",
+      "options": [{ "id": "opt_finish_prod_006", "name": "Finish", "values": ["Matte black"] }],
+      "priceRange": { "minVariantPrice": { "amount": "680.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "680.00", "currencyCode": "USD" } },
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&q=80", "altText": "Duo studio monitors, matte black, pair", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&q=80", "altText": "Duo studio monitors, matte black, pair", "width": 1200, "height": 800 }],
+      "variants": [{ "id": "var_006_black", "title": "Matte black", "availableForSale": false, "selectedOptions": [{ "name": "Finish", "value": "Matte black" }], "price": { "amount": "680.00", "currencyCode": "USD" } }],
+      "tags": ["audio", "studio", "backordered"],
+      "updatedAt": "2026-11-13T00:00:00Z"
+    }
+  ]
+}

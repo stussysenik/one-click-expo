@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "app": { "name": "Field Notes", "scheme": "field-notes" },
+  "screens": [
+    {
+      "kind": "screen", "name": "Jobs", "route": "/",
+      "children": [
+        { "kind": "text", "value": "Today's jobs", "variant": "title" },
+        { "kind": "stack", "direction": "vertical", "gap": "2", "children": [
+          { "kind": "stack", "direction": "horizontal", "gap": "3", "align": "center", "children": [
+            { "kind": "text", "value": "INV-2041 — Maersk Freight", "variant": "body" },
+            { "kind": "button", "label": "Open", "intent": "primary", "action": { "type": "navigate", "route": "/note" } }
+          ]}
+        ]}
+      ]
+    },
+    {
+      "kind": "screen", "name": "Note", "route": "/note",
+      "children": [
+        { "kind": "text", "value": "Site note", "variant": "title" },
+        { "kind": "input", "name": "note_body", "label": "What happened on site", "type": "text" },
+        { "kind": "button", "label": "Sign off", "intent": "primary", "action": { "type": "submit", "form": "note" } }
+      ]
+    }
+  ]
+}

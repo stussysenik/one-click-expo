@@ -1,0 +1,24 @@
+{
+  "name": "@oneclick/emitter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IR → a complete, compilable Expo Router app tree. Deterministic: same document, byte-identical output. No heuristics — projection, not interpretation.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ocex-emit": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@oneclick/ir": "*"
+  }
+}

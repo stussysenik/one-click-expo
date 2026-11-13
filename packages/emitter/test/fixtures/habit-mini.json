@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "app": { "name": "Habit Mini", "scheme": "habit-mini" },
+  "screens": [
+    {
+      "kind": "screen", "name": "Overview", "route": "/",
+      "children": [
+        { "kind": "text", "value": "This week", "variant": "title" },
+        { "kind": "stack", "direction": "vertical", "gap": "3", "children": [
+          { "kind": "button", "label": "Today's routines", "intent": "primary", "action": { "type": "navigate", "route": "/today" } },
+          { "kind": "button", "label": "History", "intent": "secondary", "action": { "type": "navigate", "route": "/history" } }
+        ]}
+      ]
+    },
+    {
+      "kind": "screen", "name": "Today", "route": "/today",
+      "children": [
+        { "kind": "text", "value": "Today", "variant": "title" },
+        { "kind": "text", "value": "4 of 6 routines complete", "variant": "caption", "color": { "group": "ink", "shade": "600" } },
+        { "kind": "button", "label": "Done", "intent": "primary", "action": { "type": "custom", "id": "mark_routine" } }
+      ]
+    }
+  ]
+}

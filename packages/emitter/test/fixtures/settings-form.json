@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "app": { "name": "Settings Form", "scheme": "settings-form" },
+  "screens": [
+    {
+      "kind": "screen", "name": "Settings", "route": "/",
+      "children": [
+        { "kind": "text", "value": "Settings", "variant": "title" },
+        { "kind": "input", "name": "display_name", "label": "Display name", "type": "text", "required": true },
+        { "kind": "input", "name": "work_email", "label": "Work email", "type": "email" },
+        { "kind": "input", "name": "monthly_budget", "label": "Monthly budget", "type": "number" },
+        { "kind": "button", "label": "Save", "intent": "primary", "action": { "type": "submit", "form": "settings" } },
+        { "kind": "button", "label": "Reset to defaults", "intent": "destructive", "action": { "type": "custom", "id": "reset_defaults" } }
+      ]
+    }
+  ]
+}

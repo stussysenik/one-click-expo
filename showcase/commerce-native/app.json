@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "OneClick Commerce",
+    "slug": "oneclick-commerce-showcase",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "oneclickcommerce",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.oneclick.commerce"
+    },
+    "android": {
+      "package": "app.oneclick.commerce"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

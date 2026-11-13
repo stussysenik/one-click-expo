@@ -2,7 +2,7 @@
   "name": "one-click-expo",
   "version": "0.1.0",
   "private": true,
-  "description": "One-Click Expo — fidelity migration pipeline: web app → native Expo app, 1:1 design-system parity, audit-backed.",
+  "description": "One-Click Expo \u2014 fidelity migration pipeline: web app \u2192 native Expo app, 1:1 design-system parity, audit-backed.",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -27,6 +27,7 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "showcase/commerce-native"
   ]
 }

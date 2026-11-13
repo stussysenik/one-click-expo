@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (npm workspaces, hoisted)
+        run: npm ci --no-audit --no-fund
+
+      - name: Build (tokens → pipeline → web apps)
+        run: npm run build
+
+      - name: Unit tests (tokens + pipeline)
+        run: npm test
+
+      - name: Typecheck (all workspaces, incl. Expo app)
+        run: npm run typecheck
+
+      - name: Pipeline gate — fixture must surface the known escalations
+        run: |
+          npm run ocex -- run --project apps/fixture-web; code=$?
+          echo "ocex exit=$code (expected 1 — unresolvable by deterministic transform)"
+          test "$code" -eq 1
+          grep -q "E_WEB_API" apps/fixture-web/.ocex/audit-report.md
+          grep -q "escalat" apps/fixture-web/.ocex/audit-report.md
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fidelity-audit-report
+          path: apps/fixture-web/.ocex/audit-report.md
+          retention-days: 30
+
+  eas-preview:
+    # Manual trigger only — requires EXPO_TOKEN secret (expo.dev access token).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: EAS Build (preview profile, iOS + Android)
+        working-directory: apps/mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli build --platform all --profile preview --non-interactive

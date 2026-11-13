@@ -1,0 +1,30 @@
+{
+  "name": "one-click-expo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-Click Expo — fidelity migration pipeline: web app → native Expo app, 1:1 design-system parity, audit-backed.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "ocex": "node packages/pipeline/dist/cli.js",
+    "demo": "npm run build && npm run ocex -- run --project apps/fixture-web",
+    "dev:mobile": "npm run start --workspace @oneclick/mobile",
+    "dev:web": "npm run dev --workspace @oneclick/web-shell",
+    "tokens": "npm run build --workspace @oneclick/design-tokens"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "^2.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.3"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
+}

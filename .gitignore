@@ -1,0 +1,25 @@
+# deps
+node_modules/
+
+# builds
+dist/
+.expo/
+.expo-shared/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# pipeline output (generated — regenerate with `npm run demo`)
+.ocex/
+apps/fixture-web/.ocex/
+
+# os
+.DS_Store
+*.log
+
+# expo export scratch
+dist-test/
+apps/*/.ocex/

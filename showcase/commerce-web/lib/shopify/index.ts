@@ -646,6 +646,27 @@ export async function getProducts({
   cacheTag(TAGS.products);
   cacheLife("days");
 
+  if (process.env.STATIC_CATALOG === "1") {
+    let items = staticCatalog.products.map(
+      (p) => ({ ...p, seo: { title: p.title, description: p.description } }) as Product
+    );
+    if (query) {
+      const needle = String(query).toLowerCase();
+      items = items.filter((p) =>
+        [p.title, p.description, p.handle, ...(p.tags ?? [])].join(" ").toLowerCase().includes(needle)
+      );
+    }
+    if (sortKey === "PRICE") {
+      items = [...items].sort(
+        (a, b) =>
+          Number(a.priceRange.minVariantPrice.amount) - Number(b.priceRange.minVariantPrice.amount)
+      );
+    } else if (sortKey === "TITLE") {
+      items = [...items].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return reverse ? items.reverse() : items;
+  }
+
   const res = await shopifyFetch<ShopifyProductsOperation>({
     query: getProductsQuery,
     variables: {

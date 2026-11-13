@@ -17,6 +17,7 @@ import { heal, rearm } from "./heal.js";
 import { runPipeline } from "./machine.js";
 import { loadLedger, saveLedger, ledgerSummary } from "./ledger.js";
 import { writeReport } from "./report.js";
+import { writeHostManifest } from "./host.js";
 import { generateReceipt } from "./report/receipt.js";
 import type { AnalysisReport, ConversionPlan, VerificationResult } from "./types.js";
 
@@ -51,7 +52,7 @@ COMMANDS
   transform        Stage 4 — deterministic web→native AST transforms
   verify [path]    Stage 5 — fidelity gate (default: <project>/.ocex/out)
   heal             Stage 6 — apply provably-safe fixes, escalate the rest
-  run              Full pipeline: analyze→plan→extract→transform→verify→heal→report
+  run              Full pipeline: analyze→plan→extract→transform→verify→heal→report  (--host <dir>: also write <dir>/jobs/<id>/host.json)
   status           Show the per-artifact state machine (the ledger)
   report           Regenerate and print .ocex/audit-report.md (--pdf writes .ocex/audit-receipt.pdf via system browser; --out sets the target)
   rearm <file>     Human re-arm of an escalated artifact after root-cause fix
@@ -78,6 +79,7 @@ const { values, positionals } = parseArgs({
     "fail-on": { type: "string" },
     pdf: { type: "boolean", default: false },
     out: { type: "string" },
+    host: { type: "string" },
   },
   allowPositionals: true,
 });
@@ -162,6 +164,7 @@ try {
 
     case "run": {
       const summary = runPipeline(projectRoot, { maxAttempts });
+      const hostResult = values.host ? writeHostManifest(resolve(values.host), projectRoot, summary) : null;
       out(json, {
         ok: summary.ok,
         overallScore: summary.plan.overallScore,
@@ -169,6 +172,7 @@ try {
         ledger: summary.ledger,
         escalated: summary.escalated,
         reportPath: summary.reportPath,
+        ...(hostResult ? { hostManifest: hostResult.path } : {}),
       }, () => {
         const v = summary.verification;
         process.stdout.write(`${c.bold("one-click-expo run")}\n`);
@@ -182,6 +186,7 @@ try {
         }
         process.stdout.write(`${summary.ok ? c.green("GATE: PASS") : c.red("GATE: FAIL — see audit report")}\n`);
         process.stdout.write(`report → ${summary.reportPath}\n`);
+        if (hostResult) process.stdout.write(`${c.bold("host manifest")} → ${hostResult.path}\n`);
       });
       process.exit(summary.ok ? 0 : 1);
     }

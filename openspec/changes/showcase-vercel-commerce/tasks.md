@@ -8,10 +8,10 @@
 
 ## Task 2 — Capability matrix — `analyze` stage (`capability-matrix` spec)
 
-- [ ] 2.1 Add `CapabilityMatrix` type + classifier module in `packages/pipeline/src/analysis/matrix.ts`; unit tests for verdict mapping (storage→RECIPE, payments→BLOCKED, native-pure route→NATIVE, SSR route→BLOCKED). Verify: `npm test -w packages/pipeline` green including the new matrix suite (≥8 cases).
-- [ ] 2.2 Emit matrix from `analyze` into findings + `--host` manifest `matrix: true` path (default off; hosted path opts in); verify: fixture run against `apps/fixture-web` prints a matrix section in `.ocex/audit-report.md` listing ≥4 verdicts and matching codes appear in the fixture's JSON output.
-- [ ] 2.3 Round-trip check: human-readable matrix section matches structured findings field-for-field; add a test that parses the rendered section and asserts equality against the structured object. Verify: test fails if a verdict drifts between formats.
-- [ ] 2.4 Add `docs/matrix.md` (operator doc: verdict definitions, codes, how to override with a documented decision in the ledger). Verify: doc commands run as written on this machine.
+- [x] 2.1 Add `CapabilityMatrix` type + classifier module in `packages/pipeline/src/analysis/matrix.ts`; unit tests for verdict mapping (storage→RECIPE, payments→BLOCKED, native-pure route→NATIVE, SSR route→BLOCKED). Verify: `npm test -w packages/pipeline` green including the new matrix suite (≥8 cases).
+- [x] 2.2 Emit matrix from `analyze` into findings + `--host` manifest `matrix: true` path (default off; hosted path opts in); verify: fixture run against `apps/fixture-web` prints a matrix section in `.ocex/audit-report.md` listing ≥4 verdicts and matching codes appear in the fixture's JSON output.
+- [x] 2.3 Round-trip check: human-readable matrix section matches structured findings field-for-field; add a test that parses the rendered section and asserts equality against the structured object. Verify: test fails if a verdict drifts between formats.
+- [x] 2.4 Add `docs/matrix.md` (operator doc: verdict definitions, codes, how to override with a documented decision in the ledger). Verify: doc commands run as written on this machine.
 
 ## Task 3 — Receipt generator — `report --pdf` (`receipt-pdf` spec)
 

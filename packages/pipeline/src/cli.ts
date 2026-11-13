@@ -8,6 +8,7 @@ import { parseArgs } from "node:util";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { analyze } from "./analyze.js";
+import { buildCapabilityMatrix } from "./analysis/matrix.js";
 import { extractTokens } from "./extract-tokens.js";
 import { plan } from "./plan.js";
 import { transformProject } from "./transform.js";
@@ -97,7 +98,17 @@ try {
 
     case "analyze": {
       const report = analyze(projectRoot);
-      out(json, report, () => printAnalysis(report));
+      const matrix = buildCapabilityMatrix(projectRoot, report);
+      report.matrix = matrix;
+      if (existsSync(projectRoot)) {
+        mkdirSync(join(projectRoot, ".ocex"), { recursive: true });
+        writeFileSync(join(projectRoot, ".ocex", "matrix.json"), JSON.stringify(matrix, null, 2) + "\n");
+      }
+      out(json, report, () => {
+        printAnalysis(report);
+        const s = matrix.summary;
+        process.stdout.write(`${c.bold("matrix")} — routes: ${s.NATIVE} NATIVE / ${s.DOM_QUARANTINE} DOM_QUARANTINE / ${s.BLOCKED} BLOCKED · capabilities: ${matrix.capabilities.map((e) => `${e.capability}=${e.verdict}`).join(", ") || "none"}\n`);
+      });
       break;
     }
 

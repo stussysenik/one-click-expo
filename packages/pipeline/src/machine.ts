@@ -6,6 +6,7 @@
 import { join } from "node:path";
 import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { analyze } from "./analyze.js";
+import { buildCapabilityMatrix } from "./analysis/matrix.js";
 import { extractTokens } from "./extract-tokens.js";
 import { plan } from "./plan.js";
 import { transformProject } from "./transform.js";
@@ -39,7 +40,10 @@ export function runPipeline(projectRoot: string, opts: { maxAttempts?: number } 
 
   // ---- stage 1: analyze ----
   const analysis = analyze(projectRoot);
+  const matrix = buildCapabilityMatrix(projectRoot, analysis);
+  analysis.matrix = matrix;
   writeJson(projectRoot, "analysis.json", analysis);
+  writeJson(projectRoot, "matrix.json", matrix);
   for (const file of analysis.reachableComponents.concat(analysis.componentFiles.map((c) => c.path))) {
     const rec = ledger.artifacts[file];
     if (!rec || rec.state === "pending") transition(ledger, file, "analyzed");

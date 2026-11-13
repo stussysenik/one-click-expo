@@ -4,6 +4,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { renderMatrixSection } from "./analysis/matrix.js";
 import type { AnalysisReport, ConversionPlan, Ledger, VerificationResult } from "./types.js";
 
 export function writeReport(
@@ -40,6 +41,13 @@ export function writeReport(
     push(`### \`${s.route}\` deductions`);
     for (const d of s.deductions) push(`- −${d.points} · ${d.reason}`);
     for (const n of s.notes) push(`- note: ${n}`);
+    push();
+  }
+
+  if (analysis.matrix) {
+    push("## 1.5 · Capability matrix (what the gate can prove)");
+    push();
+    push(renderMatrixSection(analysis.matrix));
     push();
   }
 

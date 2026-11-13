@@ -73,6 +73,8 @@ export interface AnalysisReport {
   componentFiles: Array<{ path: string; loc: number; componentName: string | null; approxProps: number }>;
   stateLibraries: Array<{ library: string; files: string[] }>;
   webOnlyApis: Array<{ file: string; api: string; count: number }>;
+  /** Capability matrix (Stage 1.5) — additive; absent in legacy JSON consumers. */
+  matrix?: import("./analysis/matrix.js").CapabilityMatrix;
 }
 
 export interface PlanScreen {

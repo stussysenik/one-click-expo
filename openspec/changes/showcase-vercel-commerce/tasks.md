@@ -32,7 +32,7 @@
 
 - [ ] 5.1 EAS `preview` profile: extend `eas.json` (or stub pending user `eas init`); produce device-installable build + QR screenshot set (web-vs-native side by side, 3 screens). Verify: artifact exists or the blocker is recorded as a tracked issue naming exactly what the user must run.
 - [ ] 5.2 Showcase static page (`showcase/index.html`): loop video (web scroll → native swipe), receipt embed, MIT attribution + pins; verify: page opens locally, video plays, every number on it is grep-able in the committed audit summary.
-- [ ] 5.3 Publish step documented (`docs/showcase-publish.md`: subtree-split commands to the public pair, checklist with license verification); verify: dry-run subtree split resolves on a scratch branch.
+- [x] 5.3 Publish step documented (`docs/showcase-publish.md`: subtree-split commands to the public pair, checklist with license verification); verify: dry-run subtree split resolves on a scratch branch.
 
 ## Workflow follow-up
 

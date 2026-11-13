@@ -61,6 +61,7 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
 
 - [x] Tasks 4.1–4.5 landed (spike → extraction → native app → audit-summary); commit trail on `feat/showcase-vercel-commerce`
 - [x] `showcase/commerce-native/eas.json` — preview profile (internal distribution, APK on Android, iOS internal)
+- [ ] **5.2 device capture blocker:** showcase page + video shipped honestly, but the right-hand clip is the native app exported to web (react-native-web), not an on-device swipe — the iOS build exceeded disk headroom (2.1 GB free; `pod install` failed ENOSPC; iOS 26.5 platform not installed). Tick 5.2 only after the right half is re-recorded on a device/simulator and `showcase/media/parity-loop.mp4` + `parity-loop.jpg` are swapped. Page + poster + ledger then stay unchanged.
 - [ ] **BLOCKED (user action, `eas init` + first build):** native preview build on a physical device + QR/side-by-side screenshot set not produced. To unblock, the owner runs, in `showcase/commerce-native/`:
   1. `npx --yes eas-cli init --account senik456` (creates the EAS project, writes `extra.eas.projectId`)
   2. `npx --yes eas-cli build --platform android --profile preview` (free; APK installable directly) and/or

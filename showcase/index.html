@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OneClick Expo — a real web store became a native Expo app</title>
+<meta name="description" content="Watch a pinned, MIT-licensed vercel/commerce fork become a native Expo app — and read the audit receipt that proves it. Migration proof for the OneClick Expo audit." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'><path fill='%23171717' d='M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z'/><path fill='%23171717' d='M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z'/></svg>" />
+<style>
+  :root {
+    --ink: #171717;
+    --muted: #737373;
+    --line: #e5e5e5;
+    --panel: #f5f5f5;
+    --bg: #fafafa;
+    --accent: #2563eb;
+    --surface: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.site {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; border-bottom: 1px solid var(--line);
+  }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .18em; font-size: 12px; text-transform: uppercase; }
+  .wordmark svg { width: 18px; height: 15px; }
+  .pin { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pin a { color: inherit; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; padding: 72px 0 56px; }
+  h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; margin: 0 0 18px; font-weight: 650; letter-spacing: -0.02em; }
+  h1 .accent { color: var(--accent); }
+  .lede { font-size: 18px; line-height: 1.5; color: var(--ink); margin: 0 0 28px; max-width: 34ch; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; border-radius: 999px; padding: 12px 22px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .facts li { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+  .facts b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9ch; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; line-height: 1.2; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+  .loop { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+  .loop video { width: 100%; aspect-ratio: 16 / 5; border-radius: 12px; background: #0f0d1a; display: block; object-fit: cover; }
+  .legend { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .provenance { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 14px 2px 0; max-width: 90ch; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .numbers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .n { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; }
+  .n b { display: block; font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .n span { display: block; margin-top: 6px; font-size: 11px; line-height: 1.45; color: var(--muted); }
+
+  .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  ul.plain { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; line-height: 1.7; }
+  ul.plain li::marker { color: var(--accent); }
+
+  .receipt-wrap { display: grid; grid-template-columns: 460px 1fr; gap: 32px; align-items: start; }
+  .receipt-wrap object { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .receipt-copy p { font-size: 15px; line-height: 1.65; }
+  .receipt-copy code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--panel); border-radius: 6px; padding: 1px 6px; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer.site a { color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 0 40px; }
+    .numbers { grid-template-columns: repeat(2, 1fr); }
+    .scope { grid-template-columns: 1fr; }
+    .receipt-wrap { grid-template-columns: 1fr; }
+    .receipt-wrap object { height: 420px; }
+    .loop video { aspect-ratio: auto; height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .loop video { display: none; } .legend::after { content: "(video hidden — reduced motion)"; } }
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap" style="display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;">
+  <div class="wordmark"><svg viewBox="0 0 32 28" aria-hidden="true"><path fill="#171717" d="M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z"/><path fill="#171717" d="M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z"/></svg><span>OneClick&nbsp;Expo</span></div>
+  <div class="pin">vercel/commerce @ f7521d5 · MIT</div>
+</div></header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="kicker">Audit-backed web → Expo, shown not told</p>
+      <h1>A real web store became a native Expo app —<br><span class="accent">and the receipt says why.</span></h1>
+      <p class="lede">We migrated a pinned, MIT-licensed <em>vercel/commerce</em> fork into an Expo app, through the same fidelity gate we sell in the audit — every verdict automated, every judgment human-signed.</p>
+      <div class="cta">
+        <a class="btn primary" href="./media/audit-receipt.pdf">Read the receipt (PDF)</a>
+        <a class="btn ghost" href="#proof">The numbers</a>
+      </div>
+    </div>
+    <ul class="facts" aria-label="At a glance">
+      <li><b>94/100</b> web fork under the gate (raw code, RSC, Shopify seams)</li>
+      <li><b>100/100</b> native app through the same gate — 0 errors, 0 warnings</li>
+      <li><b>4 routes</b> migrated: grid, product, cart, checkout (stub, labeled)</li>
+      <li><b>17 decisions</b> human-signed, dated, never auto-resolved</li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="effect">
+    <p class="kicker">The effect</p>
+    <h2 id="effect">Same flow, both surfaces, twenty-four seconds</h2>
+    <div class="loop">
+      <video src="./media/parity-loop.mp4" poster="./media/parity-loop.jpg" autoplay loop muted playsinline preload="metadata"
+             aria-label="Side-by-side recording: the web fork on the left and the native Expo app on the right — home, product page, add to cart, cart with one item"></video>
+      <div class="legend"><span>Before — web fork</span><span>After — native Expo</span></div>
+    </div>
+    <p class="provenance">
+      Recording provenance (2026-11-14): two real screen recordings in Chrome — left: the fork (<code>STATIC_CATALOG=1 npx next start</code>), right: the native app exported to web (<code>npx expo export --platform web</code>, same code that runs in Expo Go). Composited with ffmpeg. Device-capture on iOS is pending — the iOS build exceeded this machine’s disk headroom (2.1&nbsp;GB free at capture time); it is a tracked blocker in the task ledger, not a claim. Every screen uses demo data from <code>showcase/shared/catalog.json</code> (fictional; Unsplash images). Fork upstream pinned at <code>f7521d57d29f0eb3d23c1399cf9bb299d61fcd21</code>; NOTICE retained.
+    </p>
+  </section>
+
+  <section id="proof" aria-labelledby="numbers">
+    <p class="kicker">Proof, not theater</p>
+    <h2 id="numbers">What the gate measured</h2>
+    <div class="numbers">
+      <div class="n"><b>94/100</b><span>web fork migratability — gate FAIL, 18 errors, by design</span></div>
+      <div class="n"><b>18</b><span>fork errors: 13 × E_OFFGRID_PX, 5 × E_WEB_API — all human-reviewed</span></div>
+      <div class="n"><b>46&thinsp;/&thinsp;12</b><span>fork artifacts verified / escalated — escalation is the product working</span></div>
+      <div class="n"><b>100/100</b><span>native app — gate PASS, 0 errors, 0 warnings</span></div>
+      <div class="n"><b>0</b><span>untokened colors or off-grid px in the native source, by construction</span></div>
+      <div class="n"><b>64&thinsp;→&thinsp;6</b><span>files checked: fork before, native app after</span></div>
+    </div>
+    <p class="provenance">Every number above greps directly from <code>showcase/commerce-native/docs/audit-summary.md</code> (the committed evidence bundle), which carries the full 17-decision table and the command list to re-run both audits. Raw <code>.ocex/</code> output stays uncommitted; the summary is the reviewable artifact.</p>
+  </section>
+
+  <section aria-labelledby="scope">
+    <p class="kicker">Scope, honestly</p>
+    <h2 id="scope">What is not here — and why</h2>
+    <div class="scope">
+      <div>
+        <h3 style="font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)">Migrated</h3>
+        <ul class="plain">
+          <li>Catalog grid (<code>/</code>) — hero three-up + product carousel</li>
+          <li>Product detail (<code>/product/[handle]</code>) — gallery, variants, add to cart</li>
+          <li>Cart (<code>/cart</code>) — line math ported reducer-for-reducer, quantity stepper</li>
+          <li>Checkout (<code>/checkout</code>) — <strong>labeled stub</strong>; no payment is processed, by design</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)">Deliberately not migrated</h3>
+        <ul class="plain">
+          <li>Search and collection pages, filters, navbar search, mobile menu</li>
+          <li><code>/[page]</code> catch-all, sitemap/robots/OG images, <code>api/revalidate</code></li>
+          <li>Shopify backend (queries/mutations) — the demo runs on a static catalog, fully offline</li>
+          <li>Welcome toast (<code>document.cookie</code>) — dropped, recorded, never faked</li>
+          <li>Dark mode — native showcase ships light only</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="receipt">
+    <p class="kicker">The artifact</p>
+    <h2 id="receipt">The receipt is rendered from pipeline output — nothing typed by hand</h2>
+    <div class="receipt-wrap">
+      <object data="./media/audit-receipt.pdf" type="application/pdf" aria-label="OneClick Expo audit receipt PDF">
+        <p style="padding:16px">Your browser can’t embed PDFs. <a href="./media/audit-receipt.pdf">Open the receipt (PDF)</a>.</p>
+      </object>
+      <div class="receipt-copy">
+        <p>The receipt is generated by <code>ocex report --pdf</code> from the native app’s audit JSON — score, diagnostics, identifier — and the generator refuses to render if any field is missing. If a number can’t be traced to pipeline output, the page doesn’t ship it.</p>
+        <p><strong>What this is:</strong> the exact flow of a Fidelity Audit — analyze, plan, transform, verify, heal, report — run against a real, pinned, licensed open-source app instead of a toy fixture.</p>
+        <p><strong>What it costs to try:</strong> audits start at the Audit tier on our pricing page; the guarantee and the escalation list are the same as the ones in the receipt.</p>
+        <p style="color:var(--muted); font-size:13px">Fork © Vercel Inc. &amp; contributors, MIT. Showcase seam + native app © OneClick Expo, MIT. Static catalog is fictional demo data (Unsplash images). Checkout is a stub. This page is a static file; no tracking, no cookies.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap" style="display:flex; width:100%; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+  <span>OneClick Expo — the native-app layer for B2B web software.</span>
+  <span><a href="https://github.com/vercel/commerce">vercel/commerce</a> · MIT · pin f7521d5 · <a href="./media/audit-receipt.pdf">receipt</a></span>
+</div></footer>
+
+</body>
+</html>

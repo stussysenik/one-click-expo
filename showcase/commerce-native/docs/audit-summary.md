@@ -30,7 +30,7 @@ Report: `showcase/commerce-native/.ocex/audit-report.md`
 - Files checked: **6 · Errors: 0 · Warnings: 0 · Gate: PASS**
 - Ledger: **verified 3** (of 8 component files; remainder are JSX-free modules) — no escalations, nothing silently green
 - Capability matrix: provisional single `/` NATIVE (analyzer does not yet discover Expo Router routes — see limitation below)
-- Routes migrated (hand-extracted, client components, token-mapped): grid `/` (`app/index.tsx`), product detail `/product/[handle]`, cart `/cart`, checkout stub `/checkout`
+- Routes migrated — 4 routes: grid `/` (`app/index.tsx`), product detail `/product/[handle]`, cart `/cart`, checkout stub `/checkout` (hand-extracted, client components, token-mapped)
 
 ## Human decisions (never auto-resolved; dated)
 

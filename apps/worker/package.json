@@ -1,0 +1,16 @@
+{
+  "name": "@oneclick/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crash-resumable file-queue worker for the OneClick Expo audit pipeline. No external services: the filesystem is the queue, the ledger is the recovery state.",
+  "type": "module",
+  "main": "src/worker.mjs",
+  "scripts": {
+    "start": "node src/worker.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "node --check src/worker.mjs"
+  },
+  "dependencies": {
+    "@oneclick/pipeline": "*"
+  }
+}

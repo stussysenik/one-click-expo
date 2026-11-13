@@ -28,3 +28,4 @@ apps/*/.ocex/
 .next/
 
 showcase/*/.ocex/
+.ocex-jobs/

@@ -61,9 +61,14 @@ const ARTIFACT_NAMES: ReadonlyArray<[keyof HostManifestArtifacts, string, "file"
   ["extractedTokens", "extracted-tokens.json", "file"],
 ];
 
+/** Manifest id override — the worker passes its queue job id so a job and its manifest share one id (A2). */
+export interface HostManifestOptions {
+  id?: string;
+}
+
 /** Build + validate + (on success only) write <hostDir>/jobs/<id>/host.json. Throws on invalid manifest — the host never sees a broken one. */
-export function writeHostManifest(hostDir: string, projectRoot: string, run: HostRunSummaryLike): { id: string; path: string } {
-  const id = jobId();
+export function writeHostManifest(hostDir: string, projectRoot: string, run: HostRunSummaryLike, options: HostManifestOptions = {}): { id: string; path: string } {
+  const id = options.id ?? newJobId();
   const createdAt = new Date().toISOString();
   const artifacts = {} as HostManifestArtifacts;
   for (const [key, name] of ARTIFACT_NAMES) {
@@ -95,7 +100,8 @@ export function writeHostManifest(hostDir: string, projectRoot: string, run: Hos
   return { id, path: dest };
 }
 
-function jobId(): string {
+/** Shared id shape for jobs and their manifests: <14-digit-UTC-stamp>-<6 hex>. Worker reuses it so a job and its host.json share one id. */
+export function newJobId(): string {
   const stamp = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
   return `${stamp}-${randomBytes(3).toString("hex")}`;
 }

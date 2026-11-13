@@ -7,7 +7,7 @@ export { verifyTree } from "./verify.js";
 export { heal, rearm } from "./heal.js";
 export { runPipeline } from "./machine.js";
 export { writeReport } from "./report.js";
-export { writeHostManifest, validateHostManifest, HOST_MANIFEST_SCHEMA } from "./host.js";
+export { writeHostManifest, validateHostManifest, HOST_MANIFEST_SCHEMA, newJobId } from "./host.js";
 export type { HostManifest, HostManifestArtifacts } from "./host.js";
 export { loadLedger, saveLedger, ledgerSummary, ledgerPath, resetRun } from "./ledger.js";
 export { canTransition, assertTransition, TERMINAL_STATES } from "./state-machine.js";

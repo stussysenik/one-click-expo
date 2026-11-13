@@ -5,6 +5,9 @@ import {
 } from "lib/constants";
 import { isShopifyError } from "lib/type-guards";
 import { ensureStartsWith } from "lib/utils";
+// SHOWCASE SEAM (OneClick Expo): offline product data for the showcase fork.
+// Activates only with STATIC_CATALOG=1; default behavior is untouched upstream.
+import staticCatalog from "../../../shared/catalog.json";
 import {
   unstable_cacheLife as cacheLife,
   unstable_cacheTag as cacheTag,
@@ -217,7 +220,67 @@ const reshapeProducts = (products: ShopifyProduct[]) => {
   return reshapedProducts;
 };
 
+/* ---- SHOWCASE SEAM (STATIC_CATALOG=1): offline cart, in-memory, demo-only ----
+   Cart lives in process memory keyed by cartId cookie; server restart empties it.
+   Not for production. Documented in NOTICE + spike. */
+const staticCarts = new Map<string, Cart>();
+const findStaticVariant = (merchandiseId: string) => {
+  for (const product of staticCatalog.products) {
+    const variant = product.variants.find((v: any) => v.id === merchandiseId);
+    if (variant) return { product, variant };
+  }
+  return undefined;
+};
+const buildStaticCart = (id: string, lines: Array<ShopifyCart["lines"] extends never ? never : import("./types.js").CartItem>): Cart => {
+  const sum = lines.reduce((acc, line) => acc + Number(line.cost.totalAmount.amount), 0);
+  return {
+    id,
+    checkoutUrl: "https://example.com/static-checkout-demo",
+    cost: {
+      subtotalAmount: { amount: sum.toFixed(2), currencyCode: "USD" },
+      totalAmount: { amount: sum.toFixed(2), currencyCode: "USD" },
+      totalTaxAmount: { amount: "0.00", currencyCode: "USD" },
+    },
+    lines,
+    totalQuantity: lines.reduce((acc, line) => acc + line.quantity, 0),
+  } as Cart;
+};
+const staticLine = (merchandiseId: string, quantity: number, lineId: string) => {
+  const hit = findStaticVariant(merchandiseId);
+  if (!hit) return undefined;
+  const { product, variant } = hit;
+  return {
+    id: lineId,
+    quantity,
+    cost: {
+      totalAmount: {
+        amount: (Number(variant.price.amount) * quantity).toFixed(2),
+        currencyCode: variant.price.currencyCode,
+      },
+    },
+    merchandise: {
+      id: variant.id,
+      title: variant.title,
+      selectedOptions: variant.selectedOptions,
+      product: {
+        id: product.id,
+        handle: product.handle,
+        title: product.title,
+        featuredImage: product.featuredImage,
+      },
+    },
+  };
+};
+const staticCartId = () => `static-cart-${Math.random().toString(36).slice(2, 10)}`;
+
 export async function createCart(): Promise<Cart> {
+  if (process.env.STATIC_CATALOG === "1") {
+    const id = staticCartId();
+    const cart = buildStaticCart(id, []);
+    staticCarts.set(id, cart);
+    return cart;
+  }
+
   const res = await shopifyFetch<ShopifyCreateCartOperation>({
     query: createCartMutation,
   });
@@ -228,6 +291,35 @@ export async function createCart(): Promise<Cart> {
 export async function addToCart(
   lines: { merchandiseId: string; quantity: number }[]
 ): Promise<Cart> {
+  if (process.env.STATIC_CATALOG === "1") {
+    const cookieStore = await cookies();
+    let cartId = cookieStore.get("cartId")?.value;
+    if (!cartId || !staticCarts.has(cartId)) {
+      cartId = staticCartId();
+      staticCarts.set(cartId, buildStaticCart(cartId, []));
+      cookieStore.set("cartId", cartId);
+    }
+    const cart = staticCarts.get(cartId)!;
+    const merged = [...cart.lines];
+    for (const line of lines) {
+      const lineId = `static-line-${line.merchandiseId}`;
+      const existing = merged.find((l) => l.merchandise.id === line.merchandiseId);
+      if (existing) {
+        existing.quantity += line.quantity;
+        existing.cost.totalAmount.amount = (
+          Number(existing.cost.totalAmount.amount) +
+          Number(staticLine(line.merchandiseId, line.quantity, lineId)!.cost.totalAmount.amount)
+        ).toFixed(2);
+      } else {
+        const built = staticLine(line.merchandiseId, line.quantity, lineId);
+        if (built) merged.push(built as any);
+      }
+    }
+    const rebuilt = buildStaticCart(cartId, merged as any);
+    staticCarts.set(cartId, rebuilt);
+    return rebuilt;
+  }
+
   const cartId = (await cookies()).get("cartId")?.value!;
   const res = await shopifyFetch<ShopifyAddToCartOperation>({
     query: addToCartMutation,
@@ -240,6 +332,15 @@ export async function addToCart(
 }
 
 export async function removeFromCart(lineIds: string[]): Promise<Cart> {
+  if (process.env.STATIC_CATALOG === "1") {
+    const cartId = (await cookies()).get("cartId")?.value!;
+    const cart = staticCarts.get(cartId) ?? buildStaticCart(cartId, []);
+    const kept = cart.lines.filter((line) => !lineIds.includes(line.id ?? ""));
+    const rebuilt = buildStaticCart(cartId, kept as any);
+    staticCarts.set(cartId, rebuilt);
+    return rebuilt;
+  }
+
   const cartId = (await cookies()).get("cartId")?.value!;
   const res = await shopifyFetch<ShopifyRemoveFromCartOperation>({
     query: removeFromCartMutation,
@@ -255,6 +356,22 @@ export async function removeFromCart(lineIds: string[]): Promise<Cart> {
 export async function updateCart(
   lines: { id: string; merchandiseId: string; quantity: number }[]
 ): Promise<Cart> {
+  if (process.env.STATIC_CATALOG === "1") {
+    const cartId = (await cookies()).get("cartId")?.value!;
+    const cart = staticCarts.get(cartId) ?? buildStaticCart(cartId, []);
+    const kept = cart.lines.filter((line) => !lines.some((l) => l.id === line.id));
+    const rebuiltLines = [...kept];
+    for (const line of lines) {
+      if (line.quantity > 0) {
+        const built = staticLine(line.merchandiseId, line.quantity, line.id);
+        if (built) rebuiltLines.push(built as any);
+      }
+    }
+    const rebuilt = buildStaticCart(cartId, rebuiltLines as any);
+    staticCarts.set(cartId, rebuilt);
+    return rebuilt;
+  }
+
   const cartId = (await cookies()).get("cartId")?.value!;
   const res = await shopifyFetch<ShopifyUpdateCartOperation>({
     query: editCartItemsMutation,
@@ -273,6 +390,11 @@ export async function getCart(): Promise<Cart | undefined> {
   cacheLife("seconds");
 
   const cartId = (await cookies()).get("cartId")?.value;
+
+  if (process.env.STATIC_CATALOG === "1") {
+    if (!cartId) return undefined;
+    return staticCarts.get(cartId);
+  }
 
   if (!cartId) {
     return undefined;
@@ -298,6 +420,17 @@ export async function getCollection(
   cacheTag(TAGS.collections);
   cacheLife("days");
 
+  if (process.env.STATIC_CATALOG === "1") {
+    return {
+      handle,
+      title: "Catalog",
+      description: "Offline showcase catalog (curated demo data)",
+      seo: { title: "Catalog", description: "Offline showcase catalog" },
+      updatedAt: new Date().toISOString(),
+      path: `/search/${handle}`,
+    } as Collection;
+  }
+
   const res = await shopifyFetch<ShopifyCollectionOperation>({
     query: getCollectionQuery,
     variables: {
@@ -320,6 +453,17 @@ export async function getCollectionProducts({
   "use cache";
   cacheTag(TAGS.collections, TAGS.products);
   cacheLife("days");
+
+  if (process.env.STATIC_CATALOG === "1") {
+    const all = staticCatalog.products.map((p) => ({ ...p, seo: { title: p.title, description: p.description } }));
+    const key = sortKey ?? "CREATED_AT";
+    const sorted = [...all].sort((a, b) => {
+      if (key === "TITLE") return a.title.localeCompare(b.title);
+      if (key === "PRICE") return Number(a.priceRange.minVariantPrice.amount) - Number(b.priceRange.minVariantPrice.amount);
+      return (a.updatedAt ?? "").localeCompare(b.updatedAt ?? "");
+    });
+    return reverse ? sorted.reverse() : sorted;
+  }
 
   if (!endpoint) {
     console.log(
@@ -445,6 +589,11 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
   cacheTag(TAGS.products);
   cacheLife("days");
 
+if (process.env.STATIC_CATALOG === "1") {
+    const p = staticCatalog.products.find((p) => p.handle === handle);
+    return p ? ({ ...p, seo: { title: p.title, description: p.description } } as Product) : undefined;
+  }
+
   if (!endpoint) {
     console.log(`Skipping getProduct for '${handle}' - Shopify not configured`);
     return undefined;
@@ -466,6 +615,13 @@ export async function getProductRecommendations(
   "use cache";
   cacheTag(TAGS.products);
   cacheLife("days");
+
+  if (process.env.STATIC_CATALOG === "1") {
+    return staticCatalog.products
+      .filter((p) => p.id !== productId && p.availableForSale)
+      .slice(0, 2)
+      .map((p) => ({ ...p, seo: { title: p.title, description: p.description } }) as Product);
+  }
 
   const res = await shopifyFetch<ShopifyProductRecommendationsOperation>({
     query: getProductRecommendationsQuery,

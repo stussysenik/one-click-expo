@@ -56,8 +56,8 @@
       "descriptionHtml": "<p>A neutral road runner with a nitrogen-infused midsole, 8mm drop, and an engineered-mesh upper that disappears on the second mile.</p>",
       "options": [{ "id": "opt_size_prod_004", "name": "Size", "values": ["US 9", "US 10", "US 11"] }],
       "priceRange": { "minVariantPrice": { "amount": "150.00", "currencyCode": "USD" }, "maxVariantPrice": { "amount": "150.00", "currencyCode": "USD" } },
-      "featuredImage": { "url": "https://images.unsplash.com/photo-1560343090-f0409b154c2e?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 },
-      "images": [{ "url": "https://images.unsplash.com/photo-1560343090-f0409b154c2e?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 }],
+      "featuredImage": { "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 },
+      "images": [{ "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80", "altText": "Stride runner sneaker, bone colorway", "width": 1200, "height": 800 }],
       "variants": [
         { "id": "var_004_9", "title": "US 9", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "US 9" }], "price": { "amount": "150.00", "currencyCode": "USD" } },
         { "id": "var_004_10", "title": "US 10", "availableForSale": true, "selectedOptions": [{ "name": "Size", "value": "US 10" }], "price": { "amount": "150.00", "currencyCode": "USD" } },

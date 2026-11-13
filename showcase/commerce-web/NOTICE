@@ -6,4 +6,10 @@ This directory vendors a squashed subtree of vercel/commerce:
 - Pinned SHA: f7521d57d29f0eb3d23c1399cf9bb299d61fcd21 (branch `main` at vendor time)
 - License: MIT — see `license.md` in this directory, upstream Vercel, Inc. (c) 2025
 
-Upstream history is intentionally not imported (`--squash`). No upstream file is modified by OneClick Expo except nothing: the fork is pristine upstream. `showcase/commerce-web` exists solely as the brownfield target for the OneClick Expo migration showcase (see `openspec/changes/showcase-vercel-commerce/`).
+Upstream history is intentionally not imported (`--squash`).
+
+Files modified by OneClick Expo (showcase seam, 2026-11-14):
+- `lib/shopify/index.ts` — `getCollectionProducts`, `getProduct`, `getCollection`, `getProductRecommendations`, `createCart`, `addToCart`, `removeFromCart`, `updateCart`, `getCart` short-circuit to `showcase/shared/catalog.json` ONLY when env `STATIC_CATALOG=1`; upstream default (Shopify Storefront API) is untouched otherwise. The static cart is in-memory, per-server-process, demo-only — restart empties it; `checkoutUrl` points at a placeholder host that is intentionally not reachable.
+- `next.config.ts` — `images.unsplash.com` added to `remotePatterns` for showcase imagery.
+
+All other files are pristine upstream. `showcase/commerce-web` exists solely as the brownfield target for the OneClick Expo migration showcase (see `openspec/changes/showcase-vercel-commerce/`).

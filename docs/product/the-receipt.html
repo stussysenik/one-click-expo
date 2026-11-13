@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>OneClick Expo — the receipt</title>
+<style>
+  :root {
+    --ink: #14121F;
+    --paper: #FBFAF6;
+    --faint: rgba(20,18,31,.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #E7E5EF; display: grid; place-items: center; min-height: 100vh; padding: 24px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .receipt {
+    width: 86mm; background: var(--paper); color: var(--ink);
+    padding: 7mm 6mm 9mm; position: relative;
+    box-shadow: 0 18px 50px rgba(20,18,31,.35);
+    font-size: 8.4pt; line-height: 1.5;
+  }
+  .receipt::before, .receipt::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 8px;
+    background: radial-gradient(circle at 6px -3px, transparent 6px, var(--paper) 7px) 0 0 / 16px 8px repeat-x;
+  }
+  .receipt::before { top: -1px; transform: rotate(180deg); }
+  .receipt::after  { bottom: -1px; }
+  h1 { font-size: 15pt; letter-spacing: .18em; text-align: center; font-weight: 800; }
+  .tag { text-align: center; font-size: 7pt; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; margin: 2mm 0 4mm; }
+  hr.rule { border: 0; border-top: 1.6px solid var(--ink); margin: 3mm 0; }
+  hr.dash { border: 0; border-top: 1px dashed rgba(20,18,31,.4); margin: 3mm 0; }
+  .row { display: flex; justify-content: space-between; gap: 4mm; }
+  .muted { color: var(--faint); }
+  .item { display: flex; justify-content: space-between; gap: 4mm; padding: 1mm 0; }
+  .item b { font-weight: 700; }
+  .small { font-size: 6.6pt; color: var(--faint); }
+  .big  { font-size: 13pt; font-weight: 800; letter-spacing: .05em; }
+  .total-line { display:flex; justify-content: space-between; align-items: baseline; }
+  .stamp {
+    text-align: center; margin: 3.5mm 0 2mm;
+    border: 2px solid var(--ink); border-radius: 4px;
+    padding: 2mm 1mm; transform: rotate(-2deg);
+    letter-spacing: .16em; font-weight: 800; font-size: 8pt;
+  }
+  .foot { text-align: center; font-size: 6.4pt; color: var(--faint); margin-top: 3mm; }
+  .barcode { height: 34px; margin: 4mm 8mm 1mm; display: flex; gap: 2px; align-items: stretch; }
+  .barcode i { background: var(--ink); display: block; }
+  .bar-label { text-align: center; font-size: 6.2pt; letter-spacing: .3em; color: var(--faint); }
+  @media print {
+    @page { size: 96mm 190mm; margin: 0; }
+    body { background: white; padding: 0; }
+    .receipt { box-shadow: none; width: 96mm; padding: 6mm 7mm 8mm; }
+    .receipt::before, .receipt::after { display: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="receipt" aria-label="OneClick Expo — the receipt of what we are building">
+    <h1>ONECLICK&nbsp;EXPO</h1>
+    <div class="tag">the native-app layer for B2B web software</div>
+
+    <div class="row small"><span>RECEIPT&nbsp;#0001</span><span>DATE&nbsp;2026-11-13</span></div>
+    <div class="row small"><span>OF&nbsp;ONE&nbsp;PERSON</span><span>TO&nbsp;THE&nbsp;NEXT&nbsp;100</span></div>
+
+    <hr class="rule" />
+    <div class="item"><b>1×</b><span>the finish line: <b>first $500 cleared</b> — 30 days</span></div>
+    <div class="item"><b>2×</b><span>doors: audit drop-in · create from describe</span></div>
+    <div class="item"><b>3×</b><span>already built: pipeline · token SSOT · IR</span></div>
+    <div class="item"><b>4×</b><span>the plan:</span></div>
+    <div class="small" style="padding-left:9mm;">
+      01&nbsp;audit the fixture — <b>ocex run --host</b><br/>
+      02&nbsp;receipt PDF from <b>real</b> output, nothing invented<br/>
+      03&nbsp;five agency emails: one paragraph + the receipt<br/>
+      04&nbsp;first partner signs · <b>$500 clears</b><br/>
+      05&nbsp;one migration conversation → $5–15k<br/>
+      06&nbsp;retainer attaches — $1.2–3k/mo, the boring annuity<br/>
+    </div>
+    <div class="item"><b>∞</b><span>the only target: <b>Expo</b> — until a paying client says otherwise</span></div>
+    <hr class="dash" />
+
+    <div class="total-line"><span class="big">NET&nbsp;DUE</span><span class="big">1&nbsp;FINISHED&nbsp;THING</span></div>
+    <div class="small" style="margin-top:2mm">
+      not a wrapper. not a rewrite. <b>a migration with a receipt.</b>
+    </div>
+    <div class="stamp">GATE&nbsp;GREEN&nbsp;OR&nbsp;IT&nbsp;DOESN'T&nbsp;SHIP</div>
+    <hr class="dash" />
+
+    <div class="small">
+      <u>HOUSE RULE — until the $500 clears:</u><br/>
+      no new repo · no new framework · no Flutter · no profile reorg<br/>
+      no launch post · no “universal engine” · no new ideas<br/>
+      if it doesn't serve the finish line, it's a tab left closed.
+    </div>
+    <div class="barcode" aria-hidden="true">
+      <i style="width:2px"></i><i style="width:5px"></i><i style="width:1px"></i><i style="width:7px"></i>
+      <i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:6px"></i>
+      <i style="width:2px"></i><i style="width:1px"></i><i style="width:8px"></i><i style="width:3px"></i>
+      <i style="width:1px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:7px"></i>
+      <i style="width:1px"></i><i style="width:4px"></i><i style="width:6px"></i><i style="width:2px"></i>
+    </div>
+    <div class="bar-label">FINISH-LINE-0001</div>
+
+    <div class="foot">
+      printed by the house, 2026-11-13 · pin it above the laptop<br/>
+      when it's hanging, the work is the only meeting that matters
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%236C4CF1'/%3E%3Cpath d='M13.2 5.5 8.6 13.2h2.6l-1.4 5.3 5.2-8h-2.7l1.9-5z' fill='white'/%3E%3C/svg%3E" />
+<title>OneClick Expo — how the whole thing works (product walkthrough)</title>
+<style>
+  :root {
+    --bg: #0B0A12;
+    --panel: #131219;
+    --panel-2: #181722;
+    --panel-3: #1F1E2B;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --text: #ECEAF4;
+    --text-dim: #9B98AC;
+    --text-faint: #6B6880;
+    --brand: #6C4CF1;
+    --brand-soft: #9D7BFF;
+    --brand-glow: rgba(108, 76, 241, 0.35);
+    --ok: #34D399;
+    --warn: #FBBF24;
+    --danger: #F87171;
+    --paper: #F6F5FA;
+    --paper-ink: #14121F;
+    --paper-dim: #565164;
+    --paper-line: rgba(20, 18, 31, 0.14);
+    --radius: 16px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--brand); color: white; }
+
+  /* ————— app header ————— */
+  header.appbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; gap: 28px;
+    padding: 0 28px; height: 58px;
+    background: rgba(11, 10, 18, 0.82);
+    backdrop-filter: blur(18px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; font-size: 15px; white-space: nowrap; }
+  .logo svg { display: block; }
+  .logo .dot { color: var(--brand-soft); }
+  nav.links { display: flex; gap: 22px; font-size: 13px; color: var(--text-dim); margin-left: 8px; }
+  nav.links span { cursor: pointer; transition: color .2s; }
+  nav.links span:hover { color: var(--text); }
+  .appbar .spacer { flex: 1; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; color: var(--brand-soft);
+    background: rgba(108, 76, 241, 0.14); border: 1px solid rgba(157, 123, 255, 0.28);
+    padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+  }
+  .signin { font-size: 13px; color: var(--text); background: var(--panel-3); border: 1px solid var(--line-strong); padding: 7px 16px; border-radius: 10px; cursor: pointer; }
+
+  /* ————— layout ————— */
+  .layout { display: grid; grid-template-columns: 296px 1fr; min-height: calc(100vh - 58px); }
+
+  /* ————— left rail ————— */
+  aside.rail {
+    border-right: 1px solid var(--line);
+    padding: 26px 20px 40px;
+    position: sticky; top: 58px; height: calc(100vh - 58px); overflow-y: auto;
+    background: linear-gradient(180deg, rgba(108,76,241,0.05), transparent 30%);
+  }
+  .rail h1 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); font-weight: 700; margin-bottom: 4px; }
+  .rail .railsub { font-size: 12px; color: var(--text-dim); margin-bottom: 18px; line-height: 1.5; }
+  .group-label { font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: var(--text-faint); margin: 18px 0 6px 10px; text-transform: uppercase; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 9px 10px; border-radius: 12px; cursor: pointer; border: 1px solid transparent;
+    transition: background .2s, border-color .2s;
+    width: 100%; text-align: left; background: none; color: inherit; font-family: inherit;
+  }
+  .step:hover { background: rgba(255,255,255,0.04); }
+  .step.active { background: rgba(108,76,241,0.12); border-color: rgba(157,123,255,0.25); }
+  .step .num {
+    flex: 0 0 24px; height: 24px; border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 10px; color: var(--text-dim);
+    margin-top: 1px; transition: all .25s;
+  }
+  .step.active .num { background: var(--brand); border-color: var(--brand); color: white; box-shadow: 0 0 18px var(--brand-glow); }
+  .step.done .num { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.4); color: var(--ok); }
+  .step .t, .step .d { display: block; }
+  .step .t { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+  .step .d { font-size: 11px; color: var(--text-dim); margin-top: 2px; line-height: 1.45; }
+  .step.active .d { color: #B9B5D4; }
+
+  /* ————— stage ————— */
+  main.stage { padding: 30px 34px 80px; min-width: 0; }
+  .crumbs { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 6px; }
+  .crumbs b { color: var(--brand-soft); font-weight: 600; }
+  .progress { height: 2px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; margin: 10px 0 22px; }
+  .progress i { display: block; height: 100%; width: 11%; background: linear-gradient(90deg, var(--brand), var(--brand-soft)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+
+  .panel {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+  }
+  .step-section { display: none; animation: fadeUp .5s cubic-bezier(.2,.8,.2,1); }
+  .step-section.visible { display: block; }
+  @keyframes fadeUp { from { transform: translateY(12px); } to { transform: none; } }
+
+  .step-title { font-size: clamp(26px, 3.4vw, 38px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.12; }
+  .step-sub { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 72ch; }
+  .step-head { margin-bottom: 18px; }
+
+  .under {
+    margin-top: 14px; border: 1px dashed rgba(157,123,255,0.3); background: rgba(108,76,241,0.06);
+    border-radius: 12px; padding: 12px 14px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.7; color: #C7C2E8;
+  }
+  .under b { color: #E4E0FF; font-weight: 600; letter-spacing: .1em; font-size: 9px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .under .c { color: var(--text-faint); }
+
+  .navrow { display: flex; gap: 12px; margin-top: 18px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 13px/1 var(--font); letter-spacing: -0.01em;
+    padding: 13px 20px; border-radius: 12px; cursor: pointer; border: 1px solid transparent;
+    transition: transform .15s, box-shadow .2s, background .2s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: linear-gradient(180deg, #7C5CF6, var(--brand)); color: white; box-shadow: 0 10px 28px rgba(108,76,241,0.4), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn-primary:hover { box-shadow: 0 14px 34px rgba(108,76,241,0.5), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn-ghost { background: var(--panel-3); color: var(--text); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: #262535; }
+  .btn-small { padding: 9px 14px; font-size: 12px; border-radius: 10px; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+
+  /* ————— phone frame ————— */
+  .phone {
+    width: 240px; height: 480px; border-radius: 38px; flex: 0 0 auto;
+    background: #050507; padding: 10px;
+    box-shadow: 0 0 0 2px #2C2B3A, 0 30px 60px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .phone .screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #FFF; display: flex; flex-direction: column; }
+  .phone .island { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 76px; height: 20px; background: #050507; border-radius: 12px; z-index: 5; }
+  .statusbar { display: flex; justify-content: space-between; padding: 10px 14px 4px; font-size: 10px; font-weight: 700; color: #111; padding-top: 12px; }
+  .home-indicator { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 84px; height: 4px; border-radius: 4px; background: rgba(0,0,0,0.35); z-index: 5; }
+  .app-ui { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 12px 14px; font-size: 10px; }
+  .app-ui h4 { font-size: 13px; letter-spacing: -0.02em; color: #14121F; font-weight: 700; }
+  .card { background: #F6F5FA; border-radius: 12px; padding: 8px 9px; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-size: 7.5px; padding: 2px 6px; border-radius: 99px; font-weight: 700; letter-spacing: .04em; }
+  .pill-ok { background: #E2F8EE; color: #0E7A52; }
+  .pill-warn { background: #FEF3D9; color: #92400E; }
+  .pill-brand { background: #EDE9FF; color: #5A3DE0; }
+  .mini-btn { background: var(--brand); color: white; border-radius: 9px; text-align: center; padding: 6px 0; font-weight: 700; font-size: 9px; }
+  .mini-btn.alt { background: #F1F0F6; color: #3F3B52; }
+  .input-rp { border: 1px solid #E3E1EC; border-radius: 9px; padding: 6px 8px; color: #8A8699; background: white; }
+  .tap { position: absolute; border-radius: 50%; border: 1.5px solid rgba(108,76,241,0.7); animation: tap 2.4s infinite; }
+  @keyframes tap { 0% { transform: scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  /* ————— misc cards ————— */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-2-1 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  .grid-1-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; }
+  @media (max-width: 1180px) { .grid-2, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; } }
+  .pad { padding: 22px; }
+  .mono { font-family: var(--mono); }
+  .dim { color: var(--text-dim); }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .danger { color: var(--danger); }
+  .brand { color: var(--brand-soft); }
+
+  .term { background: #0A0910; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-family: var(--mono); font-size: 11.5px; line-height: 1.85; min-height: 210px; }
+  .term .ln { opacity: 0; transform: translateY(4px); transition: all .3s; white-space: pre-wrap; }
+  .term .ln.in { opacity: 1; transform: none; }
+  .ln-cmd { color: #EDE9FE; } .ln-ok { color: var(--ok); } .ln-warn { color: var(--warn); } .ln-err { color: var(--danger); } .ln-dim { color: var(--text-faint); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-faint); padding: 0 0 8px; font-weight: 700; }
+  td { padding: 9px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+  tr:first-child td { border-top: none; }
+  .status { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 6px; letter-spacing: .08em; white-space: nowrap; }
+  .st-verified { background: rgba(52,211,153,.12); color: var(--ok); border: 1px solid rgba(52,211,153,.3); }
+  .st-escalated { background: rgba(251,191,36,.1); color: var(--warn); border: 1px solid rgba(251,191,36,.3); }
+  .st-dom { background: rgba(157,123,255,.12); color: var(--brand-soft); border: 1px solid rgba(157,123,255,.3); }
+  .st-healed { background: rgba(96,165,250,.1); color: #93C5FD; border: 1px solid rgba(96,165,250,.3); }
+
+  /* receipt (paper) */
+  .paper { background: var(--paper); color: var(--paper-ink); border-radius: 4px; padding: 24px 26px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .paper::before, .paper::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: radial-gradient(circle at 8px -3px, transparent 8px, var(--paper) 9px) 0 0 / 22px 10px repeat-x; }
+  .paper::before { top: -1px; transform: rotate(180deg); }
+  .paper::after { bottom: -1px; }
+  .paper h3 { font-size: 15px; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--paper-ink); padding-bottom: 12px; }
+  .paper h3 small { font-family: var(--mono); font-size: 10px; color: var(--paper-dim); }
+  .paper .krow { display: flex; justify-content: space-between; font-size: 11px; padding: 7px 0; border-bottom: 1px dashed var(--paper-line); }
+  .paper .krow b { font-family: var(--mono); font-size: 10.5px; }
+  .score-ring { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 2px solid var(--paper-ink); }
+  .buckets { display: flex; gap: 8px; padding: 12px 0; border-bottom: 1px dashed var(--paper-line); }
+  .bucket { flex: 1; text-align: center; background: white; border: 1px solid var(--paper-line); border-radius: 8px; padding: 8px 4px; }
+  .bucket b { font-size: 19px; display: block; letter-spacing: -0.02em; }
+  .bucket span { font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper-dim); font-weight: 700; }
+  .stamp { position: absolute; right: 18px; top: 74px; transform: rotate(-9deg); border: 2.5px solid #0E9F6E; color: #0E9F6E; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .18em; padding: 5px 10px; border-radius: 6px; opacity: .85; }
+  .receipt-cta { display: flex; gap: 10px; margin-top: 14px; }
+
+  /* checklist */
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; padding: 6px 0; color: #D9D7E6; }
+  .check .bx { flex: 0 0 16px; height: 16px; border-radius: 5px; background: rgba(52,211,153,.15); border: 1px solid rgba(52,211,153,.4); color: var(--ok); font-size: 10px; display: grid; place-items: center; margin-top: 1px; }
+
+  /* hero */
+  .hero { position: relative; padding: 30px; background: radial-gradient(1200px 500px at 20% -10%, rgba(108,76,241,.28), transparent), radial-gradient(800px 400px at 90% 110%, rgba(157,123,255,.18), transparent), var(--panel-2); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; }
+  @media (max-width: 1180px) { .hero-grid { grid-template-columns: 1fr; } }
+  h1.mega { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; }
+  .mega .grad { background: linear-gradient(100deg, #B7A5FF 0%, #8B5CF6 35%, #C4B5FD 70%, #7C5CF6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #B9B6CE; font-size: 15px; line-height: 1.6; margin: 18px 0 22px; max-width: 56ch; }
+  .trust { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+  .trust span::before { content: "✓ "; color: var(--ok); }
+  .modecards { display: grid; gap: 10px; margin-top: 6px; }
+  .modecard { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line-strong); background: rgba(19,18,25,.6); border-radius: 14px; padding: 12px 14px; text-align: left; cursor: pointer; transition: border-color .2s, transform .2s; width: 100%; color: inherit; font-family: inherit; }
+  .modecard:hover { border-color: rgba(157,123,255,.4); transform: translateY(-1px); }
+  .modecard b { display: block; font-size: 13px; letter-spacing: -0.01em; }
+  .modecard span { font-size: 11px; color: var(--text-dim); }
+  .modeicon { flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(108,76,241,.16); border: 1px solid rgba(157,123,255,.3); }
+
+  /* prompt → IR */
+  textarea.prompt { width: 100%; min-height: 92px; resize: none; background: var(--panel-3); border: 1px solid var(--line-strong); border-radius: 12px; color: var(--text); font: 13px/1.6 var(--font); padding: 14px; outline: none; }
+  textarea.prompt:focus { border-color: rgba(157,123,255,.45); box-shadow: 0 0 0 3px rgba(108,76,241,.18); }
+  .ir-tree { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0 0; }
+  .ir-node { font-family: var(--mono); font-size: 10.5px; background: rgba(108,76,241,.12); border: 1px solid rgba(157,123,255,.3); color: #CFC8FF; padding: 6px 10px; border-radius: 8px; }
+  .ir-arrow { color: var(--text-faint); font-size: 12px; }
+  .reject { border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.07); border-radius: 12px; padding: 12px 14px; font-family: var(--mono); font-size: 11px; line-height: 1.7; }
+  .reject b { color: var(--warn); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+  /* QR */
+  .qr-wrap { display: flex; gap: 16px; align-items: center; }
+  canvas.qr { border-radius: 12px; border: 1px solid var(--line-strong); background: white; padding: 8px; }
+  .exp-link { font-family: var(--mono); font-size: 10px; word-break: break-all; color: var(--text-dim); background: var(--panel-3); border-radius: 8px; padding: 6px 8px; border: 1px solid var(--line); }
+
+  /* fleet */
+  .fleet-app { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .fleet-app:first-of-type { border-top: none; }
+  .fleet-icon { flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; }
+  .fleet-app .grow { flex: 1; min-width: 0; }
+  .fleet-app b { font-size: 12.5px; letter-spacing: -0.01em; }
+  .fleet-app small { display: block; color: var(--text-dim); font-size: 10.5px; margin-top: 2px; font-family: var(--mono); }
+
+  .gate-pass { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gchip { font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; padding: 4px 9px; border-radius: 6px; background: rgba(52,211,153,.1); color: var(--ok); border: 1px solid rgba(52,211,153,.28); }
+  .gchip.warn { background: rgba(251,191,36,.09); color: var(--warn); border-color: rgba(251,191,36,.28); }
+
+  .foot { padding: 18px 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; font-size: 10px; color: var(--text-faint); font-family: var(--mono); flex-wrap: wrap; }
+
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.rail { position: static; height: auto; display: flex; gap: 6px; overflow-x: auto; padding: 12px; }
+    .rail h1, .rail .railsub, .group-label { display: none; }
+    .step { min-width: 190px; }
+    main.stage { padding: 18px 14px 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="#9D7BFF" stroke-width="1.8"/>
+      <path d="M13.2 5.5 8.6 13.2h2.6l-1.4 5.3 5.2-8h-2.7l1.9-5z" fill="#9D7BFF"/>
+    </svg>
+    OneClick Expo<span class="dot">.</span>
+  </div>
+  <nav class="links"><span>Product</span><span>Pricing</span><span>Audit report</span><span>Docs</span></nav>
+  <div class="spacer"></div>
+  <span class="chip">v0.1 · design-partner preview</span>
+  <button class="signin">Sign in</button>
+</header>
+
+<div class="layout">
+
+  <aside class="rail" aria-label="Walkthrough steps">
+    <h1>The whole machine</h1>
+    <p class="railsub">From "here's my website" (or "here's my idea") to a signed-off binary and a monthly retainer. Nine stations, one spine: evidence at every step.</p>
+
+    <div class="group-label">Sell</div>
+    <button class="step active" data-go="0"><span class="num">01</span><span><span class="t">Landing — pick your door</span><span class="d">Drop-in mode (URL in, app out) or Create mode (describe it)</span></span></button>
+    <button class="step" data-go="1"><span class="num">02</span><span><span class="t">The audit runs</span><span class="d">ocex analyzes your web app — AST, routes, tokens, seams</span></span></button>
+    <button class="step" data-go="2"><span class="num">03</span><span><span class="t">The receipt (audit report)</span><span class="d">Migratability score, escalations with names and codes, price hold</span></span></button>
+
+    <div class="group-label">Ship</div>
+    <button class="step" data-go="3"><span class="num">04</span><span><span class="t">Migration in flight</span><span class="d">Per-artifact FSM · bounded healer · escalations never auto-resolved</span></span></button>
+    <button class="step" data-go="4"><span class="num">05</span><span><span class="t">Before / after — token parity</span><span class="d">Same tokens, same 24px, same app — now native</span></span></button>
+    <button class="step" data-go="5"><span class="num">06</span><span><span class="t">Release machine</span><span class="d">EAS build → TestFlight / Play internal → 4.2 pre-flight → OTA</span></span></button>
+
+    <div class="group-label">Keep</div>
+    <button class="step" data-go="6"><span class="num">07</span><span><span class="t">Retainer — the fleet</span><span class="d">OTA updates, OS bumps, parity watch · $1.2–3k/mo per app</span></span></button>
+
+    <div class="group-label">Create mode</div>
+    <button class="step" data-go="7"><span class="num">08</span><span><span class="t">Describe it — IR disposes</span><span class="d">Prompt → closed-algebra IR → deterministic emit. Invalid intent dies here</span></span></button>
+    <button class="step" data-go="8"><span class="num">09</span><span><span class="t">Preview on your phone</span><span class="d">Instant projection: web preview + Expo Go QR, gated before you see it</span></span></button>
+  </aside>
+
+  <main class="stage">
+    <div class="crumbs">ONE CLICK EXPO <span>·</span> <b id="crumb">STATION 01 — LANDING</b></div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+    <!-- ═══════════ STATION 01 · LANDING ═══════════ -->
+    <section class="step-section visible" id="s0" aria-label="Landing">
+      <div class="panel hero">
+        <div class="hero-grid">
+          <div>
+            <h1 class="mega">Your website,<br><span class="grad">finally a real app.</span></h1>
+            <p class="sub">Not a wrapper. Not a rewrite. A fidelity migration — audited, token-exact, owned source. Or describe the app you want, and we project it into existence. Either way, it ships through the same gate.</p>
+            <div class="modecards">
+              <button class="modecard" data-go="1">
+                <span class="modeicon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7.5 10 3l7 4.5-7 4.5-7-4.5Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12.5 10 17l7-4.5" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                <span><b>Drop-in — paste your web app</b><span>acme.com or any repo → native Expo app, same design system, owned source · from $500 audit</span></span>
+              </button>
+              <button class="modecard" data-go="7">
+                <span class="modeicon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5v-7Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" stroke="#C7BEFF" stroke-width="1.5"/></svg></span>
+                <span><b>Create — describe the app</b><span>Prompt → typed IR → verified Expo app · closed vocabulary, no guessing · design partners only</span></span>
+              </button>
+            </div>
+            <div class="trust"><span>native screens, 1:1 tokens</span><span>audit-backed</span><span>apple 4.2 ready</span><span>owned source</span></div>
+          </div>
+          <div style="display:flex;gap:18px;justify-content:center;align-items:center;">
+            <!-- migrated app preview on a phone -->
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="island"></div>
+                <div class="statusbar"><span>9:41</span><span>▮▮▮ 5G ▪</span></div>
+                <div class="app-ui">
+                  <h4>Acme · Field Ops</h4>
+                  <div class="card"><div class="row"><b style="font-size:9px;color:#3F3B52;">TODAY · 6 JOBS</b><span class="pill pill-brand">ON TRACK</span></div></div>
+                  <div class="card"><div class="row"><span style="color:#14121F;font-weight:600;">HVAC repair — 41B Maple St</span><span class="pill pill-ok">SYNCED</span></div><div class="row" style="margin-top:4px;"><span style="color:#8A8699;font-size:8.5px;">Capacitor bank fault</span><span class="pill pill-warn">PART</span></div></div>
+                  <div class="card"><div class="row"><span style="color:#14121F;font-weight:600;">Weekly inspection — Depot 3</span><span class="pill pill-ok">SYNCED</span></div></div>
+                  <div class="mini-btn">+ New job</div>
+                  <div class="mini-btn alt">Photos · Quote · Invoice</div>
+                </div>
+                <div class="home-indicator"></div>
+              </div>
+            </div>
+            <div style="max-width:180px;font-size:11px;color:var(--text-dim);line-height:1.7">
+              <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--brand-soft);margin-bottom:6px;">SAME APP · BOTH SIDES</div>
+              Every pixel is the same token — <b style="color:#E4E0FF">tokens.spacing["6"] = 24</b> — on web and native. No drift. Ever.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood — the discriminated union</b><code style="color:#C7BEFF">type Door = { mode: "drop-in"; target: <span class="c">Url | Repo</span> } | { mode: "create"; prompt: <span class="c">string</span>; ir: <span class="c">IRDocument</span> }<br><span class="c">// two doors, one hallway — both compile to the same gate, the same ledger, the same EAS release path.</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 02 · AUDIT RUNS ═══════════ -->
+    <section class="step-section" id="s1" aria-label="Audit run">
+      <div class="step-head">
+        <h2 class="step-title">Paste the app. <span class="brand">Watch the gate open.</span></h2>
+        <p class="step-sub">The audit is the product demo. `ocex run` analyzes your codebase with ts-morph — routes, assets, design tokens, browser-storage seams — and writes an evidence-backed report. Nothing is auto-"fixed" to look green.</p>
+      </div>
+      <div class="grid-2-1">
+        <div class="panel pad">
+          <label class="mono" for="audit-target" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;">Web app to audit</label>
+          <div style="display:flex;gap:10px;margin:8px 0 12px;">
+            <input id="audit-target" class="prompt" style="min-height:0;padding:13px 14px;font-family:var(--mono);font-size:12px;" value="https://acme-field.example.com" spellcheck="false" />
+            <button class="btn btn-primary" id="run-audit">Run<span aria-hidden="true">→</span></button>
+          </div>
+          <div class="term" id="term" aria-live="polite"></div>
+          <div class="navrow">
+            <button class="btn btn-ghost btn-small" id="to-receipt" disabled>View the receipt →</button>
+            <span class="mono" style="font-size:10px;color:var(--text-faint);">exit 1 on purpose — 4 escalations need a human</span>
+          </div>
+        </div>
+        <div class="panel pad" style="background:var(--panel-3)">
+          <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--warn);text-transform:uppercase;margin-bottom:10px;">Escalations — named, coded, yours to decide</div>
+          <div id="esc-cards" style="display:grid;gap:10px;opacity:.25;transition:opacity .4s"></div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">runPipeline(input): <span class="c">Result&lt;Report, GateRed&gt;</span><br><span class="c">// severity-E diagnostics block verified, always. Warnings are reported, never fatal (DR-16).</span><br><span class="c">// the ledger persists to .ocex/ledger.json — kill it mid-run, rerun, it converges (DR-10).</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 03 · THE RECEIPT ═══════════ -->
+    <section class="step-section" id="s2" aria-label="Audit receipt">
+      <div class="step-head">
+        <h2 class="step-title">The receipt. <span class="brand">The sale, on paper.</span></h2>
+        <p class="step-sub">This is the audit report — the same artifact <code class="mono">ocex report</code> writes today, rendered before your eyes. It exists <em>before</em> any quote, because the quote is only honest after the analysis (DR-17).</p>
+      </div>
+      <div class="grid-1-2">
+        <div class="panel pad" style="display:flex;align-items:flex-start;justify-content:center;background:var(--panel)">
+          <div class="paper" style="width:100%;max-width:400px">
+            <div class="stamp">AUDITED</div>
+            <h3>Fidelity Audit <small>ACME-FIELD · #0041</small></h3>
+            <div class="score-ring">
+              <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Migratability score 84 of 100">
+                <circle cx="48" cy="48" r="40" stroke="#E7E5EF" stroke-width="11" fill="none"/>
+                <circle cx="48" cy="48" r="40" stroke="#6C4CF1" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="40" transform="rotate(-90 48 48)"/>
+                <text x="48" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="800" font-size="24" fill="#14121F">84</text>
+                <text x="48" y="62" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#565164">MIGRATABILITY</text>
+              </svg>
+              <div style="font-size:11px;color:var(--paper-dim);line-height:1.55">
+                <b style="color:var(--paper-ink)">Ship the app</b> — with 4 decisions that are yours, not the tool's.<br/>est. migration 3–5 weeks, 1 engineer + you.
+              </div>
+            </div>
+            <div class="buckets">
+              <div class="bucket"><b>3</b><span>Native</span></div>
+              <div class="bucket"><b>1</b><span>DOM</span></div>
+              <div class="bucket"><b>4</b><span>Escalate</span></div>
+            </div>
+            <div class="krow"><span>Routes analyzed</span><b>128</b></div>
+            <div class="krow"><span>Token contract</span><b>68 CSS vars ⇄ native TS</b></div>
+            <div class="krow"><span>Touch targets ≥ 48dp</span><b>97% pass</b></div>
+            <div class="krow"><span>Browser-storage seams</span><b>1 found → SecureStore recipe</b></div>
+            <div class="krow"><span>Severity-E diagnostics</span><b>3 (all escalated)</b></div>
+            <div class="krow"><span>Price hold</span><b>audit credited · 30 days</b></div>
+            <div class="receipt-cta">
+              <button class="btn btn-primary btn-small" data-go="3" style="flex:1;justify-content:center">Approve migration — $8,500</button>
+              <button class="btn btn-small" style="background:#fff;border:1px solid var(--paper-line);color:var(--paper-ink)" id="download-receipt">PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:12px;">Findings · severity E — nothing auto-fixed</div>
+          <div style="display:grid;gap:10px">
+            <div class="reject" style="border-color:rgba(251,191,36,.35)"><b>E_OFFGRID_PX · HIGH</b>Pricing.tsx — <span style="color:#FBBF24">p-[13px]</span> is not on the 4px grid.<br/><span class="dim">Rounded to 12px? You'd silently change your design. It stays 13px, flagged, until you decide 12 or 16.</span></div>
+            <div class="reject" style="border-color:rgba(251,191,36,.35)"><b>E_WEBONLY_IMPORT · HIGH</b>App.tsx + main.tsx — <span style="color:#FBBF24">react-router-dom</span> in native output.<br/><span class="dim">No mechanical rewrite is provably correct. Human writes the Expo Router calls; gate stays red until then.</span></div>
+            <div class="reject" style="border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07)"><b style="color:var(--danger)">E_WEB_API · CRITICAL</b>services/storage.ts — <span style="color:#F87171">localStorage</span> would crash on device.<br/><span class="dim">Migrated to expo-secure-store behind the same interface. Gate re-verifies after the change.</span></div>
+            <div class="reject" style="border-color:var(--line-strong);background:rgba(255,255,255,.03)"><b style="color:var(--text-dim)">W_CLASS_UNMAPPED · INFO</b>holo-shimmer has no native analog — quarantined to DOM mode, not faked native.<br/><span class="dim">Warnings report; they never block, never burn heal attempts (DR-16).</span></div>
+          </div>
+          <div class="check" style="margin-top:14px"><span class="bx">✓</span><span><b>What you sign:</b> the 4 escalations above + the target token contract + the store track you want (TestFlight vs internal).</span></div>
+          <div class="check"><span class="bx">✓</span><span><b>What we sign:</b> 1:1 fidelity checklist, Apple 4.2 pre-flight evidence, 30-day handoff support (Full SWE tier).</span></div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type GateStatus = { kind: "red"; blocking: <span class="c">Diagnostic[]</span> } | { kind: "green" }<br><span class="c">// "green" is not declared — it's proven: zero severity-E + zero escalated artifacts at verify time.</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 04 · MIGRATION IN FLIGHT ═══════════ -->
+    <section class="step-section" id="s3" aria-label="Migration in flight">
+      <div class="step-head">
+        <h2 class="step-title">Every file, <span class="brand">a tiny state machine.</span></h2>
+        <p class="step-sub">The ledger is the contract. <code class="mono">pending → analyzed → planned → transformed → verified | healed | escalated</code> — persisted, resumable, idempotent. Healer tries provably-safe fixes (max 2); what it can't prove, you decide.</p>
+      </div>
+      <div class="panel pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+          <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase">.ocex/ledger.json · run #0042 · live</div>
+          <div class="gate-pass">
+            <span class="gchip">transform 6/8</span><span class="gchip">verified 3/8</span><span class="gchip warn">heal 1/2 used</span><span class="gchip warn">escalated 4</span>
+          </div>
+        </div>
+        <table aria-label="Artifact states">
+          <thead><tr><th>Artifact</th><th>Mode</th><th>State</th><th>Evidence</th></tr></thead>
+          <tbody id="ledger-rows">
+            <tr><td class="mono">Home.tsx</td><td><span class="status st-dom" style="background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)">NATIVE</span></td><td><span class="status st-verified">verified</span></td><td class="dim">0 E · 0 W · 6ms</td></tr>
+            <tr><td class="mono">Settings.tsx</td><td><span class="status st-dom" style="background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)">NATIVE</span></td><td><span class="status st-verified">verified</span></td><td class="dim">0 E · 0 W</td></tr>
+            <tr><td class="mono">components/Button.tsx</td><td><span class="status st-dom" style="background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)">NATIVE</span></td><td><span class="status st-healed">healed → verified</span></td><td class="dim">1 heal: br → {"\\n"} · 0 E after</td></tr>
+            <tr><td class="mono">dom-demo.tsx</td><td><span class="status st-dom">DOM</span></td><td><span class="status st-dom">quarantined</span></td><td class="dim">'use dom' · web-only, shipped as-is</td></tr>
+            <tr><td class="mono">Pricing.tsx</td><td><span class="status" style="background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.3)">NATIVE</span></td><td><span class="status st-escalated">escalated</span></td><td class="dim">E_OFFGRID_PX p-[13px] · your call: 12 or 16</td></tr>
+            <tr><td class="mono">App.tsx</td><td><span class="status" style="background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.3)">NATIVE</span></td><td><span class="status st-escalated">escalated</span></td><td class="dim">E_WEBONLY_IMPORT react-router-dom</td></tr>
+            <tr><td class="mono">main.tsx</td><td><span class="status" style="background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.3)">NATIVE</span></td><td><span class="status st-escalated">escalated</span></td><td class="dim">E_WEBONLY_IMPORT react-router-dom</td></tr>
+            <tr><td class="mono">services/storage.ts</td><td><span class="status" style="background:rgba(248,113,113,.12);color:var(--danger);border:1px solid rgba(248,113,113,.3)">NATIVE</span></td><td><span class="status st-escalated">escalated</span></td><td class="dim">E_WEB_API localStorage → SecureStore (recipe attached)</td></tr>
+          </tbody>
+        </table>
+        <div class="navrow"><button class="btn btn-ghost btn-small" id="rearm-demo">ocex rearm Pricing.tsx --fix=16</button><span class="mono" id="rearm-note" style="font-size:10px;color:var(--text-faint);">rearm is a human act — only after the root-cause fix</span></div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type ArtifactState = "pending"|"analyzed"|"planned"|"transformed"|"verified"|"healed"|"escalated"<br><span class="c">// illegal transitions throw (DR-1). healed must re-verify — never self-promotes.</span><br><span class="c">// escalated only re-arms via human after root-cause fix (ocex rearm).</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 05 · BEFORE / AFTER ═══════════ -->
+    <section class="step-section" id="s4" aria-label="Before and after">
+      <div class="step-head">
+        <h2 class="step-title">Same pixels. <span class="brand">Different platform.</span></h2>
+        <p class="step-sub">The fidelity claim you can see: pricing screen, web (left) and native Expo build (right). Same tokens compile both — <code class="mono">p-6</code> and <code class="mono">spacing["6"]</code> are the same 24px by construction, not by inspection.</p>
+      </div>
+      <div class="panel pad">
+        <div class="grid-2" style="align-items:center">
+          <!-- BEFORE: web -->
+          <div>
+            <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:8px;">Before · fixture-web (Vite + UnoCSS)</div>
+            <div style="border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:#fff;color:#14121F">
+              <div style="background:#F1F0F6;border-bottom:1px solid #E3E1EC;padding:6px 10px;font-size:9px;font-family:var(--mono);color:#565164">acme.example.com/pricing</div>
+              <div style="padding:14px">
+                <div style="font-size:16px;font-weight:800;letter-spacing:-.02em">Plans</div>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <div style="flex:1;border:1px solid #E3E1EC;border-radius:10px;padding:10px"><b style="font-size:11px">Starter</b><div style="font-size:17px;font-weight:800">$49<span style="font-size:9px;color:#8A8699">/mo</span></div><div style="font-size:8px;color:#565164">1 crew · 100 jobs</div></div>
+                  <div style="flex:1;border:2px solid #6C4CF1;border-radius:10px;padding:10px;position:relative"><span style="position:absolute;top:-8px;right:8px;background:#6C4CF1;color:#fff;font-size:7px;padding:2px 7px;border-radius:99px;font-weight:800">POPULAR</span><b style="font-size:11px">Team</b><div style="font-size:17px;font-weight:800">$149<span style="font-size:9px;color:#8A8699">/mo</span></div><div style="font-size:8px;color:#565164">Unlimited crew · 4.2 evidence</div></div>
+                </div>
+                <div style="background:#6C4CF1;color:#fff;text-align:center;border-radius:9px;padding:7px;font-weight:800;font-size:10px;margin-top:10px;">Choose Team →</div>
+              </div>
+            </div>
+          </div>
+          <!-- AFTER: native -->
+          <div style="display:flex;justify-content:center">
+            <div>
+              <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--brand-soft);text-transform:uppercase;margin-bottom:8px;">After · Expo (iOS build #17)</div>
+              <div class="phone" style="width:212px;height:420px">
+                <div class="screen">
+                  <div class="island"></div>
+                  <div class="statusbar"><span>9:41</span><span>▮▮▮ 5G ▪</span></div>
+                  <div class="app-ui" style="gap:7px">
+                    <h4 style="font-size:15px">Plans</h4>
+                    <div class="card" style="padding:7px 8px"><div style="font-size:9px;font-weight:700;color:#3F3B52">Starter</div><div style="font-size:15px;font-weight:800;color:#14121F">$49<span style="font-size:8px;color:#8A8699">/mo</span></div></div>
+                    <div class="card" style="padding:7px 8px;border:1.6px solid #6C4CF1;position:relative"><span class="pill pill-brand" style="position:absolute;top:-6px;right:6px;font-size:6px">POPULAR</span><div style="font-size:9px;font-weight:700;color:#3F3B52">Team</div><div style="font-size:15px;font-weight:800;color:#14121F">$149<span style="font-size:8px;color:#8A8699">/mo</span></div></div>
+                    <div class="mini-btn" style="font-size:9.5px">Choose Team →</div>
+                  </div>
+                  <div class="home-indicator"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0">
+          <span class="gchip">✓ tokens.spacing["6"] = 24 on both</span>
+          <span class="gchip">✓ brand.500 interactive on both</span>
+          <span class="gchip">✓ 48dp touch targets</span>
+          <span class="gchip">✓ radius.md = 10 on both</span>
+          <span class="gchip">✓ reduced-motion respected</span>
+        </div>
+        <div class="navrow">
+          <button class="btn btn-primary" id="open-qr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="6" width="4" height="4" stroke="currentColor" stroke-width="1.3"/></svg>Preview on your phone</button>
+          <span class="mono" style="font-size:10px;color:var(--text-faint)">Expo Go · QR → live build, or TestFlight internal track</span>
+        </div>
+        <div id="qr-panel" style="display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+          <div class="qr-wrap">
+            <canvas class="qr" id="qr-canvas" width="132" height="132" role="img" aria-label="Pseudo QR placeholder — preview link"></canvas>
+            <div>
+              <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--brand-soft);text-transform:uppercase;margin-bottom:6px">Scan with Expo Go</div>
+              <div class="exp-link">exp://192.168.1.20:8081?owner=oneclick&amp;slug=acme-field&amp;source=qc&amp;bundle=preview-17</div>
+              <div class="mono" style="font-size:9.5px;color:var(--text-faint);margin-top:8px;line-height:1.7">Deterministic build · same artifact the gate verified · bundle ID com.acme.field · profile <b style="color:#C7BEFF">preview</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">tokens.spacing["6"] → 24 // px() — Uno N×4, Tachyons its own table (DR-2)<br><span class="c">// off-grid is never auto-rounded — an escalation, not an edit (DR-3)</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 06 · RELEASE MACHINE ═══════════ -->
+    <section class="step-section" id="s5" aria-label="Release">
+      <div class="step-head">
+        <h2 class="step-title">Ship it. <span class="brand">Then keep it shipped.</span></h2>
+        <p class="step-sub">EAS runs the release machine — dev → preview → production — and the store submission carries a 4.2 pre-flight evidence bundle: native affordances, no wrapper markers, real functionality beyond the WebView.</p>
+      </div>
+      <div class="panel pad">
+        <svg viewBox="0 0 900 168" width="100%" role="img" aria-label="Release timeline: EAS build preview, TestFlight, store review, OTA">
+          <line x1="40" y1="46" x2="780" y2="46" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="3 6"/>
+          <g font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#9B98AC">
+            <g><circle cx="70" cy="46" r="13" fill="#131219" stroke="#34D399" stroke-width="2"/><text x="70" y="50" text-anchor="middle" fill="#34D399" font-weight="700">1</text><text x="70" y="76" text-anchor="middle">eas build</text><text x="70" y="88" text-anchor="middle" fill="#ECEAF4">--profile preview</text><text x="70" y="100" text-anchor="middle">build #17 · 41s</text></g>
+            <g><circle cx="240" cy="46" r="13" fill="#131219" stroke="#34D399" stroke-width="2"/><text x="240" y="50" text-anchor="middle" fill="#34D399" font-weight="700">2</text><text x="240" y="76" text-anchor="middle">eas submit</text><text x="240" y="88" text-anchor="middle" fill="#ECEAF4">TestFlight · internal</text><text x="240" y="100" text-anchor="middle">24 testers · you + crew</text></g>
+            <g><circle cx="410" cy="46" r="13" fill="#131219" stroke="#FBBF24" stroke-width="2"/><text x="410" y="50" text-anchor="middle" fill="#FBBF24" font-weight="700">3</text><text x="410" y="76" text-anchor="middle">store review</text><text x="410" y="88" text-anchor="middle" fill="#ECEAF4">4.2 pre-flight cert</text><text x="410" y="100" text-anchor="middle">native nav · haptics · SecureStore</text></g>
+            <g><circle cx="580" cy="46" r="13" fill="#131219" stroke="#9D7BFF" stroke-width="2"/><text x="580" y="50" text-anchor="middle" fill="#9D7BFF" font-weight="700">4</text><text x="580" y="76" text-anchor="middle">production</text><text x="580" y="88" text-anchor="middle" fill="#ECEAF4">App Store · Play</text><text x="580" y="100" text-anchor="middle">signed by you, not us</text></g>
+            <g><circle cx="780" cy="46" r="13" fill="#131219" stroke="#9D7BFF" stroke-width="2"/><text x="780" y="50" text-anchor="middle" fill="#9D7BFF" font-weight="700">5</text><text x="780" y="76" text-anchor="middle">eas update</text><text x="780" y="88" text-anchor="middle" fill="#ECEAF4">OTA forever</text><text x="780" y="100" text-anchor="middle">rollback in one command</text></g>
+          </g>
+        </svg>
+        <div class="grid-2" style="margin-top:6px">
+          <div class="check"><span class="bx">✓</span><span><b>Store-proof, by construction:</b> native navigation (Expo Router), native storage seam, real offline SQLite for field jobs — evidence attached at submission, not emailed after rejection.</span></div>
+          <div class="check"><span class="bx">✓</span><span><b>Credentials stay yours:</b> no signing certs in the repo — <code class="mono">eas init</code> / <code class="mono">EXPO_TOKEN</code> scoped to CI's manual preview job (DR-15).</span></div>
+          <div class="check"><span class="bx">✓</span><span><b>OTA with a parachute:</b> channel-pinned updates (<code class="mono">preview</code> / <code class="mono">production</code>), instant rollback via <code class="mono">eas update:republish</code>.</span></div>
+          <div class="check"><span class="bx">✓</span><span><b>What you get on paper:</b> the migration invoice, the receipt, the 4.2 evidence bundle, the runbook.</span></div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type ReleaseStage = "preview" | "internal" | "production"<br><span class="c">// eas.json profiles (dev/preview/prod). CI gates on every PR; native builds only via manual dispatch.</span><br><span class="c">// no credentials in-repo — ever (DR-15). Apple 4.2 is the closer, not the objection (DR-17).</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 07 · RETAINER FLEET ═══════════ -->
+    <section class="step-section" id="s6" aria-label="Retainer fleet">
+      <div class="step-head">
+        <h2 class="step-title">One app becomes <span class="brand">a fleet you don't babysit.</span></h2>
+        <p class="step-sub">The retainer is boring on purpose: OTA parity pushes, OS-bump rebuilds, drift checks against the web original. You keep shipping web; we keep the native side honest.</p>
+      </div>
+      <div class="panel pad">
+        <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:6px">Acme fleet · November 2026 · $2,400/mo</div>
+        <div class="fleet-app"><div class="fleet-icon" style="background:rgba(108,76,241,.18)">🔌</div><div class="grow"><b>acme-field — iOS + Android</b><small>OTA #23 live 11/09 · drift vs web: clean · next OS bump (iOS 26.2) Dec 02</small></div><span class="pill pill-ok">HEALTHY</span></div>
+        <div class="fleet-app"><div class="fleet-icon" style="background:rgba(52,211,153,.15)">📊</div><div class="grow"><b>acme-partner — Android</b><small>OTA #11 live 11/11 · web route /invoice changed → parity patch queued · 2.1 MB delta</small></div><span class="pill pill-warn">PARITY PATCH QUEUED</span></div>
+        <div class="fleet-app"><div class="fleet-icon" style="background:rgba(251,191,36,.15)">🧾</div><div class="grow"><b>internal-crm — internal track</b><small>pending client: 4 escalated artifacts re-armed 10/28 → verified 11/03 · SLA 99.9%</small></div><span class="pill pill-brand">STABLE</span></div>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card" style="background:var(--panel-3)"><b style="font-size:11px">What's inside</b><div class="mono" style="font-size:10px;color:var(--text-dim);line-height:1.8;margin-top:6px">OTA updates · OS-bump rebuilds · drift report monthly · priority escalation review · named Slack channel</div></div>
+          <div class="card" style="background:var(--panel-3)"><b style="font-size:11px">Pricing</b><div class="mono" style="font-size:10px;color:var(--text-dim);line-height:1.8;margin-top:6px">$1,200–$3,000/mo per app · OTA deltas only · cancel quarterly · your app, your store org — always</div></div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type FleetMember = { appId: string; channel: "preview"|"production"; otaSeq: number; drift: <span class="c">"clean"|"patch_queued"</span> }<br><span class="c">// drift = diff(web routes@now, native ledger@lastVerify) — scheduled, never emergency</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 08 · DESCRIBE IT ═══════════ -->
+    <section class="step-section" id="s7" aria-label="Create mode — describe the app">
+      <div class="step-head">
+        <h2 class="step-title">Describe it. <span class="brand">The IR disposes.</span></h2>
+        <p class="step-sub">Create mode uses the same spine, run in reverse: your prompt fills a <em>closed vocabulary</em>. The model proposes; <code class="mono">buildDocument()</code> disposes. Anything outside the algebra — an impossible action, a raw hex, a phantom node — never becomes software.</p>
+      </div>
+      <div class="grid-2-1">
+        <div class="panel pad">
+          <label class="mono" for="prompt" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase">Your app, one paragraph</label>
+          <textarea class="prompt" id="prompt" spellcheck="false">A field-service quoting app. The tech sees today's jobs, taps into one, photographs the breakage, and generates a quote the customer signs on the phone.</textarea>
+          <div class="navrow">
+            <button class="btn btn-primary" id="draft-app">Draft the app <span aria-hidden="true">→</span></button>
+            <span class="mono" style="font-size:10px;color:var(--text-faint)">design partners only · 10 slots</span>
+          </div>
+          <div id="ir-out" style="display:none;margin-top:14px">
+            <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--ok);text-transform:uppercase;margin-bottom:8px">✓ Accepted by the closed algebra — 4 screens, 0 phantom elements</div>
+            <div class="ir-tree">
+              <span class="ir-node">Home</span><span class="ir-arrow">→</span><span class="ir-node">JobDetail</span><span class="ir-arrow">→</span><span class="ir-node">Camera</span><span class="ir-arrow">→</span><span class="ir-node">Quote</span>
+            </div>
+            <div class="mono" style="font-size:10px;color:var(--text-dim);line-height:1.9;margin-top:12px">
+              <div>· Home — stack vertical · jobs_today: text[label] · empty state: text[caption] · FAB: button[primary]</div>
+              <div>· JobDetail — photo strip: image[asset] ×3 · parts: input[list] · note: input[text]</div>
+              <div>· Quote — line items: stack[auto] · total: text[title] · sign: canvas → <span class="warn" style="color:var(--warn)">escalated: signature capture needs a native module — not in v1 vocabulary</span></div>
+              <div>· actions — navigate:/jobs/:id ✓ · submit:quote ✓ (advisory until wired)</div>
+            </div>
+            <div class="navrow"><button class="btn btn-primary btn-small" data-go="8">Emit &amp; preview →</button></div>
+          </div>
+        </div>
+        <div class="panel pad" style="background:var(--panel-3)">
+          <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--warn);text-transform:uppercase;margin-bottom:10px">Live rejection — the demo that matters</div>
+          <p style="font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:12px">You type: <em>“add a spinning rainbow marquee between the jobs”</em></p>
+          <div class="reject"><b>IR_NODE_KIND · rejected at the boundary</b><span style="color:#FDE68A">"marquee" is not in the algebra.</span> The build never sees it. No crash, no broken preview, no loop.<br/><br/><span class="dim">Accepted alternatives from the vocabulary:<br/>text · button · image · stack · input</span></div>
+          <div class="reject" style="margin-top:10px;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07)"><b style="color:var(--danger)">IR_COLOR_RAW_HEX · rejected</b><span style="color:#FECACA">"#FF5733" — raw hex is not a color.</span><br/><span class="dim">Closed palette: brand.500/600/700 · ink.400/600/900 · surface.base/alt · status.*<br/>This is what “failures unrepresentable” means — Valoric’s law, enforced in TS.</span></div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">buildDocument(input: unknown): <span class="c">IRDocument</span> <span class="c">// throws IrError{code, path}</span><br><span class="c">// one constructor, three call sites: fixtures, your hand, the LLM. Same gate for all of them.</span><br><span class="c">// JSON Schema ($id oneclick.app/ir/schema/v1.json) drives tool-call constrained decoding upstream.</span></code></div>
+    </section>
+
+    <!-- ═══════════ STATION 09 · PREVIEW ON YOUR PHONE ═══════════ -->
+    <section class="step-section" id="s8" aria-label="Create — preview on device">
+      <div class="step-head">
+        <h2 class="step-title">Projected, <span class="brand">not imagined.</span></h2>
+        <p class="step-sub">Two projections of one artifact, simultaneously: the web preview (instant) and Expo Go on your phone (QR). Before you see it, it already passed typecheck, tokens, build and the 48dp floor — you get velocity <em>without</em> the loop.</p>
+      </div>
+      <div class="grid-2-1">
+        <div class="panel pad" style="display:flex;justify-content:center;background:var(--panel)">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="island"></div>
+              <div class="statusbar"><span>9:41</span><span>▮▮▮ 5G ▪</span></div>
+              <div class="app-ui">
+                <h4>QuoteFlow</h4>
+                <div class="card"><div class="row"><b style="font-size:8px;color:#3F3B52;">TODAY · 4 JOBS</b><span class="pill pill-brand">LIVE</span></div></div>
+                <div class="card"><div class="row"><span style="color:#14121F;font-weight:600">HVAC repair — 41B Maple St</span><span class="pill pill-ok">9:30</span></div></div>
+                <div class="card"><div class="row"><span style="color:#14121F;font-weight:600">Leak under kitchen sink</span><span class="pill pill-warn">10:45</span></div></div>
+                <div class="card"><div class="row"><span style="color:#14121F;font-weight:600">Panel inspection — Depot 3</span><span class="pill pill-ok">13:15</span></div></div>
+                <div class="mini-btn">Photo → Quote</div>
+              </div>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <div class="mono" style="font-size:9px;letter-spacing:.2em;color:var(--ok);text-transform:uppercase">Gate — before your eyes, every time</div>
+          <div class="gate-pass" style="margin:8px 0 14px">
+            <span class="gchip">tsc --noEmit ✓</span>
+            <span class="gchip">tokens ✓ 0 raw hex</span>
+            <span class="gchip">expo export ✓</span>
+            <span class="gchip">48dp ✓</span>
+            <span class="gchip">a11y roles ✓</span>
+            <span class="gchip">reduce-motion ✓</span>
+            <span class="gchip warn">1 escalation: signature canvas</span>
+          </div>
+          <div class="qr-wrap">
+            <canvas class="qr" id="qr-canvas-2" width="120" height="120" role="img" aria-label="Pseudo QR placeholder — create-mode preview link"></canvas>
+            <div>
+              <div class="mono" style="font-size:9px;letter-spacing:.18em;color:var(--brand-soft);text-transform:uppercase;margin-bottom:6px">Scan · live on your phone</div>
+              <div class="exp-link">exp://192.168.1.20:8081?owner=oneclick&amp;slug=quoteflow&amp;source=create&amp;v=1</div>
+              <div class="mono" style="font-size:9.5px;color:var(--text-faint);margin-top:8px;line-height:1.7">created 14:02:33 · bundle #1 · IR v1 · gate green with 1 named escalation</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:8px;margin-top:14px">
+            <button class="btn btn-primary" data-go="5" style="justify-content:center">Ship via EAS — when it's yours</button>
+            <button class="btn btn-ghost" data-go="7" style="justify-content:center">Keep iterating — describe a change</button>
+          </div>
+        </div>
+      </div>
+      <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type Projection = { web: <span class="c">URL</span>; native: <span class="c">ExpoGoQR</span>; gate: <span class="c">GateReport</span> }<br><span class="c">// apps are data — canvas, text, running app: three projections of one artifact (Valoric).</span><br><span class="c">// escalations are first-class output, not failures in disguise.</span></code></div>
+    </section>
+
+    <div class="foot">
+      <span>ONECLICK EXPO — package @oneclick/* · DR-1..DR-24 · ledger is the truth</span>
+      <span>PRODUCT FLOW MOCKUP · prices = service tiers from README · not a shipped product yet</span>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CRUMBS = [
+    "STATION 01 — LANDING", "STATION 02 — THE AUDIT RUNS", "STATION 03 — THE RECEIPT",
+    "STATION 04 — MIGRATION IN FLIGHT", "STATION 05 — BEFORE / AFTER", "STATION 06 — RELEASE MACHINE",
+    "STATION 07 — RETAINER · THE FLEET", "STATION 08 — CREATE · DESCRIBE IT", "STATION 09 — CREATE · PREVIEW ON PHONE",
+  ];
+  const N = CRUMBS.length;
+  const sections = Array.from(document.querySelectorAll(".step-section"));
+  const railSteps = Array.from(document.querySelectorAll(".rail .step"));
+  const crumb = document.getElementById("crumb");
+  const bar = document.getElementById("bar");
+  let current = 0;
+
+  function go(i) {
+    current = Math.max(0, Math.min(N - 1, i));
+    sections.forEach((s, k) => s.classList.toggle("visible", k === current));
+    railSteps.forEach((b, k) => {
+      b.classList.toggle("active", k === current);
+      b.classList.toggle("done", k < current);
+    });
+    crumb.textContent = CRUMBS[current];
+    bar.style.width = ((current + 1) / N * 100).toFixed(2) + "%";
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-go]");
+    if (t) go(Number(t.getAttribute("data-go")));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") go(current + 1);
+    else if (e.key === "ArrowLeft") go(current - 1);
+  });
+
+  /* ————— Station 02: audit simulation ————— */
+  const term = document.getElementById("term");
+  const escCards = document.getElementById("esc-cards");
+  const toReceipt = document.getElementById("to-receipt");
+  const runBtn = document.getElementById("run-audit");
+  let auditRan = false;
+
+  const LINES = [
+    { cls: "ln-cmd", text: "$ ocex run --project acme-field-web --host" },
+    { cls: "ln-dim", text: "▸ analyze   412 files · 128 routes · 3 assets · 96 token candidates" },
+    { cls: "ln-dim", text: "▸ plan      6 native · 1 dom · 4 escalate · migratability 84/100" },
+    { cls: "ln-ok",  text: "✓ transform Home · Settings · Button — AST clean" },
+    { cls: "ln-warn",text: "⚠ W_CLASS_UNMAPPED holo-shimmer → quarantine: dom-demo.tsx" },
+    { cls: "ln-err", text: "✗ E_OFFGRID_PX    Pricing.tsx       p-[13px] — your call" },
+    { cls: "ln-err", text: "✗ E_WEBONLY_IMPORT App.tsx, main.tsx  react-router-dom" },
+    { cls: "ln-err", text: "✗ E_WEB_API       storage.ts        localStorage → SecureStore" },
+    { cls: "ln-dim", text: "▸ verify    3 green · 4 blocked · bounded heal exhausted (1/2)" },
+    { cls: "ln-err", text: "GATE RED — exit 1 · 4 escalations · nothing fixed silently" },
+  ];
+  const ESCALATIONS = [
+    { code: "E_OFFGRID_PX", file: "Pricing.tsx", fix: "p-[13px] → 12px or 16px (design call)", tone: "warn" },
+    { code: "E_WEBONLY_IMPORT", file: "App.tsx + main.tsx", fix: "react-router-dom → expo-router calls (human-written)", tone: "warn" },
+    { code: "E_WEB_API", file: "services/storage.ts", fix: "localStorage → expo-secure-store (recipe attached)", tone: "danger" },
+  ];
+
+  function renderEscalations() {
+    escCards.innerHTML = ESCALATIONS.map(({ code, file, fix, tone }) => `
+      <div class="reject" style="border-color:${tone === "danger" ? "rgba(248,113,113,.4);background:rgba(248,113,113,.07)" : "rgba(251,191,36,.35)"}">
+        <b ${tone === "danger" ? 'style="color:var(--danger)"' : ""}>${code}</b>${file}<br/><span class="dim">${fix}</span>
+      </div>`).join("");
+    escCards.style.opacity = "1";
+  }
+
+  function renderLine({ cls, text }) {
+    const div = document.createElement("div");
+    div.className = `ln in ${cls}`;
+    div.textContent = text;
+    term.appendChild(div);
+  }
+  function auditComplete() { renderEscalations(); toReceipt.disabled = false; }
+  function runAudit() {
+    auditRan = true;
+    runBtn.disabled = false; // replayable
+    term.innerHTML = "";
+    if (prefersReduced) {
+      LINES.forEach(renderLine);
+      auditComplete();
+      return;
+    }
+    LINES.forEach((line, i) => window.setTimeout(() => {
+      renderLine(line);
+      if (i === LINES.length - 1) auditComplete();
+    }, 260 * (i + 1)));
+  }
+  // mockup default: show the completed audit — the screenshot/review state. Run replays it live.
+  LINES.forEach(renderLine);
+  auditComplete();
+  runBtn.addEventListener("click", runAudit);
+  toReceipt.addEventListener("click", () => go(2));
+
+  /* ————— Station 04: rearm demo ————— */
+  const rearmBtn = document.getElementById("rearm-demo");
+  const rearmNote = document.getElementById("rearm-note");
+  rearmBtn.addEventListener("click", () => {
+    const rows = document.getElementById("ledger-rows").rows;
+    for (const row of rows) {
+      if (row.cells[0].textContent.includes("Pricing.tsx")) {
+        row.cells[2].innerHTML = '<span class="status st-verified">verified</span>';
+        row.cells[3].innerHTML = '<span class="dim">rearmed after fix p→16px · re-verify: 0 E · 0 new W</span>';
+      }
+    }
+    rearmNote.textContent = "fixed at the root (16px), then re-verified — gate moves because the cause moved, not because the gate loosened";
+    rearmNote.style.color = "var(--ok)";
+    rearmBtn.disabled = true;
+  });
+
+  /* ————— Station 08: draft the app ————— */
+  const draftBtn = document.getElementById("draft-app");
+  const irOut = document.getElementById("ir-out");
+  draftBtn.addEventListener("click", () => {
+    draftBtn.disabled = true;
+    draftBtn.innerHTML = prefersReduced ? "Drafted ✓" : "Drafting…";
+    window.setTimeout(() => {
+      irOut.style.display = "block";
+      draftBtn.innerHTML = "Drafted ✓ — 4 screens";
+      if (!prefersReduced) irOut.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, prefersReduced ? 0 : 900);
+  });
+
+  /* ————— Station 03: receipt download ————— */
+  document.getElementById("download-receipt").addEventListener("click", () => {
+    const text = [
+      "ONECLICK EXPO — FIDELITY AUDIT RECEIPT",
+      "======================================",
+      "Project: ACME-FIELD · receipt #0041 · 2026-11-13",
+      "Migratability: 84/100 · 3 native · 1 dom · 4 escalate",
+      "",
+      "SEVERITY E — REQUIRES YOUR DECISION:",
+      "  E_OFFGRID_PX      Pricing.tsx  p-[13px] → 12 or 16",
+      "  E_WEBONLY_IMPORT  App.tsx, main.tsx  react-router-dom",
+      "  E_WEB_API         storage.ts  localStorage → expo-secure-store",
+      "",
+      "Sign: 1) four escalations above · 2) token contract (68 vars) · 3) target track",
+      "Audit fee $500–$1,500 credited toward migration · price hold 30 days",
+      "Apple Guideline 4.2 pre-flight evidence bundle included.",
+      "— OneClick Expo · gates before you see, receipts before you sign",
+    ].join("\n");
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "acme-field-audit-0041.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  /* ————— Stations 05 & 09: pseudo-QR (deterministic, seeded) ————— */
+  function mulberry32(seed) {
+    return () => {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function drawQR(canvas, seed) {
+    const N_MOD = 21, quiet = 2, scale = canvas.width / (N_MOD + quiet * 2);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#14121F";
+    const rand = mulberry32(seed);
+    const grid = Array.from({ length: N_MOD }, () => Array.from({ length: N_MOD }, () => rand() < 0.42));
+    const finder = (r, c) => {
+      for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) { if (r + y >= 0 && r + y < N_MOD && c + x >= 0 && c + x < N_MOD) grid[r + y][c + x] = false; }
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+        const ring = y === 0 || y === 6 || x === 0 || x === 6;
+        const core = y >= 2 && y <= 4 && x >= 2 && x <= 4;
+        grid[r + y][c + x] = ring || core;
+      }
+    };
+    finder(0, 0); finder(0, N_MOD - 7); finder(N_MOD - 7, 0);
+    for (let y = 0; y < N_MOD; y++) for (let x = 0; x < N_MOD; x++) {
+      if (grid[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+    }
+  }
+  const qr1 = document.getElementById("qr-canvas");
+  const qr2 = document.getElementById("qr-canvas-2");
+  if (qr1) drawQR(qr1, 41041);
+  if (qr2) drawQR(qr2, 90211);
+  document.getElementById("open-qr").addEventListener("click", () => {
+    const panel = document.getElementById("qr-panel");
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  });
+
+  const mHash = window.location.hash.match(/^#s([0-8])$/);
+  go(mHash ? Number(mHash[1]) : 0);
+})();
+</script>
+</body>
+</html>

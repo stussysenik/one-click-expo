@@ -1,0 +1,58 @@
+# Ledger — one-click-expo build
+
+## Deliverable
+
+A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSOT, all six stages of the spec, persisted per-artifact state machines, a migrated Expo app, and the web "before" on shared tokens.
+
+## The 10 implicit state machines → explicit artifacts
+
+| # | Implicit FSM (from the brief) | Where it went explicit | Status |
+|---|---|---|---|
+| 1 | Pipeline stage machine (Analyzer→…→Healer) | `packages/pipeline/src/machine.ts` | ✅ built + exercised |
+| 2 | Per-artifact lifecycle (`analyzed→…→verified/escalated`) | `state-machine.ts` + `ledger.ts` (`.ocex/ledger.json`, atomic) | ✅ built + tested |
+| 3 | Strangulation boundary (DOM shell → native) | ledger `mode`; `apps/mobile/app/dom-demo.tsx` vs `app/index.tsx` | ✅ built + rendered |
+| 4 | Token compilation (DTCG → web CSS / native TS) | `packages/design-tokens/src/emit.mjs`; 68 CSS vars; `shadowNative` | ✅ built + consumed by both apps |
+| 5 | Verify→heal loop (bounded, escalates) | `verify.ts` + `heal.ts`; `maxAttempts=2`; `ocex rearm` | ✅ built + exercised on fixture |
+| 6 | Build/release machine | `eas.json` (dev/preview/prod) + CI `eas-preview` (manual, `EXPO_TOKEN`); web via Metro (`expo export --platform web` green) | ✅ configured / native builds pending user's EAS auth |
+| 7 | Auth migration (localStorage → secure-store) | verifier `E_WEB_API` blocks it; demo `apps/mobile/app/settings.tsx` (SecureStore load/save/delete) | ✅ built + typechecked |
+| 8 | Client engagement (Audit → Migration → Handoff → Retainer) | `/pricing` screen + README tier table + DR-17 | ✅ presented |
+| 9 | Sales conversation (Fit → Package → Decision) | encoded as the report's sign-off section (§6) + price-hold copy in pricing screen | ✅ presented |
+| 10 | REA escalation (unparsable artifacts only) | DR-14: not wired; documented escalation path in AGENTS.md | ✅ decided + documented |
+
+## Verification log (real runs, 2026-11-13)
+
+- `npm run build` — tokens, pipeline, fixture-web (vite), web-shell (vite) ✅
+- `npm test` — design-tokens 8/8, pipeline 18/18 ✅
+- `npm run typecheck` — all five workspaces incl. Expo app ✅
+- `npx expo export --platform web` — 8 bundles, 6 static routes rendered ✅
+- `ocex run --project apps/fixture-web` — plan 100/100, NATIVE modes; gate **FAIL (exit 1) by design**: escalates `App.tsx`, `main.tsx` (react-router — DR-9), `Pricing.tsx` (off-grid `p-[13px]` — DR-3), `services/storage.ts` (localStorage seam — DR-11). `Home.tsx` + `Settings.tsx` + primitives verify clean (W: `holo-shimmer` only) ✅
+- web-shell dist CSS contains all 68 emitted `--oce-*` variables ✅
+- report at `apps/fixture-web/.ocex/audit-report.md` regenerates deterministically ✅
+
+## Bugs found & fixed by the verifier during the build
+
+1. Route→file resolution used the default-export *symbol* (`"default"`) — screens never resolved. Fixed: declaration names.
+2. `<br/>` remnant in output. Fixed: `<br/>` → `{"\n"}` in transformer + healer.
+3. `.ts` service modules (the actual auth seam) were invisible to transform/verify. Fixed: DR-11 src/ mirror + `.ts` scanning.
+4. Prose ("Stored in localStorage") failed the gate. Fixed: DR-8 code-only scans.
+5. Warnings consumed heal attempts and forced escalation. Fixed: DR-16.
+6. `index.css` counted as a reachable component (phantom artifact). Fixed: import graph skips non-code.
+7. Runs were not idempotent — stale escalations forever. Fixed: DR-10 `resetRun`.
+8. `@import tokens.css` one dir level short in web-shell (vars silently absent). Fixed; bundle verified to contain 68 vars.
+
+## Open / next (not silently dropped)
+
+- [ ] **PRODUCT:** `docs/product/vision-and-system-design.md` — owner answered 2026-11-13 (same repo DR-18, both modes DR-19, services-first DR-20, TS port of Valoric IR DR-21, Expo Router portal stack DR-22, EAS-not-farm builds DR-23, name stays DR-24). Phase 1 plan: `docs/product/phase-1.md` (Track A hosted Drop-in + Track B scaffolding).
+  - [x] B1 — `packages/ir` closed-algebra IR (validators, schema, deterministic emitter) — 26/26 tests ✅
+  - [x] Product mockup — `docs/product/mockup-one-click-expo.html` (9 stations, click-through, screenshot-verified) — **owner visual review pending**
+  - [ ] B2 — `packages/emitter`: IR → full `out/` tree; emitted output compiles in a scratch app
+  - [ ] B3 — template gallery *spec* (8–12 starters); owner picks 3 to build
+  - [ ] A1 — `ocex run --host` job manifest; default CLI unchanged
+  - [ ] A2 — `apps/worker` crash-resumable file queue
+  - [ ] A3 — `apps/portal` Expo Router/Clerk; **owner visual review gate before styling hardens**
+  - [ ] A4 — Stripe audit-tier checkout + webhook provisioning
+- [ ] User runs `eas init` + `eas build` (needs their Expo auth) — config is ready
+- [ ] Fix fixture `p-[13px]` by design decision (12 or 16), rearm, watch gate move
+- [ ] Decide remaining `dom`-mode screens for a real client; wire REA only behind the DR-14 trigger
+- [ ] Optional: NativeWind in the client template (DR-12), EAS Update path filter in CI
+- [ ] Visual side-by-side (web-shell vs mobile) — needs a device/simulator session

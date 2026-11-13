@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>OneClick Expo — audit receipt · {{date}}</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace; color: #14121F; font-size: 10.5pt; line-height: 1.5; }
+  header { border-bottom: 2px solid #14121F; padding-bottom: 10pt; margin-bottom: 16pt; }
+  h1 { font-size: 15pt; letter-spacing: .12em; }
+  .tag { font-size: 7.5pt; letter-spacing: .14em; color: #565164; text-transform: uppercase; margin-top: 2pt; }
+  .meta { display: flex; justify-content: space-between; font-size: 8pt; color: #565164; margin: 10pt 0 0; border-top: 1px dashed rgba(20,18,31,.35); padding-top: 8pt; }
+  h2 { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: #565164; border-bottom: 1px solid #14121F; padding-bottom: 4pt; margin: 14pt 0 6pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  th { text-align: left; text-transform: uppercase; letter-spacing: .12em; font-size: 6.5pt; color: #565164; border-bottom: 1px solid #14121F; padding: 2pt 2pt 4pt; }
+  td { padding: 3pt 2pt; border-bottom: 1px dashed rgba(20,18,31,.2); vertical-align: top; }
+  .score { display: flex; align-items: baseline; gap: 14pt; margin: 10pt 0; }
+  .score b { font-size: 40pt; letter-spacing: -.02em; }
+  .score span { font-size: 7.5pt; color: #565164; letter-spacing: .14em; text-transform: uppercase; }
+  .gate { display: inline-block; font-size: 8.5pt; letter-spacing: .2em; border: 1.5px solid #14121F; border-radius: 4pt; padding: 2pt 8pt; margin: 4pt 0 0; }
+  .gate.red { border-color: #B4232F; color: #B4232F; }
+  .gate.green { border-color: #0E7A52; color: #0E7A52; }
+  .esc { font-size: 8pt; }
+  .esc b { letter-spacing: .04em; }
+  footer { border-top: 2px solid #14121F; margin-top: 16pt; padding-top: 8pt; font-size: 7pt; color: #565164; }
+  .sig { display: flex; gap: 30pt; margin-top: 14pt; }
+  .sig div { flex: 1; border-top: 1px solid #14121F; padding-top: 4pt; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #565164; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ONECLICK EXPO</h1>
+  <div class="tag">audit receipt · migration evidence · {{date}}</div>
+  <div class="meta"><span>project <b>{{project}}</b></span><span>receipt <b>#{{receiptNo}}</b></span></div>
+</header>
+
+<section>
+  <h2>Migratability</h2>
+  <div class="score"><b>{{score}}</b><span>/ 100<br/>migratability<br/>plan estimate</span></div>
+  <div class="gate {{gateClass}}">GATE: {{gate}}</div>
+  <p style="font-size:8pt;margin-top:6pt">{{routesLine}} route(s) analyzed · {{filesLine}} component file(s) reachable · {{escalationsLine}}</p>
+</section>
+
+<section>
+  <h2>Token contract (web ⇄ native)</h2>
+  <p style="font-size:8pt">{{tokenSummary}}</p>
+</section>
+
+<section>
+  <h2>{{diagHeading}}</h2>
+  <div class="esc">{{diagnosticsRows}}</div>
+</section>
+
+<section>
+  <h2>Sign-off</h2>
+  <p style="font-size:8pt">{{signoffHint}}</p>
+  <div class="sig"><div>client · date</div><div>oneclick expo · date</div></div>
+</section>
+
+<footer>
+  Generated from real pipeline output (analysis.json · plan.json · ledger.json · verify). No figure on this page was hand-typed. Reproduce: <b>npm run ocex -- run --project {{project}}</b><br/>
+  OneClick Expo · gates before you see · receipts before you sign · {{date}}
+</footer>
+</body>
+</html>

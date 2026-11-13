@@ -17,6 +17,7 @@ import { heal, rearm } from "./heal.js";
 import { runPipeline } from "./machine.js";
 import { loadLedger, saveLedger, ledgerSummary } from "./ledger.js";
 import { writeReport } from "./report.js";
+import { generateReceipt } from "./report/receipt.js";
 import type { AnalysisReport, ConversionPlan, VerificationResult } from "./types.js";
 
 const isTTY = process.stdout.isTTY && !process.env.NO_COLOR;
@@ -52,7 +53,7 @@ COMMANDS
   heal             Stage 6 — apply provably-safe fixes, escalate the rest
   run              Full pipeline: analyze→plan→extract→transform→verify→heal→report
   status           Show the per-artifact state machine (the ledger)
-  report           Regenerate and print .ocex/audit-report.md
+  report           Regenerate and print .ocex/audit-report.md (--pdf writes .ocex/audit-receipt.pdf via system browser; --out sets the target)
   rearm <file>     Human re-arm of an escalated artifact after root-cause fix
 
 ENVIRONMENT
@@ -75,6 +76,8 @@ const { values, positionals } = parseArgs({
     json: { type: "boolean", default: false },
     "max-attempts": { type: "string" },
     "fail-on": { type: "string" },
+    pdf: { type: "boolean", default: false },
+    out: { type: "string" },
   },
   allowPositionals: true,
 });
@@ -209,6 +212,14 @@ try {
         const verification = verifyTree(join(projectRoot, ".ocex", "out"));
         const md = writeReport(projectRoot, analysis, conversionPlan, verification, loadLedger(projectRoot));
         process.stdout.write(md);
+        if (values.pdf) {
+          const result = generateReceipt(projectRoot, { out: values.out });
+          if (!result.ok) {
+            process.stderr.write(`${c.red("receipt failed")}: ${result.message}\n`);
+            process.exit(result.exitCode);
+          }
+          process.stdout.write(`receipt → ${result.pdfPath}\n`);
+        }
       } else {
         process.stderr.write("no .ocex/analysis.json — run `ocex run` first\n");
         process.exit(2);

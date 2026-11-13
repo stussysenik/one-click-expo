@@ -15,10 +15,10 @@
 
 ## Task 3 — Receipt generator — `report --pdf` (`receipt-pdf` spec)
 
-- [ ] 3.1 Add `packages/pipeline/src/report/receipt-template.html` + `receipt.ts` generator (HTML from structured audit JSON; fail-fast on missing score/identifier/diagnostics with exit 3 and named missing field). Verify: generation against fixture report succeeds; generation with deliberately stripped report fails with the named-field error and exit 3.
-- [ ] 3.2 Shell to system browser for PDF (`google-chrome`/`chromium`/`chrome`, detection in order; exit 2 with install line if none). Verify: on this machine the PDF is produced; temporarily renaming PATH lookup yields exit 2 (unit-test the detector with an injected missing-path).
-- [ ] 3.3 Self-check embedded: assert text layer contains score line, project id, ≥1 diagnostic code; invalidate artifact otherwise. Verify: corrupted-template test case yields non-zero and no PDF retained.
-- [ ] 3.4 Wire `ocex report --pdf [--out <path>]`; update README quickstart with the two-command receipt flow; verify: `npm run ocex -- report --project apps/fixture-web --pdf` produces a printable file end-to-end.
+- [x] 3.1 Add `packages/pipeline/src/report/receipt-template.html` + `receipt.ts` generator (HTML from structured audit JSON; fail-fast on missing score/identifier/diagnostics with exit 3 and named missing field). Verify: generation against fixture report succeeds; generation with deliberately stripped report fails with the named-field error and exit 3.
+- [x] 3.2 Shell to system browser for PDF (`google-chrome`/`chromium`/`chrome`, detection in order; exit 2 with install line if none). Verify: on this machine the PDF is produced; temporarily renaming PATH lookup yields exit 2 (unit-test the detector with an injected missing-path).
+- [x] 3.3 Self-check embedded: assert text layer contains score line, project id, ≥1 diagnostic code; invalidate artifact otherwise. Verify: corrupted-template test case yields non-zero and no PDF retained.
+- [x] 3.4 Wire `ocex report --pdf [--out <path>]`; update README quickstart with the two-command receipt flow; verify: `npm run ocex -- report --project apps/fixture-web --pdf` produces a printable file end-to-end.
 
 ## Task 4 — The migration — proof, not theater
 

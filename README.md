@@ -15,7 +15,7 @@ This repo is the working engine behind that service, plus the demo that proves i
 ```bash
 npm install          # npm workspaces (hoisted — chosen for RN/Metro resilience)
 npm run build        # tokens → pipeline → both web apps
-npm test             # 26 unit tests (node:test)
+npm test             # 68 unit tests across three workspaces (node:test)
 npm run typecheck    # all workspaces, incl. the Expo app
 npm run ocex -- run --project apps/fixture-web   # the migration, end to end
                      # alias: npm run demo
@@ -28,6 +28,15 @@ npm run ocex -- run --project apps/fixture-web   # the migration, end to end
 - `apps/fixture-web/.ocex/out/` — the deterministic transform output
 
 **Exit code is honest:** `0` only if the gate passes with zero severity-E diagnostics and zero escalated artifacts. On the fixture it exits `1` on purpose — it escalates the four things a human must decide (react-router rewrite ×2, off-grid `p-[13px]`, and the `localStorage` auth seam) instead of silently "fixing" them.
+
+**Two commands to the client artifact** — the audit becomes a print-ready PDF:
+
+```bash
+npm run ocex -- run --project apps/fixture-web    # analysis + gate + ledger + audit-report.md
+npm run ocex -- report --project apps/fixture-web --pdf   # receipt → .ocex/audit-receipt.pdf
+```
+
+The receipt contains only real pipeline output (score, route verdicts, every severity-E diagnostic with file:line, gate verdict, sign-off block). No figure is hand-typed; missing fields abort generation (exit 3), a missing browser aborts with install instructions (exit 2), and the PDF's text layer is self-checked against the score, project and ≥1 diagnostic code before it is allowed to leave the tool (exit 4 otherwise).
 
 ## The mobile app
 

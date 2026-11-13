@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p . && cp src/report/receipt-template.html dist/report/receipt-template.html",
     "test": "node --test \"test/*.test.mjs\"",
     "typecheck": "tsc -p . --noEmit"
   },

@@ -20,25 +20,36 @@ The pin is recorded in each repo's README (`fork of vercel/commerce @ f7521d5, M
 
 ```bash
 # from the monorepo root, on a clean tree
-git subtree split --prefix=showcase/commerce-web   -b scratch/showcase-web-split
-git subtree split --prefix=showcase/commerce-native -b scratch/showcase-native-split
+git subtree split --prefix=showcase/commerce-web -b scratch/showcase-web-split
 git log --oneline -3 scratch/showcase-web-split      # must resolve; fork squash + NOTICE on top
-git log --oneline -3 scratch/showcase-native-split
-git branch -D scratch/showcase-web-split scratch/showcase-native-split   # scratch, delete
+git branch -D scratch/showcase-web-split             # scratch, delete
 ```
 
-Verified resolving on 2026-11-14 (both `scratch/*-split` branches produced linear history and were deleted).
+Verified resolving on 2026-11-14: 1458 commits of upstream history, deterministic across runs (two invocations produced `c2d3add8…`).
+
+**The native prefix does not subtree-split in this git** (`fatal: no new revisions were found`, reproducible on the prefix and its subdirs — the prefix entered as regular files, with no grafted subtree history for the split algorithm to anchor to). That is expected and harmless: the native app has no upstream history to preserve. It publishes as a **fresh import** instead, verified locally 2026-11-14:
+
+```bash
+# snapshot extract — what the fresh import publishes (stripped to repo root)
+git archive HEAD showcase/commerce-native | tar -t --strip-components=2 | wc -l   # 29 entries
+```
+
+The fresh import is the correct method there; forcing subtree history for it would fabricate provenance that never existed.
 
 ## Full publish (owner, per repo)
 
 ```bash
+# web fork: subtree split preserves upstream provenance
 git subtree split --prefix=showcase/commerce-web -b publish/web
 git remote add showcase-web git@github.com:<owner>/oneclickexpo-showcase-web.git   # owner's namespace
 git push showcase-web publish/web:main
 
-git subtree split --prefix=showcase/commerce-native -b publish/native
+# native side: fresh import (no upstream history exists to preserve)
+rm -rf /tmp/oneclickexpo-showcase-native && mkdir -p /tmp/oneclickexpo-showcase-native
+git archive HEAD showcase/commerce-native | tar -x -C /tmp/oneclickexpo-showcase-native --strip-components=2
+cd /tmp/oneclickexpo-showcase-native && git init -b main && git add -A && git commit -m "showcase: native side of the vercel/commerce → OneClick Expo migration"
 git remote add showcase-native git@github.com:<owner>/oneclickexpo-showcase-native.git
-git push showcase-native publish/native:main
+git push -u showcase-native main
 ```
 
 Then, per repo:

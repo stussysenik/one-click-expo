@@ -2,9 +2,9 @@
 
 ## Task 1 — Showcase web fork (the "before" side)
 
-- [ ] 1.1 Vendor `vercel/commerce` at a pinned SHA via `git subtree add showcase/commerce-web --squash`; commit `showcase/commerce-web/NOTICE` (pinned SHA, MIT text, upstream URL) with the subtree. Verify: `git log --oneline -1 showcase/commerce-web` shows the squash and `npm pkg get name` in that dir reads upstream's name.
-- [ ] 1.2 Snapshot the catalog to `showcase/shared/catalog.json` (products, images as plain URLs, no remote fetch fallback required) from the fork's sample env; verify: JSON parses, ≥6 products, matches fork's demo data fields.
-- [ ] 1.3 Add root scripts `showcase:web` (build) and `showcase:web:dev` in `package.json` workspace-independent (plain scripts, not workspaces globs); verify: `npm run showcase:web` exits 0 on this machine and prints the local URL.
+- [x] 1.1 Vendor `vercel/commerce` at a pinned SHA via `git subtree add showcase/commerce-web --squash`; commit `showcase/commerce-web/NOTICE` (pinned SHA, MIT text, upstream URL) with the subtree. Verify: `git log --oneline -1 showcase/commerce-web` shows the squash and `npm pkg get name` in that dir reads upstream's name.
+- [x] 1.2 Snapshot the catalog to `showcase/shared/catalog.json` (products, images as plain URLs, no remote fetch fallback required) from the fork's sample env; verify: JSON parses, ≥6 products, matches fork's demo data fields.
+- [x] 1.3 Add root scripts `showcase:web` (build) and `showcase:web:dev` in `package.json` workspace-independent (plain scripts, not workspaces globs); verify: `npm run showcase:web` exits 0 on this machine and prints the local URL.
 
 ## Task 2 — Capability matrix — `analyze` stage (`capability-matrix` spec)
 

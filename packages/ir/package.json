@@ -1,0 +1,23 @@
+{
+  "name": "@oneclick/ir",
+  "version": "0.1.0",
+  "description": "Closed-algebra intermediate representation for OneClick Expo — apps are data; the canvas, the text, and the running app are projections of one artifact. Invalid trees are unrepresentable.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "keywords": [
+    "ir",
+    "compiler",
+    "expo",
+    "react-native"
+  ]
+}

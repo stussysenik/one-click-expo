@@ -1,0 +1,10 @@
+/* Compiled CSS variables emitted from the same tokens.json the native app consumes. */
+@import "../../../packages/design-tokens/dist/tokens.css";
+
+body {
+  margin: 0;
+  font-family: var(--oce-typography-families-sans, Inter, -apple-system, sans-serif);
+  background: var(--oce-color-surface-alt, #f6f5fa);
+  color: var(--oce-color-ink-900, #0f0d1a);
+  -webkit-font-smoothing: antialiased;
+}

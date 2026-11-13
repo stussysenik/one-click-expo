@@ -1,0 +1,24 @@
+{
+  "name": "@oneclick/pipeline",
+  "version": "0.1.0",
+  "description": "Auditable web\u2192Expo fidelity migration pipeline: analyze \u2192 plan \u2192 extract \u2192 transform \u2192 verify \u2192 heal, with a persisted per-artifact ledger.",
+  "type": "module",
+  "bin": {
+    "ocex": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@oneclick/design-tokens": "*",
+    "ts-morph": "^28.0.0"
+  }
+}

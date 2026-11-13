@@ -1,0 +1,22 @@
+{
+  "name": "@oneclick/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "scripts": {
+    "build": "tsc -p . && node src/emit.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "devDependencies": {}
+}

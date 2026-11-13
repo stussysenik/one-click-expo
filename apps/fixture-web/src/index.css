@@ -1,0 +1,19 @@
+/* Fixture web styles — design tokens as CSS custom properties (compiled by web-shell's Uno setup). */
+:root {
+  --oce-brand-500: #6c4cf1;
+  --oce-brand-600: #5a3de0;
+  --oce-ink-900: #0f0d1a;
+  --oce-ink-400: #8a8699;
+  --oce-surface-base: #ffffff;
+  --oce-surface-alt: #f6f5fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--oce-ink-900);
+  background: var(--oce-surface-alt);
+  -webkit-font-smoothing: antialiased;
+}

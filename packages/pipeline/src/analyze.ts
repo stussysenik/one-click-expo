@@ -62,7 +62,7 @@ function detectStack(pkg: { dependencies?: Record<string, string>; devDependenci
 function findEntry(projectRoot: string, framework: StackInfo["framework"]): string | null {
   const candidates =
     framework === "next"
-      ? ["app/layout.tsx", "pages/_app.tsx", "src/app/layout.tsx"]
+      ? ["app/layout.tsx", "src/app/layout.tsx", "app/page.tsx", "src/app/page.tsx", "pages/_app.tsx", "pages/_document.tsx"]
       : ["src/main.tsx", "src/index.tsx", "src/main.jsx", "src/index.jsx", "src/App.tsx"];
   for (const c of candidates) {
     if (existsSync(join(projectRoot, c))) return c;
@@ -75,6 +75,31 @@ function findEntry(projectRoot: string, framework: StackInfo["framework"]): stri
     if (m && m[1]) return m[1].replace(/^\//, "");
   }
   return null;
+}
+
+/**
+ * Next.js App Router route discovery — filesystem walk of app/** /page.*.
+ * Route groups "(name)" and parallel slots "@slot" do not appear in the URL.
+ * Element is the page's default-export component name (best effort).
+ */
+function discoverNextAppRoutes(projectRoot: string, componentFiles: AnalysisReport["componentFiles"]): AnalysisReport["routes"] {
+  const appDirs = [join(projectRoot, "app"), join(projectRoot, "src", "app")];
+  const routes: AnalysisReport["routes"] = [];
+  for (const appDir of appDirs) {
+    if (!existsSync(appDir)) continue;
+    for (const page of walkFiles(appDir, [".tsx", ".jsx", ".ts", ".js"])) {
+      const base = basename(page);
+      if (!/^page\.(tsx|jsx|ts|js)$/.test(base)) continue;
+      const rel = relative(appDir, page).split("\\").join("/");
+      const segments = rel.split("/").slice(0, -1).filter((seg) => !/^\(.*\)$/.test(seg) && !seg.startsWith("@"));
+      const path = "/" + segments.join("/");
+      const pageRel = relative(projectRoot, page).split("\\").join("/");
+      const element = componentFiles.find((c) => c.path === pageRel)?.componentName ?? base.replace(/\.(tsx|jsx|ts|js)$/, "");
+      routes.push({ path: path === "/" ? "/" : path, element });
+    }
+  }
+  routes.sort((a, b) => a.path.localeCompare(b.path));
+  return routes;
 }
 
 function approxProps(sf: SourceFile, componentName: string | null): number {
@@ -126,9 +151,9 @@ export function analyze(projectRoot: string): AnalysisReport {
     if (!sf) continue;
     for (const imp of sf.getImportDeclarations()) {
       const spec = imp.getModuleSpecifierValue();
-      if (!spec.startsWith(".") && !spec.startsWith("/")) continue;
       // Non-code imports (css, assets, json) are not part of the component graph
       if (/\.(css|scss|less|sass|json|svg|png|jpe?g|gif|webp|woff2?)$/.test(spec)) continue;
+      // Try relative, then root (baseUrl) resolution — package names resolve nowhere and drop out
       const resolved = resolveImport(projectRoot, join(current, ".."), spec);
       if (resolved) queue.push(resolved);
     }
@@ -176,6 +201,12 @@ export function analyze(projectRoot: string): AnalysisReport {
       routes.push({ path, element: elementMatch?.[1] ?? null });
     }
   }
+  if (framework === "next") {
+    const seen = new Set(routes.map((r) => r.path));
+    for (const r of discoverNextAppRoutes(projectRoot, componentFiles)) {
+      if (!seen.has(r.path)) routes.push(r);
+    }
+  }
   if (routes.length === 0) routes.push({ path: "/", element: "App" });
 
   // ---- state libraries ----
@@ -213,8 +244,14 @@ export function analyze(projectRoot: string): AnalysisReport {
 }
 
 function resolveImport(projectRoot: string, fromDir: string, spec: string): string | null {
+  // baseUrl-style absolute imports ("components/x" when tsconfig baseUrl is ".")
+  if (!spec.startsWith(".") && !spec.startsWith("/") && !spec.startsWith("@")) {
+    const rooted = resolveImport(projectRoot, projectRoot === fromDir ? projectRoot : projectRoot, `./${spec}`);
+    if (rooted) return rooted;
+  }
   const base = join(fromDir, spec);
-  const candidates = [base, `${base}.tsx`, `${base}.jsx`, `${base}.ts`, `${base}.js`, join(base, "index.tsx"), join(base, "index.jsx"), join(base, "index.ts"), join(base, "index.js")];
+  // extension candidates first — a plain directory match would swallow its index.*
+  const candidates = [`${base}.tsx`, `${base}.jsx`, `${base}.ts`, `${base}.js`, join(base, "index.tsx"), join(base, "index.jsx"), join(base, "index.ts"), join(base, "index.js")];
   for (const c of candidates) if (existsSync(c)) return c;
   return null;
 }

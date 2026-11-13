@@ -108,3 +108,72 @@ describe("dual-format gate — renderMatrixSection/parseMatrixSection", () => {
     assert.match(md, /E_WEB_API/);
   });
 });
+
+describe("analyze — Next App Router + baseUrl", () => {
+  it("discovers routes from app/ pages, strips route groups, keeps brackets", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "ocex-next-"));
+    const files = {
+      "package.json": JSON.stringify({ dependencies: { next: "15.0.0", react: "19.0.0" } }),
+      "app/page.tsx": "export default function Home() { return null }",
+      "app/product/[handle]/page.tsx": "export default function P() { return null }",
+      "app/(marketing)/pricing/page.tsx": "export default function Pricing() { return null }",
+      "app/api/revalidate/route.ts": "export async function POST() { return Response.json({}) }",
+    };
+    for (const [rel, contents] of Object.entries(files)) {
+      const full = join(dir, rel);
+      mkdirSync(join(full, ".."), { recursive: true });
+      writeFileSync(full, contents);
+    }
+    const { analyze } = await import("../dist/analyze.js");
+    const report = analyze(dir);
+    const paths = report.routes.map((r) => r.path).sort();
+    assert.deepEqual(paths, ["/", "/pricing", "/product/[handle]"]);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("resolves baseUrl-style imports (components/…) from a package.json with baseUrl . importers", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "ocex-baseurl-"));
+    const files = {
+      "package.json": JSON.stringify({ dependencies: { next: "15.0.0", react: "19.0.0" } }),
+      "tsconfig.json": JSON.stringify({ compilerOptions: { baseUrl: "." } }),
+      "app/page.tsx": "import { Local } from 'components/local'; export default function P() { return Local ? null : null }",
+      "components/local.tsx": "export const Local = 1;",
+    };
+    for (const [rel, contents] of Object.entries(files)) {
+      const full = join(dir, rel);
+      mkdirSync(join(full, ".."), { recursive: true });
+      writeFileSync(full, contents);
+    }
+    const { analyze } = await import("../dist/analyze.js");
+    const report = analyze(dir);
+    assert.ok(report.reachableComponents.includes("components/local.tsx"), "baseUrl-resolved dep must be reachable");
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("flags async default-export Next pages as serverOnly (RSC by construction)", async () => {
+    const { buildCapabilityMatrix } = await import("../dist/analysis/matrix.js");
+    const dir = mkdtempSync(join(tmpdir(), "ocex-rsc-"));
+    const files = {
+      "app/product/[handle]/page.tsx": "export default async function P() { return null }",
+    };
+    for (const [rel, contents] of Object.entries(files)) {
+      const full = join(dir, rel);
+      mkdirSync(join(full, ".."), { recursive: true });
+      writeFileSync(full, contents);
+    }
+    const analysis = {
+      root: dir,
+      stack: { framework: "next", ui: ["next"], styling: ["css"], state: [], hasReactNativeDeps: false },
+      entry: "app/layout.tsx",
+      reachableComponents: [],
+      routes: [{ path: "/product/[handle]", element: "P" }],
+      componentFiles: [{ path: "app/product/[handle]/page.tsx", loc: 5, componentName: "P", approxProps: 0 }],
+      stateLibraries: [],
+      webOnlyApis: [],
+    };
+    const m = buildCapabilityMatrix(dir, analysis);
+    assert.equal(m.routes[0].verdict, "BLOCKED");
+    assert.ok(m.capabilities.find((c) => c.capability === "ssr-only"));
+    rmSync(dir, { recursive: true, force: true });
+  });
+});

@@ -3,7 +3,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { SyntaxKind, type SourceFile } from "ts-morph";
 
-const IGNORED = new Set(["node_modules", ".git", ".ocex", "dist", "build", ".expo", "coverage"]);
+const IGNORED = new Set(["node_modules", ".git", ".ocex", "dist", "build", ".expo", "coverage", ".next", ".turbo", ".vercel", ".svelte-kit"]);
 
 export function* walkFiles(root: string, exts: readonly string[]): Generator<string> {
   const entries = readdirSync(root, { withFileTypes: true });

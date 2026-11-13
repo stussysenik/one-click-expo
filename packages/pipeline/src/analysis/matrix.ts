@@ -76,7 +76,13 @@ function scanFile(sf: SourceFile, rel: string, framework: string): FileFacts {
   return {
     rel,
     payments: imports.some((m) => /stripe|braintree|paypal|square\.com|@lemon/i.test(m)),
-    serverOnly: framework === "next" && (/(^|\n)\s*["']use server["']/m.test(text) || imports.includes("server-only")),
+    serverOnly:
+      framework === "next" &&
+      (/(^|\n)\s*["']use server["']/m.test(text) ||
+        imports.includes("server-only") ||
+        (!/(^|\n)\s*["']use client["']/m.test(text) &&
+          /export\s+default\s+async\s+function/.test(text) &&
+          /(^|\/)(page|layout|loading|template|default)\.(tsx|jsx|ts|js)$/.test(rel))),
     storage: hits(/localStorage/g) + hits(/sessionStorage/g) + hits(/document\.cookie/g),
     authContext: /signIn|signOut|getSession|refreshToken|accessToken/.test(code) || /auth|login|session|token/i.test(rel),
     media: /getUserMedia|MediaRecorder|captureStream/.test(code),
@@ -96,9 +102,12 @@ function importClosure(projectRoot: string, entryRel: string, sources: Map<strin
     if (!sf) continue; // files outside the scanned set carry no facts
     for (const imp of sf.getImportDeclarations()) {
       const spec = imp.getModuleSpecifierValue();
-      if (!spec.startsWith(".")) continue;
+      const isRelative = spec.startsWith(".");
+      const isAbsoluteFromRoot = !spec.startsWith("@" /** alias unresolved */) && !spec.startsWith("/") && !spec.startsWith(".");
+      if (!isRelative && !isAbsoluteFromRoot) continue;
       if (/\.(css|scss|less|sass|json|svg|png|jpe?g|gif|webp|woff2?)$/.test(spec)) continue;
-      const resolved = resolveRelative(projectRoot, join(full, ".."), spec);
+      const fromDir = isRelative ? join(full, "..") : projectRoot;
+      const resolved = resolveRelative(projectRoot, fromDir, isRelative ? spec : `./${spec}`);
       if (resolved && !out.has(resolved)) {
         out.add(resolved);
         queue.push(resolved);

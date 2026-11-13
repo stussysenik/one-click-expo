@@ -56,3 +56,16 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
 - [ ] Decide remaining `dom`-mode screens for a real client; wire REA only behind the DR-14 trigger
 - [ ] Optional: NativeWind in the client template (DR-12), EAS Update path filter in CI
 - [ ] Visual side-by-side (web-shell vs mobile) — needs a device/simulator session
+
+## Showcase change — evidence + capture (2026-11-14)
+
+- [x] Tasks 4.1–4.5 landed (spike → extraction → native app → audit-summary); commit trail on `feat/showcase-vercel-commerce`
+- [x] `showcase/commerce-native/eas.json` — preview profile (internal distribution, APK on Android, iOS internal)
+- [ ] **BLOCKED (user action, `eas init` + first build):** native preview build on a physical device + QR/side-by-side screenshot set not produced. To unblock, the owner runs, in `showcase/commerce-native/`:
+  1. `npx --yes eas-cli init --account senik456` (creates the EAS project, writes `extra.eas.projectId`)
+  2. `npx --yes eas-cli build --platform android --profile preview` (free; APK installable directly) and/or
+     `npx --yes eas-cli build --platform ios --profile preview` (needs Apple Developer Program membership for device install)
+  3. Share the build URL; screenshot set then lands in `showcase/media/`
+- [ ] GitHub remote for the repo still blocked on owner word (roadmap M0.1); CI runs locally-verifiable gates only until then
+- [ ] `ocex analyze` does not discover Expo Router routes (provisional `/` fallback, see audit-summary decision 17) — pipeline follow-up, not a fix-by-hand
+- [ ] Fixture `p-[13px]` — owner's design call (12 or 16); gate escalation is intentional until then

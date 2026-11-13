@@ -23,3 +23,6 @@ apps/fixture-web/.ocex/
 # expo export scratch
 dist-test/
 apps/*/.ocex/
+
+# next.js build output (showcase fork)
+.next/

@@ -25,3 +25,6 @@ Owner said push. Created private `stussysenik/one-click-expo`; pushed main (6f1e
 
 ## 2026-11-14 — docs/mocks convention (decision 9 of the tooling pass)
 Owner: "create the docs/mocks" — option 1: README codifies mock-first layout (dated slug, self-contained, owner visual gate before production code, fiction labeling, never a fake `verified`); biome.json gains `!!docs/mocks`; pre-convention mockups remain in `docs/product/` (relocation is a separate decision — references are spread across ledger/journal/decisions). Why: same doctrine the owner runs in sentence-selection-expo — one decision per artifact, review happens on pixels.
+
+## 2026-11-14 — feat merged to main (owner: "Merge it")
+Fast-forward: main 6f1ec97 → 79609ce8 (all 38+ commits — showcase, strategy docs, tooling pass, remote setup, docs/mocks). No merge commit — linear history kept. pnpm CI runs on this push; main now carries the gate (pnpm/turbo/biome), not the old npm workflow. The feat branch remains on the remote for reference; deletion is a separate decision.

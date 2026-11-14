@@ -75,7 +75,7 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
   2. `npx --yes eas-cli build --platform android --profile preview` (free; APK installable directly) and/or
      `npx --yes eas-cli build --platform ios --profile preview` (needs Apple Developer Program membership for device install)
   3. Share the build URL; screenshot set then lands in `showcase/media/`
-- [x] **GitHub remote (M0.1):** `stussysenik/one-click-expo` (private) created 2026-11-14; `main` + `feat/showcase-vercel-commerce` (38 commits) pushed; no merge yet — main's old npm-based CI runs on push, pnpm CI goes live after feat merges to main
+- [x] **GitHub remote (M0.1):** `stussysenik/one-click-expo` (private) created 2026-11-14; `main` + `feat/showcase-vercel-commerce` pushed; feat ff-merged into `main` 2026-11-14 (6f1ec97 → 79609ce8), pnpm CI live on `main`; feat branch kept for reference
 - [ ] `ocex analyze` does not discover Expo Router routes (provisional `/` fallback, see audit-summary decision 17) — pipeline follow-up, not a fix-by-hand
 - [ ] Fixture `p-[13px]` — owner's design call (12 or 16); gate escalation is intentional until then
 - [ ] **Biome triage backlog (2026-11-14, decision 4):** 48 warnings + 37 infos repo-wide — 11 noDescendingSpecificity + 3 noImportantStyles + useTemplate sites in docs mockups/worker/src/emit.mjs/emit-app.ts/report.ts, noUnusedImports/noUnusedVariables in worker + tests, useLiteralKeys/useOptionalChain in analyze.ts + emitter test; all advisory; `pnpm lint` exits 0 (errors only) until triaged; CSS ones need cascade-safe reorder, not mechanical fix

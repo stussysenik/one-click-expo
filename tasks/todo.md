@@ -47,10 +47,12 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
   - [x] Product mockup — `docs/product/mockup-one-click-expo.html` (9 stations, click-through, screenshot-verified) — **owner visual review pending**
   - [ ] B2 — `packages/emitter`: IR → full `out/` tree; emitted output compiles in a scratch app
   - [ ] B3 — template gallery *spec* (8–12 starters); owner picks 3 to build
-  - [ ] A1 — `ocex run --host` job manifest; default CLI unchanged
-  - [ ] A2 — `apps/worker` crash-resumable file queue
-  - [ ] A3 — `apps/portal` Expo Router/Clerk; **owner visual review gate before styling hardens**
-  - [ ] A4 — Stripe audit-tier checkout + webhook provisioning
+  - [x] A1 — `ocex run --host` job manifest; default CLI unchanged — `jobs/<id>/host.json`, schema-validated, `--host` opt-in only; fixture gate still exits 1 by design
+  - [x] A2 — `apps/worker` crash-resumable file queue — atomic rename claim, lease-expiry reap, tmp+rename writes, 9/9 tests; kill -9 → reap → rerun converges verified on this machine
+  - [ ] A3 — `apps/portal` Expo Router/Clerk; **owner visual review gate before styling hardens** — blocked on Clerk keys (free app, owner creates) + owner review of `docs/product/mockup-one-click-expo.html` (still pending); no portal UI hardens before both
+  - [ ] A4 — Stripe audit-tier checkout + webhook provisioning — blocked on Stripe test-mode keys + owner's test purchase; code can be written but not verified without them
+  - [x] B2 — `packages/emitter`: IR → full compilable Expo Router app (`ocex-emit`) — 3 fixture docs, 21/21 tests, emitted tree compiles in a scratch app (`npx tsc` exit 0), `ocex verify` PASS on emitted tree
+  - [x] B3 — template gallery spec — 10 starters + README at `docs/product/templates/`; sketches validated against `ir.buildDocument`; owner picks the 3 to build
 - [ ] User runs `eas init` + `eas build` (needs their Expo auth) — config is ready
 - [ ] Fix fixture `p-[13px]` by design decision (12 or 16), rearm, watch gate move
 - [ ] Decide remaining `dom`-mode screens for a real client; wire REA only behind the DR-14 trigger
@@ -61,6 +63,8 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
 
 - [x] Tasks 4.1–4.5 landed (spike → extraction → native app → audit-summary); commit trail on `feat/showcase-vercel-commerce`
 - [x] `showcase/commerce-native/eas.json` — preview profile (internal distribution, APK on Android, iOS internal)
+- [x] Review artifact for owner sign-off — `showcase/media/review/`: both surfaces per route (grid, PDP, cart, checkout), method + caveats in its README
+- [x] Native app fix: tile navigation via `router.push` — RNW anchor chain collapsed image heights to 0; caught by the review stills, fixed, re-verified (gate 100/100)
 - [ ] **5.2 device capture blocker:** showcase page + video shipped honestly, but the right-hand clip is the native app exported to web (react-native-web), not an on-device swipe — the iOS build exceeded disk headroom (2.1 GB free; `pod install` failed ENOSPC; iOS 26.5 platform not installed). Tick 5.2 only after the right half is re-recorded on a device/simulator and `showcase/media/parity-loop.mp4` + `parity-loop.jpg` are swapped. Page + poster + ledger then stay unchanged.
 - [ ] **BLOCKED (user action, `eas init` + first build):** native preview build on a physical device + QR/side-by-side screenshot set not produced. To unblock, the owner runs, in `showcase/commerce-native/`:
   1. `npx --yes eas-cli init --account senik456` (creates the EAS project, writes `extra.eas.projectId`)

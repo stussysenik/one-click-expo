@@ -19,3 +19,6 @@ ci.yml: pnpm/action-setup@v4 (reads packageManager from package.json), setup-nod
 
 ## 2026-11-14 — AGENTS.md commands → pnpm (decision 8 of the tooling pass)
 Owner-approved quoted diff: npm→pnpm in the Commands block, pnpm-separator note added, lint added. Gate and AX contract untouched.
+
+## 2026-11-14 — GitHub remote created (M0.1 unblocked)
+Owner said push. Created private `stussysenik/one-click-expo`; pushed main (6f1ec97, as-is, no merge) and feat/showcase-vercel-commerce (all commits). main's existing npm-based ci.yml runs on push to main; pnpm+turbo+biome CI becomes live after the feat branch merges — merge itself is a separate owner decision. Failure of the legacy main CI is signal, not sabotage; the feat branch is the verified state.

@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OneClick Expo — the engine room (interactive concept)</title>
+<meta name="description" content="Interactive mockup of the entire OneClick Expo product — the Drop-in engine, the audit, the receipt, the migration ledger, release machine, retainer fleet, and the Phase 2+ register. Fiction everywhere; the pipeline underneath is real." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'><path fill='%237C5CFF' d='M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z'/><path fill='%237C5CFF' d='M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z'/></svg>" />
+<style>
+/* ————— OneClick Expo — the engine room —————
+   Type: Iowan Old Style serif (display + the receipt's paper voice) ·
+   system sans (UI) · ui-monospace (data). Zero bundled fonts, zero deps.
+   One accent (violet). Semantic hues only for state. Greyscale carries hierarchy. */
+:root {
+  --bg: #0E0D12;
+  --panel: #14131A;
+  --panel-2: #1A1922;
+  --panel-3: #211F2B;
+  --line: rgba(255,255,255,.07);
+  --line-strong: rgba(255,255,255,.13);
+  --ink: #E8E6EF;
+  --ink-dim: #A6A3B4;
+  --ink-faint: #6E6B7E;
+  --accent: #7C5CFF;
+  --accent-soft: #A78BFA;
+  --accent-wash: rgba(124,92,255,.12);
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --paper: #F7F5EF;
+  --paper-ink: #1C1A14;
+  --paper-dim: #6B675B;
+  --paper-line: rgba(28,26,20,.22);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --r: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+
+/* ===== app shell ===== */
+.shell { display: grid; grid-template-rows: 52px 1fr 34px; height: 100vh; }
+
+/* ===== topbar ===== */
+.topbar {
+  display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  border-bottom: 1px solid var(--line); background: rgba(14,13,18,.85); backdrop-filter: blur(14px);
+}
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 650; letter-spacing: -.01em; font-size: 13px; white-space: nowrap; }
+.logo svg { display: block; }
+.ws {
+  display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--ink-dim);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer;
+}
+.ws b { color: var(--ink); font-weight: 500; }
+.topbar .spacer { flex: 1; }
+.gate-pill {
+  display: flex; align-items: center; gap: 8px; font: 11px var(--mono); letter-spacing: .02em;
+  border: 1px solid var(--line-strong); border-radius: 99px; padding: 5px 12px; color: var(--ink-dim);
+}
+.gate-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); transition: background .3s var(--ease-out); }
+.gate-pill.green .dot { background: var(--ok); }
+.gate-pill b { color: var(--ink); font-weight: 600; }
+.avatar {
+  width: 30px; height: 30px; border-radius: 99px; background: var(--panel-3); border: 1px solid var(--line-strong);
+  font: 600 11px var(--sans); display: grid; place-items: center; color: var(--ink-dim);
+}
+
+/* ===== main grid ===== */
+.main { display: grid; grid-template-columns: 236px 1fr 296px; min-height: 0; }
+
+/* ===== rail ===== */
+.rail {
+  border-right: 1px solid var(--line); background: var(--panel);
+  padding: 14px 10px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+}
+.rail-label { font: 600 9.5px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-faint); padding: 12px 10px 6px; }
+.rail-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  background: transparent; border: 1px solid transparent; border-radius: 9px;
+  padding: 7px 10px; cursor: pointer; transition: background .15s var(--ease-out), transform .16s var(--ease-out);
+}
+.rail-item:active { transform: scale(.98); }
+.rail-item:hover { background: var(--panel-2); }
+.rail-item[aria-current="true"] { background: var(--accent-wash); border-color: rgba(124,92,255,.25); }
+.rail-item svg { flex: 0 0 16px; stroke: var(--ink-faint); }
+.rail-item[aria-current="true"] svg { stroke: var(--accent-soft); }
+.rail-item .t { font-size: 12.5px; color: var(--ink-dim); display: block; }
+.rail-item[aria-current="true"] .t { color: var(--ink); }
+.rail-item .b {
+  margin-left: auto; font: 600 8.5px var(--mono); letter-spacing: .08em; padding: 2px 5px; border-radius: 5px;
+  color: var(--ink-faint); border: 1px solid var(--line-strong); white-space: nowrap;
+}
+.rail-item .b.p1 { color: var(--accent-soft); border-color: rgba(124,92,255,.35); }
+.rail-item .b.locked { color: var(--warn); border-color: rgba(251,191,36,.3); }
+.rail-foot { margin-top: auto; padding: 10px; font: 10px/1.6 var(--mono); color: var(--ink-faint); border-top: 1px solid var(--line); }
+
+/* ===== surface ===== */
+.surface { overflow-y: auto; padding: 22px 26px 34px; background:
+  radial-gradient(1200px 600px at 70% -10%, rgba(124,92,255,.06), transparent 60%), var(--bg);
+}
+.station { display: none; max-width: 880px; }
+.station.visible { display: block; animation: stationIn .28s var(--ease-out); }
+@keyframes stationIn { from { opacity: 0; transform: translateY(6px) scale(.995); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .station.visible { animation: none; } }
+.kicker { font: 600 10px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px; }
+h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -.01em; margin-bottom: 8px; }
+.sub { color: var(--ink-dim); font-size: 13px; max-width: 58ch; margin-bottom: 18px; }
+.sub em { color: var(--ink); font-style: normal; border-bottom: 1px solid var(--accent); }
+
+/* inputs + buttons */
+.urlrow { display: flex; gap: 10px; margin: 16px 0 8px; }
+.urlrow input {
+  flex: 1; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 10px;
+  padding: 12px 14px; color: var(--ink); font: 13px var(--mono); outline: none; transition: border-color .15s var(--ease-out);
+}
+.urlrow input:focus { border-color: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; cursor: pointer;
+  padding: 11px 16px; font-size: 13px; font-weight: 600; transition: transform .16s var(--ease-out), filter .16s var(--ease-out);
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--panel-2); border: 1px solid var(--line-strong); color: var(--ink); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.hint { font: 11px var(--mono); color: var(--ink-faint); margin-top: 6px; }
+.hint a { color: var(--accent-soft); }
+
+/* recent jobs */
+.job {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 8px; background: var(--panel);
+}
+.job .name { font: 12.5px var(--mono); color: var(--ink); }
+.job .meta { font: 10.5px var(--mono); color: var(--ink-faint); margin-top: 3px; }
+.score { font: 600 20px var(--serif); font-variant-numeric: tabular-nums; }
+.score.fail { color: var(--danger); } .score.pass { color: var(--ok); }
+.chip { font: 600 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; border: 1px solid; white-space: nowrap; }
+.chip.warn { color: var(--warn); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.06); }
+.chip.ok { color: var(--ok); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.06); }
+.chip.danger { color: var(--danger); border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.06); }
+.chip.dim { color: var(--ink-faint); border-color: var(--line-strong); }
+.chip.lock { color: var(--warn); border-color: rgba(251,191,36,.35); }
+
+/* terminal */
+.term {
+  background: #0A0910; border: 1px solid var(--line-strong); border-radius: var(--r);
+  padding: 14px 16px; font: 11.5px/1.75 var(--mono); color: #B9F6CA; min-height: 220px;
+  white-space: pre-wrap; margin: 14px 0; box-shadow: inset 0 0 40px rgba(0,0,0,.5);
+}
+.term .dim { color: #5B5A6E; } .term .err { color: var(--danger); } .term .okln { color: var(--ok); } .term .warnln { color: var(--warn); }
+.stages { display: flex; gap: 6px; margin: 12px 0 18px; flex-wrap: wrap; }
+.stage { font: 10px var(--mono); letter-spacing: .06em; color: var(--ink-faint); border: 1px solid var(--line-strong); padding: 5px 9px; border-radius: 6px; transition: all .3s var(--ease-out); }
+.stage.done { color: var(--ok); border-color: rgba(52,211,153,.4); }
+.stage.now { color: var(--accent-soft); border-color: rgba(124,92,255,.4); }
+
+/* receipt — paper */
+.paper {
+  background: var(--paper); color: var(--paper-ink); border-radius: 4px; max-width: 480px;
+  padding: 26px 28px 22px; font-family: var(--serif);
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 2px 0 rgba(255,255,255,.06) inset;
+  transform: rotate(-.6deg); position: relative;
+}
+.paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--paper) 0 8px, transparent 8px 16px); }
+.paper h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.paper .r-kicker { font: 600 9px var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--paper-dim); margin-bottom: 6px; }
+.paper hr { border: 0; border-top: 1px dashed var(--paper-line); margin: 12px 0; }
+.paper table { width: 100%; border-collapse: collapse; font: 11px var(--mono); }
+.paper td { padding: 4px 0; border-bottom: 1px solid var(--paper-line); vertical-align: top; }
+.paper td:first-child { color: var(--paper-dim); padding-right: 10px; white-space: nowrap; }
+.paper .big { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+.paper .big small { font-size: 13px; color: var(--paper-dim); letter-spacing: .1em; }
+.pricehold { font-style: italic; font-size: 12.5px; color: var(--paper-dim); }
+
+/* FSM chips */
+.fsm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+.artifact {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; background: var(--panel);
+  font-family: var(--mono); transition: border-color .3s var(--ease-out);
+}
+.artifact .path { font-size: 10px; color: var(--ink-dim); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.artifact .st { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; display: block; transition: color .3s; }
+.artifact[data-s="pending"] .st { color: var(--ink-faint); }
+.artifact[data-s="analyzed"] .st { color: var(--warn); }
+.artifact[data-s="planned"] .st, .artifact[data-s="transformed"] .st { color: var(--warn); }
+.artifact[data-s="verified"] .st, .artifact[data-s="healed"] .st { color: var(--ok); }
+.artifact[data-s="escalated"] .st { color: var(--danger); }
+.artifact[data-s="escalated"] { border-color: rgba(248,113,113,.35); }
+.healer { display: flex; gap: 18px; font: 11px var(--mono); color: var(--ink-dim); margin: 6px 0 16px; flex-wrap: wrap; }
+.healer b { color: var(--ink); font-weight: 600; }
+
+/* before / after */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.frame { border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+.frame-bar { display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); font: 10px var(--mono); color: var(--ink-faint); }
+.frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--panel-3); display: inline-block; }
+.frame-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.frame-body img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
+.frame-body .p-name { font-size: 12px; color: var(--ink); align-self: flex-start; }
+.frame-body .p-price { font: 13px var(--mono); color: var(--ink-dim); align-self: flex-start; }
+.parity { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.par { font: 10.5px var(--mono); color: var(--ink-dim); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.par b { color: var(--ok); }
+
+/* release machine */
+.pipe { display: flex; align-items: center; gap: 0; margin: 18px 0; }
+.pnode {
+  flex: 1; text-align: center; border: 1px solid var(--line-strong); padding: 12px 8px; background: var(--panel); position: relative;
+}
+.pnode:first-child { border-radius: var(--r) 0 0 var(--r); } .pnode:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.pnode + .pnode { border-left: 0; }
+.pnode .pn-t { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.pnode .pn-d { font-size: 10.5px; color: var(--ink-faint); margin-top: 4px; }
+.pnode.hot { border-color: rgba(124,92,255,.45); background: var(--accent-wash); }
+.pnode.hot .pn-t { color: var(--accent-soft); }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-dim); }
+.check svg { flex: 0 0 16px; margin-top: 1px; }
+.check b { color: var(--ink); font-weight: 550; }
+
+/* fleet table */
+.fleet { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+.fleet th { text-align: left; font: 600 9.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); padding: 8px 10px; border-bottom: 1px solid var(--line-strong); }
+.fleet td { padding: 10px; border-bottom: 1px solid var(--line); color: var(--ink-dim); }
+.fleet td:first-child { color: var(--ink); font-family: var(--mono); }
+.fleet-note { font: 10px var(--mono); color: var(--ink-faint); margin-top: 8px; }
+
+/* locked / create-mode panels */
+.locked-wrap { position: relative; }
+.lock-banner {
+  display: flex; align-items: center; gap: 10px; border: 1px solid rgba(251,191,36,.3); background: rgba(251,191,36,.06);
+  color: #FDE68A; border-radius: 10px; padding: 10px 12px; font: 11px/1.5 var(--mono); margin: 12px 0;
+}
+.ir-rows { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.ir-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 11px var(--mono); }
+.ir-row .rej { color: var(--danger); }
+.ir-row .why { color: var(--ink-faint); font-size: 10px; margin-top: 3px; }
+.qr { width: 132px; height: 132px; background: var(--paper); border-radius: 10px; display: grid; place-items: center; }
+.preview-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.browsermock, .phonemock { border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+.phonemock { border-radius: 28px; max-width: 220px; }
+.mock-body { padding: 14px; display: grid; gap: 8px; }
+.skel { height: 10px; border-radius: 5px; background: var(--panel-3); }
+.skel.w60 { width: 60%; } .skel.w80 { width: 80%; } .skel.h { height: 64px; border-radius: 10px; }
+
+/* template gallery */
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+.tpl { border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px 12px; background: var(--panel); }
+.tpl .t { font-size: 12.5px; font-weight: 600; }
+.tpl .d { font-size: 10.5px; color: var(--ink-faint); margin-top: 5px; line-height: 1.5; }
+.tpl .tag { margin-top: 9px; }
+.tpl.pick { border-color: rgba(124,92,255,.4); background: var(--accent-wash); }
+
+/* portal + billing */
+.authcard { max-width: 380px; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 20px; background: var(--panel); margin-top: 14px; }
+.authcard input { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; color: var(--ink); font: 12px var(--mono); margin: 10px 0; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+.tier { border: 1px solid var(--line); border-radius: 12px; padding: 14px 13px; background: var(--panel); }
+.tier .name { font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+.tier .price { font: 500 22px var(--serif); margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.tier .price small { font: 10px var(--mono); color: var(--ink-faint); letter-spacing: 0; }
+.tier .desc { font-size: 10.5px; color: var(--ink-dim); line-height: 1.55; }
+.blocker { display: flex; gap: 8px; align-items: flex-start; font: 10.5px/1.6 var(--mono); color: #FDE68A; background: rgba(251,191,36,.06); border: 1px dashed rgba(251,191,36,.35); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
+
+/* ===== inspector (the gate follows you) ===== */
+.inspector {
+  border-left: 1px solid var(--line); background: var(--panel); padding: 16px 14px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.insp-label { font: 600 9.5px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-faint); }
+.score-ring { display: flex; align-items: center; gap: 14px; }
+.ring { position: relative; width: 76px; height: 76px; }
+.ring svg { transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 7; }
+.ring .bgc { stroke: var(--panel-3); }
+.ring .val { stroke: var(--danger); stroke-linecap: round; transition: stroke-dashoffset .6s var(--ease-out), stroke .6s var(--ease-out); }
+.ring-num { position: absolute; inset: 0; display: grid; place-items: center; font: 600 19px var(--serif); font-variant-numeric: tabular-nums; }
+.ring-num small { font-size: 8px; color: var(--ink-faint); display: block; text-align: center; letter-spacing: .1em; }
+.esc { display: flex; flex-direction: column; gap: 7px; }
+.esc-item { border: 1px solid var(--line); border-left: 2px solid var(--danger); border-radius: 8px; padding: 8px 9px; background: var(--panel-2); transition: border-color .3s; }
+.esc-item .f { font: 10.5px var(--mono); color: var(--ink); }
+.esc-item .c { font: 9px var(--mono); color: var(--warn); letter-spacing: .05em; margin-top: 3px; }
+.esc-item .why { font-size: 10px; color: var(--ink-faint); margin-top: 4px; line-height: 1.5; }
+.rearm {
+  margin-top: 7px; font: 600 9px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--warn); background: transparent; border: 1px solid rgba(251,191,36,.4); border-radius: 6px;
+  padding: 5px 8px; cursor: pointer; transition: all .2s var(--ease-out);
+}
+.rearm:hover { background: rgba(251,191,36,.12); }
+.rearm[disabled] { color: var(--ok); border-color: rgba(52,211,153,.4); cursor: default; background: rgba(52,211,153,.06); }
+.insp-foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; font: 9.5px/1.7 var(--mono); color: var(--ink-faint); }
+.decisions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.decisions .dots { display: flex; gap: 3px; flex-wrap: wrap; }
+.decisions .d { width: 7px; height: 7px; border-radius: 2px; background: var(--ok); opacity: .85; }
+
+/* ===== statusbar ===== */
+.statusbar {
+  display: flex; align-items: center; gap: 16px; padding: 0 16px; border-top: 1px solid var(--line);
+  font: 10.5px var(--mono); color: var(--ink-faint); background: var(--panel); overflow: hidden; white-space: nowrap;
+}
+.statusbar .ok { color: var(--ok); } .statusbar .warn { color: var(--warn); } .statusbar .acc { color: var(--accent-soft); }
+.statusbar .spacer { flex: 1; }
+
+/* toast */
+.toast {
+  position: fixed; bottom: 46px; left: 50%; transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--panel-3); border: 1px solid var(--line-strong); color: var(--ink);
+  font: 11.5px var(--mono); padding: 9px 14px; border-radius: 9px; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); z-index: 50;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* responsive */
+@media (max-width: 1180px) { .main { grid-template-columns: 200px 1fr 250px; } }
+@media (max-width: 980px) {
+  body { overflow: auto; } .shell { height: auto; grid-template-rows: 52px auto 34px; }
+  .main { grid-template-columns: 1fr; } .rail { display: none; } .inspector { order: 2; border-left: 0; border-top: 1px solid var(--line); }
+  .ba, .preview-pair { grid-template-columns: 1fr; }
+}
+
+/* ===== print: the receipt leaves the tool ===== */
+@media print {
+  body { overflow: visible; background: #fff; }
+  .topbar, .rail, .inspector, .statusbar, .surface > *:not(.station[data-station="receipt"] *), .no-print { display: none !important; }
+  .shell, .main, .surface { display: block; height: auto; padding: 0; background: #fff; }
+  .station { display: none !important; }
+  .station[data-station="receipt"] { display: block !important; }
+  .paper { box-shadow: none; transform: none; }
+  .paper::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ===== topbar ===== -->
+  <header class="topbar">
+    <div class="logo">
+      <svg width="20" height="18" viewBox="0 0 32 28" fill="none" aria-hidden="true"><path fill="#7C5CFF" d="M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z"/><path fill="#7C5CFF" d="M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z"/></svg>
+      OneClick&nbsp;Expo
+    </div>
+    <button class="ws" aria-label="Workspace: acme-commerce-native"><span>ws</span><b>acme-commerce → native</b><span aria-hidden="true">▾</span></button>
+    <div class="spacer"></div>
+    <div class="gate-pill" id="gatePill" role="status"><span class="dot"></span>GATE&nbsp;<b id="gatePillText">FAIL — 4 human decisions</b>&nbsp;· exit <b id="exitCode">1</b></div>
+    <div class="avatar" title="senik (owner)">S</div>
+  </header>
+
+  <div class="main">
+
+    <!-- ===== rail: the whole roadmap ===== -->
+    <nav class="rail" aria-label="Product roadmap">
+      <div class="rail-label">The engine — real today</div>
+
+      <button class="rail-item" data-go="drop" aria-current="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        <span class="t">Drop in</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="audit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M4 17l6-6-6-6M10 19h10"/></svg>
+        <span class="t">Audit run</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="receipt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v18l-2-1.4-2 1.4-2-1.4L9 21l-2-1.4L5 21V3z"/></svg>
+        <span class="t">The receipt</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="migration">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path d="M7 4h7m-3 0v16m0 0H9m5 0h3M4 10h4m-4 4h4m12-4h-4m4 4h-4"/></svg>
+        <span class="t">Migration in flight</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="parity">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="3.5"/></svg>
+        <span class="t">Before / after</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="ship">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path stroke-linecap="round" d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2m1.5-9L17 3l4 4-7.5 8-9-2z"/></svg>
+        <span class="t">Release machine</span><span class="b p1">NOW</span>
+      </button>
+      <button class="rail-item" data-go="fleet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M8 16h8M8 12h8M8 8h5M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+        <span class="t">Retainer — the fleet</span><span class="b p1">NOW</span>
+      </button>
+
+      <div class="rail-label">Phase 1 gates — your unblocking</div>
+      <button class="rail-item" data-go="portal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="4" y="11" width="16" height="9" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0"/></svg>
+        <span class="t">Portal &amp; sign-in</span><span class="b locked">LOCKED A3</span>
+      </button>
+      <button class="rail-item" data-go="billing">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M3 10h18"/></svg>
+        <span class="t">Billing — audit tier</span><span class="b locked">LOCKED A4</span>
+      </button>
+
+      <div class="rail-label">Phase 2+ — designed, not built</div>
+      <button class="rail-item" data-go="create">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6-4.6-1.9 4.6-1.9L12 3z"/></svg>
+        <span class="t">Create mode</span><span class="b locked">P2 · FLAG</span>
+      </button>
+      <button class="rail-item" data-go="preview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path stroke-linecap="round" d="M11 18.5h2"/></svg>
+        <span class="t">Phone preview</span><span class="b locked">P2 · FLAG</span>
+      </button>
+      <button class="rail-item" data-go="templates">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+        <span class="t">Template gallery</span><span class="b locked">P2 · PICK 3</span>
+      </button>
+
+      <div class="rail-foot">Every number on this page is from the<br>showcase audit (2026-11-14) or labeled demo.</div>
+    </nav>
+
+    <!-- ===== surface ===== -->
+    <main class="surface">
+
+      <!-- S0 — drop in -->
+      <section class="station visible" data-station="drop" aria-label="Drop in">
+        <p class="kicker">Drop-in — Mode A</p>
+        <h1 class="serif">Paste the app.<br>Watch it become native.</h1>
+        <p class="sub">Point the engine at your repo. It analyzes, plans, transforms, and verifies — and refuses to say green until the gate has nothing severity-E left to confess. You get <em>your tokens, your code, owned</em> — plus the receipt that proves it.</p>
+        <form class="urlrow" id="dropForm">
+          <input id="repoUrl" type="text" value="https://github.com/acme/acme-commerce" aria-label="Git repository URL" spellcheck="false" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Analyze →</button>
+        </form>
+        <p class="hint">Local path or git URL · React-family source · analysis is deterministic — no model in the gate. Not ready yet? <a href="#" data-go="create">Describe a new app instead (Phase 2)</a>.</p>
+
+        <div style="margin-top:26px">
+          <div class="rail-label" style="padding-left:2px">Recent analyses</div>
+          <div class="job"><div><div class="name">acme-commerce</div><div class="meta">4 routes · 64 artifacts · analyzed 2026-11-14</div></div><div class="score fail">94</div><span class="chip warn">Human · 4</span></div>
+          <div class="job"><div><div class="name">fixture-web (Acme)</div><div class="meta">7 routes · native modes · gate exercised in CI</div></div><div class="score pass">100</div><span class="chip ok">Green</span></div>
+          <div class="job"><div><div class="name">internal-pricing-tool</div><div class="meta">demo fleet · 12 escalated · 46 verified · 0 silent fixes</div></div><div class="score fail">—</div><span class="chip dim">Demo data</span></div>
+        </div>
+      </section>
+
+      <!-- S1 — audit run -->
+      <section class="station" data-station="audit" aria-label="Audit run">
+        <p class="kicker">The audit is the demo</p>
+        <h1 class="serif">Watch the gate open.</h1>
+        <p class="sub"><code>ocex run</code> — ts-morph AST, route discovery, token extraction, seam detection. Nothing is auto-"fixed" to look green. Where the machine can't prove it, it escalates — that's the feature.</p>
+        <div class="stages" id="stageRow">
+          <span class="stage" data-stage="analyze">analyze</span><span class="stage" data-stage="plan">plan</span><span class="stage" data-stage="extract">extract-tokens</span><span class="stage" data-stage="transform">transform</span><span class="stage" data-stage="verify">verify</span><span class="stage" data-stage="heal">heal</span>
+        </div>
+        <div class="term" id="term" aria-live="polite"><span class="dim">$ ocex run --project ./acme-commerce</span>
+<span class="dim">press Run analysis</span></div>
+        <button class="btn btn-primary" id="runAuditBtn">Run analysis</button>
+        <button class="btn btn-ghost" id="skipAuditBtn" style="margin-left:8px">Skip to verdict</button>
+      </section>
+
+      <!-- S2 — receipt -->
+      <section class="station" data-station="receipt" aria-label="The receipt">
+        <p class="kicker">Before any quote</p>
+        <h1 class="serif">The receipt <span style="color:var(--accent-soft)">is</span> the sale.</h1>
+        <p class="sub">The audit report, rendered from pipeline output — score, diagnostics with <code>file:line</code>, gate verdict, sign-off block. Numbers never typed by hand; the generator aborts if a field is missing (DR-17). What it costs is anchored to what the gate found, not to what you hope.</p>
+
+        <div class="paper" id="receiptPaper">
+          <div class="r-kicker">OneClick Expo — Audit Receipt · oce-2026-1114-019</div>
+          <h2>Fidelity Audit — acme-commerce</h2>
+          <hr />
+          <div class="big">94<small> / 100 — WEB FORK</small></div>
+          <p style="font:11px var(--mono); color:var(--paper-dim); margin-top:4px">gate: <b style="color:#B91C1C">FAIL</b> · 18 errors (13 × E_OFFGRID_PX · 5 × E_WEB_API) · 46 verified / 12 escalated</p>
+          <hr />
+          <table>
+            <tr><td>E_WEBONLY_IMPORT</td><td>App.tsx:1 · react-router-dom — rewrite written by human (DR-9)</td></tr>
+            <tr><td>E_WEBONLY_IMPORT</td><td>main.tsx:4 · react-router-dom — same refusal, same reason</td></tr>
+            <tr><td>E_OFFGRID_PX</td><td>Pricing.tsx:58 · p-[13px] — 13px is not on the 4px grid; decided 16px by owner</td></tr>
+            <tr><td>E_WEB_API</td><td>services/storage.ts:12 · localStorage — migration seam, SecureStore (DR-11)</td></tr>
+          </table>
+          <hr />
+          <p class="pricehold">Price hold: $5,000–15,000 — held until audit sign-off. Audit credited against migration. 4.2 pre-flight included. The escalation list is yours to sign.</p>
+          <hr />
+          <p style="font:9px var(--mono); color:var(--paper-dim)">17 human decisions — signed, dated, never auto-resolved · native gate after migration: 100/100, 0 errors, 0 warnings · fork pin f7521d5 · MIT</p>
+        </div>
+        <div style="margin-top:18px" class="no-print">
+          <button class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+          <button class="btn btn-ghost" data-go="migration" style="margin-left:8px">Watch it migrate →</button>
+        </div>
+      </section>
+
+      <!-- S3 — migration -->
+      <section class="station" data-station="migration" aria-label="Migration in flight">
+        <p class="kicker">The ledger is the contract</p>
+        <h1 class="serif">Every file, a small machine.</h1>
+        <p class="sub"><code>pending → analyzed → planned → transformed → verified | healed | escalated</code> — persisted, resumable, idempotent. The healer tries provably-safe fixes (max 2); what it can't prove, <em>you decide</em>.</p>
+        <div class="healer"><span>healer attempts: <b>2 / 2</b> per artifact</span><span>verified: <b id="verifiedCount">46</b></span><span>escalated: <b id="escalatedCount">12</b></span><span>silent fixes: <b>0</b></span></div>
+        <div class="fsm-grid" id="fsmGrid" aria-live="polite"></div>
+        <button class="btn btn-ghost" id="replayFsmBtn">Replay the migration</button>
+        <p class="hint" style="margin-top:12px">Escalations never auto-resolve. Sign each one on the right — <code>ocex rearm</code> is a human act after a root-cause fix.</p>
+      </section>
+
+      <!-- S4 — before / after -->
+      <section class="station" data-station="parity" aria-label="Before and after">
+        <p class="kicker">Fidelity, shown</p>
+        <h1 class="serif">Same pixels.<br>Different platform.</h1>
+        <p class="sub">The pricing flow, web and native — same tokens compile both sides. <code>p-6</code> and <code>spacing["6"]</code> are the same number because both come from <code>packages/design-tokens</code>.</p>
+        <div class="ba">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i> localhost:4173 — web fork (Vite)</div>
+            <div class="frame-body">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" alt="Halo Headphones — Carbon" onerror="this.style.display='none'" />
+              <div class="p-name">Halo Headphones — Carbon</div>
+              <div class="p-price">$249.00 · p-6 = 24px · rounded-lg = 16px</div>
+              <button class="btn btn-ghost" style="align-self:stretch">Add to cart</button>
+            </div>
+          </div>
+          <div class="frame" style="border-color:rgba(124,92,255,.35)">
+            <div class="frame-bar"><i></i><i></i><i></i> Expo Go — /product/halo-headphones-carbon</div>
+            <div class="frame-body">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" alt="Halo Headphones — Carbon, native build" onerror="this.style.display='none'" />
+              <div class="p-name">Halo Headphones — Carbon</div>
+              <div class="p-price">$249.00 · spacing["6"] = 24px · radius.lg = 16px</div>
+              <button class="btn btn-primary" style="align-self:stretch">Add to cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="parity">
+          <span class="par"><b>✓</b> tokens.spacing[6] = 24px — both sides</span>
+          <span class="par"><b>✓</b> touch targets ≥ 48dp — native side</span>
+          <span class="par"><b>✓</b> roles + labels via accessibilityRole</span>
+          <span class="par"><b>✓</b> reduced-motion token respected</span>
+          <span class="par"><b>✓</b> native: 100/100 through the gate</span>
+        </div>
+        <p class="hint" style="margin-top:10px">Showcase: pinned vercel/commerce fork @ f7521d5 → Expo Router app · static fictional catalog · checkout is a labeled stub.</p>
+      </section>
+
+      <!-- S5 — release machine -->
+      <section class="station" data-station="ship" aria-label="Release machine">
+        <p class="kicker">Ship it, then keep it shipped</p>
+        <h1 class="serif">EAS runs the machine.<br>The receipt rides along.</h1>
+        <p class="sub">Dev → preview → production. The store submission carries a 4.2 pre-flight evidence bundle — native affordances present, no wrapper markers, functionality beyond the WebView. That's the difference between "an app" and <em>an approvable app</em>.</p>
+        <div class="pipe" aria-label="EAS release pipeline">
+          <div class="pnode"><div class="pn-t">Development</div><div class="pn-d">dev client · live reload</div></div>
+          <div class="pnode hot"><div class="pn-t">Preview</div><div class="pn-d">internal · APK / TestFlight</div></div>
+          <div class="pnode"><div class="pn-t">Production</div><div class="pn-d">store tracks · OTA channel</div></div>
+        </div>
+        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>4.2 evidence:</b> native navigation (Expo Router), safe-area + status bar, haptics on meaningful actions, 48dp targets — compiled by the gate, listed in the receipt.</span></div>
+        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>No wrapper markers.</b> DOM components are quarantined under <code>'use dom'</code> and visible in the ledger — React Native WebView is not the product.</span></div>
+        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span><b>Blocked on you:</b> <code>eas init</code> + Apple Developer Program membership for iOS device builds. EAS is your account, your cost, your call — we don't hold certificates.</span></div>
+        <div style="margin-top:16px"><button class="btn btn-primary" id="otaBtn">Push OTA parity update — v1.3.1</button></div>
+      </section>
+
+      <!-- S6 — retainer fleet -->
+      <section class="station" data-station="fleet" aria-label="Retainer fleet">
+        <p class="kicker">The boring revenue</p>
+        <h1 class="serif">One app becomes<br>a fleet you don't babysit.</h1>
+        <p class="sub">OTA parity pushes, OS-bump rebuilds, monthly drift reports against the web original. You keep shipping web; the native side stays honest.</p>
+        <table class="fleet">
+          <thead><tr><th>App</th><th>Band</th><th>Last drift</th><th>Next bump</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td>acme-commerce</td><td>$2.0k/mo</td><td>0 findings</td><td>iOS 27</td><td><span class="chip ok">Shipped</span></td></tr>
+            <tr><td>fixture-field-service</td><td>$1.5k/mo</td><td>1 warn (contrast)</td><td>Android 17</td><td><span class="chip warn">Watching</span></td></tr>
+            <tr><td>internal-crm</td><td>$1.2k/mo</td><td>0 findings</td><td>OTA only</td><td><span class="chip ok">Shipped</span></td></tr>
+          </tbody>
+        </table>
+        <p class="fleet-note">Fleet rows are fictional demo data — the retainer motion is real, the customers aren't yet.</p>
+        <div class="blocker" style="border-style:solid; border-color:var(--line-strong); color:var(--ink-dim); background:var(--panel-2)">Retainer tiers $1,200–3,000 / app / mo — proposed at every handoff. Conversion target: ≥ $2k MRR before any raise is discussed (DR-20).</div>
+      </section>
+
+      <!-- S7 — create mode (locked) -->
+      <section class="station" data-station="create" aria-label="Create mode">
+        <p class="kicker">Phase 2 · Design-partner only</p>
+        <h1 class="serif">Describe it.<br>The IR disposes.</h1>
+        <p class="sub">Create mode runs the same spine in reverse: your prompt fills a <em>closed vocabulary</em>. The model proposes; <code>buildDocument()</code> disposes. Invalid intent never becomes software.</p>
+        <div class="lock-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>PHASE 2 — services-first (DR-20). Create ships behind a design-partner flag after M3 revenue. This surface is designed, not public.</div>
+        <div class="urlrow">
+          <input type="text" value="a field service app for plumbers — job list, quote approval, offline-first" aria-label="Describe your app" disabled />
+          <button class="btn btn-primary" disabled>Generate</button>
+        </div>
+        <div class="ir-rows" aria-label="What the IR refused">
+          <div class="ir-row"><div><span class="rej">✗ raw hex #7C5CFF in a screen</span><div class="why">tokens only — the gate rejects untokened color before a human sees it</div></div><code class="mono" style="color:var(--danger)">IR_COLOR_RAW_HEX</code></div>
+          <div class="ir-row"><div><span class="rej">✗ action: "refund customer" with no approval node</span><div class="why">closed action grammar — intent without a valid transition is unrepresentable</div></div><code class="mono" style="color:var(--danger)">IR_ACTION_GRAMMAR</code></div>
+          <div class="ir-row"><div><span class="rej">✓ job list · quote approval · offline queue — accepted</span><div class="why">fields exist in the algebra → typed document → deterministic Expo Router emit</div></div><code class="mono" style="color:var(--ok)">buildDocument()</code></div>
+        </div>
+        <p class="hint">Model-emitted code is how loops happen. We ship the artifact after the gate, or we show you the evidence for why not.</p>
+      </section>
+
+      <!-- S8 — phone preview (locked) -->
+      <section class="station" data-station="preview" aria-label="Phone preview">
+        <p class="kicker">Phase 2 · One artifact, two projections</p>
+        <h1 class="serif">Projected, not imagined.</h1>
+        <p class="sub">The IR is the artifact. The web preview and the Expo Go QR are the <em>same data</em> seen two ways — and both are gated before you ever lay eyes on either.</p>
+        <div class="lock-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>Wired in Phase 2 with the portal. Web export projection is real today (<code>expo export --platform web</code>); the QR hand-off is this mockup.</div>
+        <div class="preview-pair">
+          <div class="browsermock"><div class="frame-bar"><i></i><i></i><i></i> preview.oneclick.expo — web projection</div>
+            <div class="mock-body"><div class="skel w60"></div><div class="skel h"></div><div class="skel w80"></div><div class="skel w60"></div></div></div>
+          <div class="phonemock"><div class="frame-bar" style="justify-content:center">Expo Go — scan</div>
+            <div class="mock-body" style="justify-items:center">
+              <div class="qr" role="img" aria-label="QR code placeholder for Expo Go preview">
+                <svg width="108" height="108" viewBox="0 0 21 21" shape-rendering="crispEdges">
+                  <rect width="21" height="21" fill="#F7F5EF"/>
+                  <path fill="#1C1A14" d="M1 1h7v7H1zM3 3h3v3H3zM13 1h7v7h-7zM15 3h3v3h-3zM1 13h7v7H1zM3 15h3v3H3zM11 1h2v2h-2zM15 5h2v2h-2zM11 7h1v1h-1zM13 9h2v1h-2zM17 9h3v2h-3zM11 11h1v3h-1zM13 12h2v2h-2zM17 13h1v1h-1zM19 13h1v1h-1zM9 11h2v1h-2zM9 13h2v2h-2zM11 17h2v3h-2zM15 17h2v1h-2zM19 17h1v3h-1zM13 19h1v1h-1zM17 19h1v1h-1z"/>
+                </svg>
+              </div>
+              <div class="hint" style="text-align:center;margin-top:8px">scan with the camera —<br>same artifact, in your hand</div>
+            </div></div>
+        </div>
+      </section>
+
+      <!-- S9 — template gallery -->
+      <section class="station" data-station="templates" aria-label="Template gallery">
+        <p class="kicker">Phase 2 · The taste lives here</p>
+        <h1 class="serif">Ten starters.<br>You pick three.</h1>
+        <p class="sub">Polish is a property of design systems + templates + the gate, not of codegen. These are the B3 gallery — each token-driven, 4–7 screens, a11y floor compiled in, 48dp everywhere. Spec-complete; code waits for your pick.</p>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <p class="hint" style="margin-top:12px">Spec: <code>docs/product/templates/</code> — owner picks 3 to build. Until then, this gallery is a promise with a file path, not a screen.</p>
+      </section>
+
+      <!-- S10 — portal -->
+      <section class="station" data-station="portal" aria-label="Portal and sign-in">
+        <p class="kicker">Phase 1 · Track A3 — blocked on you</p>
+        <h1 class="serif">Sign in. Paste the URL.<br>Watch the gate.</h1>
+        <p class="sub">The portal is the hosted Drop-in: Expo Router universal app, unlisted <code>/app</code> route, Clerk auth, job status polling, audit report rendered in place. Deliberately behind your visual review — no UI hardens before you sign off.</p>
+        <div class="authcard">
+          <div class="insp-label">OneClick Expo — workspace</div>
+          <input type="email" placeholder="you@company.com" aria-label="Work email" disabled />
+          <button class="btn btn-primary" style="width:100%; justify-content:center" disabled>Email me a magic link</button>
+          <div class="blocker"><span>BLOCKED — A3 needs: (1) your Clerk free app + keys, (2) your sign-off on the mockup you're looking at right now. Both, then I build.</span></div>
+        </div>
+      </section>
+
+      <!-- S11 — billing -->
+      <section class="station" data-station="billing" aria-label="Billing">
+        <p class="kicker">Phase 1 · Track A4 — blocked on you</p>
+        <h1 class="serif">Audit-first.<br>Pay for the receipt.</h1>
+        <p class="sub">The audit is the scoping instrument and the first sale. Price anchored to findings, credited against migration. No accounts DB yet — jobs on disk + report email; a Stripe Payment Link provisions the job.</p>
+        <div class="tiers">
+          <div class="tier"><div class="name">Fidelity Audit</div><div class="price">$500<small>–1,500</small></div><div class="desc">Bucketing, token extraction, feasibility report, hardest-screen proof. Credited against migration.</div></div>
+          <div class="tier"><div class="name">Core Migration</div><div class="price">$5k<small>–15k</small></div><div class="desc">1:1 design system, native navigation, Expo Router, store-ready EAS builds.</div></div>
+          <div class="tier"><div class="name">Full SWE Handoff</div><div class="price">$15k<small>–30k+</small></div><div class="desc">+ docs, tests, CI/CD, 30-day support. This repo is the shape of it.</div></div>
+          <div class="tier"><div class="name">Retainer</div><div class="price">$1.2k<small>–3k / mo</small></div><div class="desc">OTA parity, OS-bump rebuilds, monthly drift report — per app.</div></div>
+        </div>
+        <div class="blocker"><span>BLOCKED — A4 needs: (1) Stripe test-mode keys, (2) one test purchase end-to-end. Payment Links work without a database; provisioning is manual by design this phase.</span></div>
+      </section>
+
+    </main>
+
+    <!-- ===== inspector: the gate follows you ===== -->
+    <aside class="inspector" aria-label="Verification gate">
+      <div class="insp-label">Verification gate</div>
+      <div class="score-ring">
+        <div class="ring" role="img" aria-label="Migratability score 94 of 100">
+          <svg width="76" height="76" viewBox="0 0 76 76">
+            <circle class="bgc" cx="38" cy="38" r="31" />
+            <circle class="val" id="ringVal" cx="38" cy="38" r="31" stroke-dasharray="194.8" stroke-dashoffset="11.7" />
+          </svg>
+          <div class="ring-num"><span><span id="ringNum">94</span><small>/ 100</small></span></div>
+        </div>
+        <div style="font:10.5px/1.6 var(--mono); color:var(--ink-dim)">WEB FORK<br><span class="dim" style="color:var(--ink-faint)">native after: 100/100, 0/0</span></div>
+      </div>
+
+      <div class="insp-label">Escalations — human only</div>
+      <div class="esc" id="escList"></div>
+
+      <div class="insp-foot">
+        <div class="insp-label" style="margin-bottom:6px">17 decisions — signed, dated</div>
+        <div class="decisions"><div class="dots" id="decisionDots" aria-hidden="true"></div></div>
+        <div style="margin-top:10px"><code>ocex rearm</code> is a human act after a root-cause fix — never the machine laundering a guess into a green check.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== statusbar ===== -->
+  <footer class="statusbar">
+    <span>branch <span class="acc">feat/showcase-vercel-commerce</span></span>
+    <span>fork pin <span class="acc">f7521d5</span></span>
+    <span class="warn">exit 1 — human decisions pending</span>
+    <div class="spacer"></div>
+    <span>P1 <span class="ok">A1✓ A2✓ B1✓ B2✓</span> · <span class="warn">A3○ A4○</span> · P2 <span class="warn">B3 pick</span></span>
+    <span class="dim">interactive mockup — the pipeline beneath is real</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ————— station switching ————— */
+const go = (name) => {
+  $$(".station").forEach(s => s.classList.toggle("visible", s.dataset.station === name));
+  $$(".rail-item[data-go]").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === name)));
+  if (name === "migration") replayFsm();
+  $(".surface").scrollTop = 0;
+};
+$$("[data-go]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.go); }));
+
+/* ————— toast ————— */
+let toastTimer;
+const toast = (msg) => {
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+};
+
+/* ————— escalations (shared, rearm-able) ————— */
+const escalations = [
+  { file: "App.tsx:1", code: "E_WEBONLY_IMPORT", why: "react-router-dom — navigation rewrite is human-written, never guessed call shapes (DR-9)", rearmed: false },
+  { file: "main.tsx:4", code: "E_WEBONLY_IMPORT", why: "same refusal — the gate says no so nobody ships a crash on device", rearmed: false },
+  { file: "Pricing.tsx:58", code: "E_OFFGRID_PX", why: "p-[13px] is off the 4px grid — owner decided 16px (DR-3)", rearmed: false },
+  { file: "services/storage.ts:12", code: "E_WEB_API", why: "localStorage → expo-secure-store — the only browser-storage seam (DR-11)", rearmed: false },
+];
+const escList = $("#escList");
+const renderEsc = () => {
+  escList.innerHTML = "";
+  escalations.forEach((e, i) => {
+    const div = document.createElement("div");
+    div.className = "esc-item";
+    div.style.borderLeftColor = e.rearmed ? "var(--ok)" : "var(--danger)";
+    div.innerHTML = `<div class="f">${e.file}</div><div class="c">${e.code}</div><div class="why">${e.why}</div>`;
+    const btn = document.createElement("button");
+    btn.className = "rearm"; btn.textContent = e.rearmed ? "Rearmed — fix verified" : "Mark fixed & rearm";
+    btn.disabled = e.rearmed;
+    btn.addEventListener("click", () => {
+      e.rearmed = true; toast(`rearm ${e.file.split(":")[0]} — fix verified at the gate`);
+      renderEsc(); updateRing();
+    });
+    div.appendChild(btn); escList.appendChild(div);
+  });
+};
+
+/* ————— the ring: 94 → 100 as humans decide ————— */
+const CIRC = 194.8; // 2π·31
+const updateRing = () => {
+  const fixed = escalations.filter(e => e.rearmed).length;
+  const score = 94 + Math.round((fixed / escalations.length) * 6);
+  const ring = $("#ringVal"), num = $("#ringNum");
+  num.textContent = score;
+  ring.style.strokeDashoffset = String(CIRC * (1 - score / 100));
+  ring.style.stroke = score >= 100 ? "var(--ok)" : "var(--danger)";
+  const green = score >= 100;
+  $("#gatePill").classList.toggle("green", green);
+  $("#gatePillText").textContent = green ? "PASS — zero severity-E" : `FAIL — ${4 - fixed} human decisions`;
+  $("#exitCode").textContent = green ? "0" : "1";
+  if (green) toast("gate PASS — exit 0. The receipt regenerates itself.");
+};
+renderEsc();
+
+/* ————— audit stream ————— */
+const term = $("#term");
+const stageRow = $("#stageRow");
+const lines = [
+  ["dim", "$ ocex run --project ./acme-commerce\n"],
+  ["dim", "analyze  · routes discovered: / /product/[handle] /cart /checkout\n"],
+  ["dim", "analyze  · assets: 6 local images · tokens: 68 css vars emitted\n"],
+  ["warnln", "verify   · E_OFFGRID_PX  ×13  (p-[13px] et al.) — never auto-rounded\n"],
+  ["warnln", "verify   · E_WEB_API     × 5  (localStorage seam) — compiles, crashes on device\n"],
+  ["", "plan     · 64 artifacts · 56 native · 4 dom-quarantined · 4 escalate\n"],
+  ["", "transform· deterministic AST · assets copied · 0 guesses\n"],
+  ["dim", "heal     · bounded, max 2 attempts — evidence, never laundering\n"],
+  ["err", "\nGATE: FAIL — exit 1 (by design). Escalations require a human.\n"],
+  ["okln", "native app re-audit: 100/100 · 0 errors · 0 warnings ✓\n"],
+];
+let auditTimer = null;
+const setStages = (upto) => {
+  const order = ["analyze","plan","extract","transform","verify","heal"];
+  $$(".stage", stageRow).forEach(el => {
+    const i = order.indexOf(el.dataset.stage);
+    el.classList.toggle("done", i < upto);
+    el.classList.toggle("now", i === upto);
+  });
+};
+const runAudit = () => {
+  clearTimeout(auditTimer); term.innerHTML = "";
+  const step = reduced ? 0 : 170;
+  let i = 0;
+  const tick = () => {
+    if (i >= lines.length) { setStages(99); return; }
+    const [cls, text] = lines[i];
+    const span = document.createElement("span");
+    if (cls) span.className = cls;
+    span.textContent = text;
+    term.appendChild(span);
+    if (i === 1) setStages(0); else if (i === 5) setStages(2); else if (i === 6) setStages(3); else if (i === 7) setStages(5);
+    i++; auditTimer = setTimeout(tick, step);
+  };
+  tick();
+};
+$("#runAuditBtn").addEventListener("click", runAudit);
+$("#skipAuditBtn").addEventListener("click", () => { clearTimeout(auditTimer); term.innerHTML = ""; lines.forEach(([c, t]) => { const s = document.createElement("span"); if (c) s.className = c; s.textContent = t; term.appendChild(s); }); setStages(99); });
+$("#dropForm").addEventListener("submit", e => { e.preventDefault(); go("audit"); if (!reduced) setTimeout(runAudit, 120); else runAudit(); });
+
+/* ————— receipt print ————— */
+$("#printBtn").addEventListener("click", () => window.print());
+
+/* ————— FSM migration animation ————— */
+const artifacts = [
+  ["app/index.tsx", "verified"], ["app/_layout.tsx", "verified"], ["app/pricing.tsx", "escalated"],
+  ["app/settings.tsx", "verified"], ["services/storage.ts", "escalated"], ["components/primitives.tsx", "verified"],
+  ["app/product/[handle].tsx", "verified"], ["app/cart.tsx", "verified"], ["app/checkout.tsx", "escalated"],
+  ["tokens.native.ts", "verified"], ["dom-demo.tsx", "healed"], ["app.json", "verified"],
+];
+const fsmGrid = $("#fsmGrid");
+const FSM = ["pending", "analyzed", "planned", "transformed"];
+const replayFsm = () => {
+  fsmGrid.innerHTML = "";
+  const nodes = artifacts.map(([path, final]) => {
+    const div = document.createElement("div");
+    div.className = "artifact"; div.dataset.s = "pending";
+    div.innerHTML = `<span class="path">${path}</span><span class="st">pending</span>`;
+    fsmGrid.appendChild(div); return { div, final };
+  });
+  const advance = (node, state) => { node.div.dataset.s = state; $(".st", node.div).textContent = state; };
+  nodes.forEach((node, idx) => {
+    const seq = [...FSM, node.final];
+    seq.forEach((state, step) => {
+      const delay = reduced ? 0 : idx * 90 + step * 140;
+      setTimeout(() => advance(node, state), delay);
+    });
+  });
+};
+$("#replayFsmBtn").addEventListener("click", replayFsm);
+
+/* ————— OTA ————— */
+$("#otaBtn").addEventListener("click", () => toast("OTA v1.3.1 staged — awaiting your approval · blast radius: internal channel only"));
+
+/* ————— template gallery (real B3 spec names) ————— */
+const templates = [
+  ["Field Service", "job list → quote approval → offline queue. The showcase sibling.", true],
+  ["Invoice Approvals", "approve/reject with audit trail. Net-30 energy, zero PDF hunting.", true],
+  ["Internal CRM", "accounts, pipeline, next touch. The dept-head sale.", true],
+  ["Habit", "streaks, 48dp targets, motion floor. Consumer tutorial for B2B muscle.", false],
+  ["Fitness", "program, session, progress ring — token-driven, no chart library.", false],
+  ["Reading List", "queue, progress, notes. Small surface, full gate.", false],
+  ["Shift Handoff", "crew notes with sign-off chain. OSHA-flavored trust.", false],
+  ["Expense Triage", "queue → policy check → approve. Finance's favorite inbox.", false],
+  ["Inventory Audit", "scan-count-reconcile. Warehouse-grade offline.", false],
+  ["Compliance Checklist", "checklists, history, defect log — auditable by construction.", false],
+];
+const tplGrid = $("#tplGrid");
+templates.forEach(([name, desc, pick]) => {
+  const div = document.createElement("div");
+  div.className = "tpl" + (pick ? " pick" : "");
+  div.innerHTML = `<div class="t">${name}</div><div class="d">${desc}</div><div class="tag">${pick ? '<span class="chip ok">Recommended</span>' : '<span class="chip dim">Spec only</span>'}</div>`;
+  tplGrid.appendChild(div);
+});
+
+/* ————— 17 decision dots ————— */
+const dots = $("#decisionDots");
+for (let i = 0; i < 17; i++) { const d = document.createElement("span"); d.className = "d"; dots.appendChild(d); }
+
+/* ————— deep link: #receipt, #migration, … opens a station directly ————— */
+const hash = location.hash.slice(1);
+if (hash && $(`.station[data-station="${CSS.escape(hash)}"]`)) go(hash);
+</script>
+</body>
+</html>

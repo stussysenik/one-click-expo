@@ -4,3 +4,7 @@ packages:
   - "showcase/commerce-native"
 
 linkWorkspacePackages: true
+
+overrides:
+  postcss: "8.5.32"
+  react-fast-compare: "3.2.2"

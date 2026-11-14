@@ -31,3 +31,6 @@ Fast-forward: main 6f1ec97 → 79609ce8 (all 38+ commits — showcase, strategy 
 
 ## 2026-11-14 — CI gate: bash -e trap (found via the old main-CI failure, 43602158304)
 GitHub Actions runs steps with `bash -e`; `ocex run` exits 1 by design, so the -e shell dies before `code=$?` — the gate step never actually asserted. Same trap in the just-pushed pnpm workflow; fixed with `set +e … set -e` around the ocex invocation. Root cause of the legacy main CI red run. The iron law holds: the fixture gate must exit 1, and now CI proves it instead of dying on it.
+
+## 2026-11-14 — CI supply-chain gate: lockfile vs minimumReleaseAge (run 43602667427)
+GitHub's pnpm enforces a ~24h minimum release age; committed lockfile carried postcss@8.5.33 and react-fast-compare@3.2.3 (published 2026-11-13 22:4x) → ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION. Fresh resolution re-selects the fresh versions, so the resolver must be told explicitly: overrides pinned to the newest age-compliant releases (postcss@8.5.32, react-fast-compare@3.2.2). In pnpm 12, `overrides` (like linkWorkspacePackages) belong in pnpm-workspace.yaml, NOT package.json#pnpm — package.json placement was silently ignored. Local default (minimum-release-age=0) hid this; never relax a supply-chain policy — pin, don't loosen. Gates after: build 6/6, test FULL TURBO, typecheck 12/12, lint 0.

@@ -16,3 +16,6 @@ Owner-approved option 1: nine files, ≤6 lines each, deltas only — root AGENT
 
 ## 2026-11-14 — CI pnpm swap (decision 6 of the tooling pass)
 ci.yml: pnpm/action-setup@v4 (reads packageManager from package.json), setup-node cache: pnpm, both jobs install via `pnpm install --frozen-lockfile`, npm→pnpm commands, added `pnpm lint` step to verify job; ocex gate invocation dropped the `--` separator. Not proven on GitHub runners yet — first CI run is the verification.
+
+## 2026-11-14 — AGENTS.md commands → pnpm (decision 8 of the tooling pass)
+Owner-approved quoted diff: npm→pnpm in the Commands block, pnpm-separator note added, lint added. Gate and AX contract untouched.

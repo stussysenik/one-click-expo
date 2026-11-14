@@ -16,14 +16,16 @@
 ## Commands
 
 ```bash
-npm install            # workspaces, hoisted
-npm run build          # tokens → pipeline → web apps
-npm test               # node:test suites
-npm run typecheck      # all workspaces
-npm run ocex -- <cmd> --project apps/fixture-web
+pnpm install           # pnpm workspaces (pnpm-workspace.yaml), hoisted linker
+pnpm build             # tokens → pipeline → web apps (turbo)
+pnpm test              # node:test suites (turbo)
+pnpm typecheck         # all workspaces (turbo)
+pnpm lint              # biome lint gate — errors only
+pnpm ocex <cmd> --project apps/fixture-web
                        # analyze | extract-tokens | plan | transform | verify | heal
                        # run | status | report | rearm <file> | init
                        # add --json for machine-readable output
+                       # no `--` separator under pnpm
 ```
 
 ## Agent contract (AX)

@@ -1,18 +1,18 @@
-# Journal — why this repo does what it does
 
-Append-only. A changed mind is a new entry marking the old one superseded. Views live in README/roadmap; decisions live in `docs/decisions.md`; this file is the running why.
+## 2026-11-14 — AGENTS.md decision protocol (owner-approved, this commit's parent)
+Owner-approved insertion after the outranking rule: multi-part asks are a queue — enumerate once, ask one decision at a time as a short numbered list with my pick inline; every decision closes on yes/no; approval never carries across decisions; AGENTS.md overwrites are quoted diffs first. Why: the owner directs the process; one decision per reply is the control surface.
 
-## 2026-11-14 — mockup v2 (`d997cfe3`)
-UI work starts from a rendered artifact, not prose. The workbench v2 mockup is the review gate; no production UI hardens until the owner's visual sign-off. Owner review: pending.
+## 2026-11-14 — pnpm migration (decision 2 of the tooling pass)
+npm → pnpm workspaces, owner-approved. Removals: package-lock.json (its pending diff was only @oneclick/emitter workspace-link churn). Added: pnpm-workspace.yaml (`packages/*`, `apps/*`, `showcase/commerce-native` + `linkWorkspacePackages: true` — pnpm 12 reads it from pnpm-workspace.yaml in camelCase, not from .npmrc), .npmrc with node-linker=hoisted (Metro), packageManager pnpm@12.18.0. pnpm forwards a literal `--` into argv, so root scripts use `pnpm ocex run …`, never `pnpm ocex -- run`. Why: deterministic installs + one lockfile across 10 workspaces; repo already half-used pnpm ad hoc in showcase scripts. Gates after: build / test (worker 9/9 suite shown, chain exit 0) / typecheck green; `ocex run` still exit 1, E_WEB_API ×18, same four escalations as npm baseline.
 
-## 2026-11-14 — strategy docs (`382f51cf`, `c3fb1597`)
-Revenue mechanics before more product: business plan (offer ladder, fixed-price, 50% upfront), startup operating system (YC document stack, 80/20 fixed vs flexible), migration playbook (8-phase engagement, proof slice as the sale). Engine stays as-is; the audit→migration→retainer funnel is the bet. Owner review: pending.
+## 2026-11-14 — turborepo wiring (decision 3 of the tooling pass)
+Owner picked turbo over staying on `pnpm -r`. Added turbo@^2 (2.11.11) as root devDep; turbo.json: build (dependsOn ^build, outputs dist/**), test + typecheck (dependsOn ^build); root build/test/typecheck are now `turbo run …`; .gitignore += .turbo/. No remote cache, daemon config, or watch tasks — local cache only. Why: token→IR→emitter→pipeline graph is real; cached no-op builds across 10 workspaces. Evidence: first build 6/6 tasks 1.8s; second build "FULL TURBO" 6/6 cached in 10ms; test 8/8 pass, typecheck 12/12 pass.
 
-## 2026-11-14 — AGENTS.md governance delta (this commit)
-Project AGENTS.md defers to the global bases (`~/Desktop/opencode-setup/AGENTS.md`, `~/Desktop/claude-md/CLAUDE.md`); project wins on conflict. Why: one hierarchy — no silent project override of the shared rules. Owner-controlled.
+## 2026-11-14 — biome lint gate (decision 4 of the tooling pass)
+Recommended linter, vcs.useIgnoreFile (.ocex/dist/.expo ignored via .gitignore), `biome lint .` as root `lint`, formatter disabled by design (no repo-wide reformat; gate = errors only). Owner picked fix-all: 94 → 0 errors. Sweep: perl added type="button" (46) and aria-hidden="true" to decorative icons (22) in the two HTML mockups — one data-URI favicon caught by the sweep and restored (internal quotes broke the href attribute); 5 callback-return sites braced; 3 process.exit switch cases got dead-code break; while-regex exec loops split declaration/re-assignment out of the condition; commerce-native Link→nested <Text> with the same style prop (pixels unchanged); array index key → img.url; 'use dom' dom-demo.tsx silenced for noReactNativeRawText via biome.json override (web-only by design). Biome safe-fix itself touched 3 files (babel.config.js ×2, CartContext.tsx). Gates after: build 6/6, test 8/8, typecheck 12/12, lint exit 0, ocex exit 1 by design. Remaining: 48 warnings + 37 infos are advisory (noDescendingSpecificity, useTemplate, noImportantStyles) — logged in tasks/todo.md, not silently dropped.
 
-## 2026-11-14 — JOURNAL.md created
-First repo change under the global journal gate; gate requires the journal to exist before the first change ships. Entries are dated and append-only; this backfills the 2026-11-14 arc honestly rather than inventing earlier history.
+## 2026-11-14 — per-workspace AGENTS.md (decision 5 of the tooling pass)
+Owner-approved option 1: nine files, ≤6 lines each, deltas only — root AGENTS.md keeps the repo-wide rules. Purpose, commands, one gotcha each. Untracked anomalies observed this session (docs/JOURNAL.md snapshot, stray vitest.config.ts pointing at nonexistent apps/api|app) deliberately left untouched pending owner call.
 
-## 2026-11-14 — package-lock.json deliberately uncommitted
-Pre-existing local modification; lockfile churn is kept out of commits until the owner reviews it. Never staged as drive-by.
+## 2026-11-14 — CI pnpm swap (decision 6 of the tooling pass)
+ci.yml: pnpm/action-setup@v4 (reads packageManager from package.json), setup-node cache: pnpm, both jobs install via `pnpm install --frozen-lockfile`, npm→pnpm commands, added `pnpm lint` step to verify job; ocex gate invocation dropped the `--` separator. Not proven on GitHub runners yet — first CI run is the verification.

@@ -6,6 +6,13 @@
 
 **Never mark an artifact `verified` while a severity-E diagnostic exists, and never "fix" a fidelity issue by silently changing the design.** Escalate instead. Escalation is a valid, terminal, honest outcome — `verified` is not yours to declare, it is the verifier's.
 
+## Decision protocol (owner's mode)
+
+- Multi-part asks are a queue, never a batch. Enumerate the full queue once up front, then ask one decision at a time, in order.
+- Each decision is a short numbered list of concrete options with my pick marked inline; no multiple-choice forms; each closed by your yes/no.
+- Nothing for a decision gets built before its yes. A no shrinks scope; approval never carries to the next decision.
+- When you ask to overwrite an AGENTS.md, I propose the full change as a quoted diff and wait for the yes — I never edit first.
+
 ## Commands
 
 ```bash

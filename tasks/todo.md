@@ -78,3 +78,4 @@ A working, audit-backed web→Expo fidelity-migration pipeline + demo: token SSO
 - [ ] GitHub remote for the repo still blocked on owner word (roadmap M0.1); CI runs locally-verifiable gates only until then
 - [ ] `ocex analyze` does not discover Expo Router routes (provisional `/` fallback, see audit-summary decision 17) — pipeline follow-up, not a fix-by-hand
 - [ ] Fixture `p-[13px]` — owner's design call (12 or 16); gate escalation is intentional until then
+- [ ] **Biome triage backlog (2026-11-14, decision 4):** 48 warnings + 37 infos repo-wide — 11 noDescendingSpecificity + 3 noImportantStyles + useTemplate sites in docs mockups/worker/src/emit.mjs/emit-app.ts/report.ts, noUnusedImports/noUnusedVariables in worker + tests, useLiteralKeys/useOptionalChain in analyze.ts + emitter test; all advisory; `pnpm lint` exits 0 (errors only) until triaged; CSS ones need cascade-safe reorder, not mechanical fix

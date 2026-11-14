@@ -24,7 +24,7 @@ export default function CartScreen() {
         <View style={styles.empty}>
           <Ionicons name="cart-outline" size={56} color={tokens.color.showcase.muted} />
           <Text style={styles.emptyTitle}>Your cart is empty.</Text>
-          <Link href="/" style={styles.emptyLink}>Continue shopping</Link>
+          <Link href="/"><Text style={styles.emptyLink}>Continue shopping</Text></Link>
         </View>
       ) : (
         <View style={styles.container}>

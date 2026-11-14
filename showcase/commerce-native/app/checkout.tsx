@@ -38,7 +38,7 @@ export default function CheckoutStub() {
             <Text style={styles.confirmationText}>
               Nothing was charged and no order was created. This is a labeled migration demo.
             </Text>
-            <Link href="/" style={styles.confirmationLink}>Back to shop</Link>
+            <Link href="/"><Text style={styles.confirmationLink}>Back to shop</Text></Link>
           </View>
         ) : (
           <View style={styles.panel}>

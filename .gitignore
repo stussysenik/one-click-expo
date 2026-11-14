@@ -29,3 +29,6 @@ apps/*/.ocex/
 
 showcase/*/.ocex/
 .ocex-jobs/
+
+# turborepo cache
+.turbo/

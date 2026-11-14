@@ -2,32 +2,31 @@
   "name": "one-click-expo",
   "version": "0.1.0",
   "private": true,
-  "description": "One-Click Expo \u2014 fidelity migration pipeline: web app \u2192 native Expo app, 1:1 design-system parity, audit-backed.",
+  "description": "One-Click Expo — fidelity migration pipeline: web app → native Expo app, 1:1 design-system parity, audit-backed.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "pnpm": ">=9"
   },
-  "packageManager": "npm@11.17.0",
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
     "ocex": "node packages/pipeline/dist/cli.js",
-    "demo": "npm run build && npm run ocex -- run --project apps/fixture-web",
-    "dev:mobile": "npm run start --workspace @oneclick/mobile",
-    "dev:web": "npm run dev --workspace @oneclick/web-shell",
-    "tokens": "npm run build --workspace @oneclick/design-tokens && node packages/design-tokens/src/emit.mjs --copy-to apps/mobile/src/theme/tokens.native.ts --copy-to showcase/commerce-native/src/theme/tokens.native.ts",
-    "showcase:web": "cd showcase/commerce-web && npx --yes pnpm@9 install --frozen-lockfile && npx --yes pnpm@9 run build",
-    "showcase:web:dev": "cd showcase/commerce-web && npx --yes pnpm@9 install --frozen-lockfile && npx --yes pnpm@9 run dev"
+    "demo": "pnpm build && pnpm ocex run --project apps/fixture-web",
+    "dev:mobile": "pnpm --filter @oneclick/mobile run start",
+    "dev:web": "pnpm --filter @oneclick/web-shell run dev",
+    "tokens": "pnpm --filter @oneclick/design-tokens run build && node packages/design-tokens/src/emit.mjs --copy-to apps/mobile/src/theme/tokens.native.ts --copy-to showcase/commerce-native/src/theme/tokens.native.ts",
+    "showcase:web": "pnpm --dir showcase/commerce-web install --frozen-lockfile && pnpm --dir showcase/commerce-web run build",
+    "showcase:web:dev": "pnpm --dir showcase/commerce-web install --frozen-lockfile && pnpm --dir showcase/commerce-web run dev",
+    "lint": "biome lint ."
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.7",
     "@fission-ai/openspec": "^2.0.0",
     "@types/node": "^22.10.0",
+    "turbo": "^2.11.11",
     "typescript": "~5.9.3"
-  },
-  "workspaces": [
-    "packages/*",
-    "apps/*",
-    "showcase/commerce-native"
-  ]
+  }
 }

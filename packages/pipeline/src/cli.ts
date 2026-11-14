@@ -148,6 +148,7 @@ try {
       const result = verifyTree(target);
       out(json, result, () => printVerification(result, target));
       process.exit(exitCodeFor(result, failOn));
+      break;
     }
 
     case "heal": {
@@ -160,6 +161,7 @@ try {
         printVerification(after, target);
       });
       process.exit(after.errors > 0 || result.escalatedPaths.length > 0 ? 1 : 0);
+      break;
     }
 
     case "run": {
@@ -189,6 +191,7 @@ try {
         if (hostResult) process.stdout.write(`${c.bold("host manifest")} → ${hostResult.path}\n`);
       });
       process.exit(summary.ok ? 0 : 1);
+      break;
     }
 
     case "status": {

@@ -139,6 +139,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .hint { font: 11px var(--mono); color: var(--ink-faint); margin-top: 6px; }
 .hint a { color: var(--accent-soft); }
+.hint button.linklike { all: unset; cursor: pointer; color: var(--accent-soft); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* recent jobs */
 .job {
@@ -353,7 +354,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
       <svg width="20" height="18" viewBox="0 0 32 28" fill="none" aria-hidden="true"><path fill="#7C5CFF" d="M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z"/><path fill="#7C5CFF" d="M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z"/></svg>
       OneClick&nbsp;Expo
     </div>
-    <button class="ws" aria-label="Workspace: acme-commerce-native"><span>ws</span><b>acme-commerce → native</b><span aria-hidden="true">▾</span></button>
+    <button type="button" class="ws" aria-label="Workspace: acme-commerce-native"><span>ws</span><b>acme-commerce → native</b><span aria-hidden="true">▾</span></button>
     <div class="spacer"></div>
     <div class="gate-pill" id="gatePill" role="status"><span class="dot"></span>GATE&nbsp;<b id="gatePillText">FAIL — 4 human decisions</b>&nbsp;· exit <b id="exitCode">1</b></div>
     <div class="avatar" title="senik (owner)">S</div>
@@ -365,56 +366,56 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
     <nav class="rail" aria-label="Product roadmap">
       <div class="rail-label">The engine — real today</div>
 
-      <button class="rail-item" data-go="drop" aria-current="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      <button type="button" class="rail-item" data-go="drop" aria-current="true">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
         <span class="t">Drop in</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="audit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M4 17l6-6-6-6M10 19h10"/></svg>
+      <button type="button" class="rail-item" data-go="audit">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M4 17l6-6-6-6M10 19h10"/></svg>
         <span class="t">Audit run</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="receipt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v18l-2-1.4-2 1.4-2-1.4L9 21l-2-1.4L5 21V3z"/></svg>
+      <button type="button" class="rail-item" data-go="receipt">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v18l-2-1.4-2 1.4-2-1.4L9 21l-2-1.4L5 21V3z"/></svg>
         <span class="t">The receipt</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="migration">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path d="M7 4h7m-3 0v16m0 0H9m5 0h3M4 10h4m-4 4h4m12-4h-4m4 4h-4"/></svg>
+      <button type="button" class="rail-item" data-go="migration">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path d="M7 4h7m-3 0v16m0 0H9m5 0h3M4 10h4m-4 4h4m12-4h-4m4 4h-4"/></svg>
         <span class="t">Migration in flight</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="parity">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="3.5"/></svg>
+      <button type="button" class="rail-item" data-go="parity">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="3.5"/></svg>
         <span class="t">Before / after</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="ship">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path stroke-linecap="round" d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2m1.5-9L17 3l4 4-7.5 8-9-2z"/></svg>
+      <button type="button" class="rail-item" data-go="ship">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linejoin="round"><path stroke-linecap="round" d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2m1.5-9L17 3l4 4-7.5 8-9-2z"/></svg>
         <span class="t">Release machine</span><span class="b p1">NOW</span>
       </button>
-      <button class="rail-item" data-go="fleet">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M8 16h8M8 12h8M8 8h5M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+      <button type="button" class="rail-item" data-go="fleet">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" d="M8 16h8M8 12h8M8 8h5M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
         <span class="t">Retainer — the fleet</span><span class="b p1">NOW</span>
       </button>
 
       <div class="rail-label">Phase 1 gates — your unblocking</div>
-      <button class="rail-item" data-go="portal">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="4" y="11" width="16" height="9" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0"/></svg>
+      <button type="button" class="rail-item" data-go="portal">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="4" y="11" width="16" height="9" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0"/></svg>
         <span class="t">Portal &amp; sign-in</span><span class="b locked">LOCKED A3</span>
       </button>
-      <button class="rail-item" data-go="billing">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M3 10h18"/></svg>
+      <button type="button" class="rail-item" data-go="billing">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M3 10h18"/></svg>
         <span class="t">Billing — audit tier</span><span class="b locked">LOCKED A4</span>
       </button>
 
       <div class="rail-label">Phase 2+ — designed, not built</div>
-      <button class="rail-item" data-go="create">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6-4.6-1.9 4.6-1.9L12 3z"/></svg>
+      <button type="button" class="rail-item" data-go="create">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6-4.6-1.9 4.6-1.9L12 3z"/></svg>
         <span class="t">Create mode</span><span class="b locked">P2 · FLAG</span>
       </button>
-      <button class="rail-item" data-go="preview">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path stroke-linecap="round" d="M11 18.5h2"/></svg>
+      <button type="button" class="rail-item" data-go="preview">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path stroke-linecap="round" d="M11 18.5h2"/></svg>
         <span class="t">Phone preview</span><span class="b locked">P2 · FLAG</span>
       </button>
-      <button class="rail-item" data-go="templates">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+      <button type="button" class="rail-item" data-go="templates">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
         <span class="t">Template gallery</span><span class="b locked">P2 · PICK 3</span>
       </button>
 
@@ -433,7 +434,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
           <input id="repoUrl" type="text" value="https://github.com/acme/acme-commerce" aria-label="Git repository URL" spellcheck="false" autocomplete="off" />
           <button class="btn btn-primary" type="submit">Analyze →</button>
         </form>
-        <p class="hint">Local path or git URL · React-family source · analysis is deterministic — no model in the gate. Not ready yet? <a href="#" data-go="create">Describe a new app instead (Phase 2)</a>.</p>
+        <p class="hint">Local path or git URL · React-family source · analysis is deterministic — no model in the gate. Not ready yet? <button type="button" class="linklike" data-go="create">Describe a new app instead (Phase 2)</button>.</p>
 
         <div style="margin-top:26px">
           <div class="rail-label" style="padding-left:2px">Recent analyses</div>
@@ -453,8 +454,8 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         </div>
         <div class="term" id="term" aria-live="polite"><span class="dim">$ ocex run --project ./acme-commerce</span>
 <span class="dim">press Run analysis</span></div>
-        <button class="btn btn-primary" id="runAuditBtn">Run analysis</button>
-        <button class="btn btn-ghost" id="skipAuditBtn" style="margin-left:8px">Skip to verdict</button>
+        <button type="button" class="btn btn-primary" id="runAuditBtn">Run analysis</button>
+        <button type="button" class="btn btn-ghost" id="skipAuditBtn" style="margin-left:8px">Skip to verdict</button>
       </section>
 
       <!-- S2 — receipt -->
@@ -482,8 +483,8 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
           <p style="font:9px var(--mono); color:var(--paper-dim)">17 human decisions — signed, dated, never auto-resolved · native gate after migration: 100/100, 0 errors, 0 warnings · fork pin f7521d5 · MIT</p>
         </div>
         <div style="margin-top:18px" class="no-print">
-          <button class="btn btn-primary" id="printBtn">Print / Save PDF</button>
-          <button class="btn btn-ghost" data-go="migration" style="margin-left:8px">Watch it migrate →</button>
+          <button type="button" class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" data-go="migration" style="margin-left:8px">Watch it migrate →</button>
         </div>
       </section>
 
@@ -494,7 +495,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         <p class="sub"><code>pending → analyzed → planned → transformed → verified | healed | escalated</code> — persisted, resumable, idempotent. The healer tries provably-safe fixes (max 2); what it can't prove, <em>you decide</em>.</p>
         <div class="healer"><span>healer attempts: <b>2 / 2</b> per artifact</span><span>verified: <b id="verifiedCount">46</b></span><span>escalated: <b id="escalatedCount">12</b></span><span>silent fixes: <b>0</b></span></div>
         <div class="fsm-grid" id="fsmGrid" aria-live="polite"></div>
-        <button class="btn btn-ghost" id="replayFsmBtn">Replay the migration</button>
+        <button type="button" class="btn btn-ghost" id="replayFsmBtn">Replay the migration</button>
         <p class="hint" style="margin-top:12px">Escalations never auto-resolve. Sign each one on the right — <code>ocex rearm</code> is a human act after a root-cause fix.</p>
       </section>
 
@@ -510,7 +511,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
               <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" alt="Halo Headphones — Carbon" onerror="this.style.display='none'" />
               <div class="p-name">Halo Headphones — Carbon</div>
               <div class="p-price">$249.00 · p-6 = 24px · rounded-lg = 16px</div>
-              <button class="btn btn-ghost" style="align-self:stretch">Add to cart</button>
+              <button type="button" class="btn btn-ghost" style="align-self:stretch">Add to cart</button>
             </div>
           </div>
           <div class="frame" style="border-color:rgba(124,92,255,.35)">
@@ -519,7 +520,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
               <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" alt="Halo Headphones — Carbon, native build" onerror="this.style.display='none'" />
               <div class="p-name">Halo Headphones — Carbon</div>
               <div class="p-price">$249.00 · spacing["6"] = 24px · radius.lg = 16px</div>
-              <button class="btn btn-primary" style="align-self:stretch">Add to cart</button>
+              <button type="button" class="btn btn-primary" style="align-self:stretch">Add to cart</button>
             </div>
           </div>
         </div>
@@ -538,15 +539,15 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         <p class="kicker">Ship it, then keep it shipped</p>
         <h1 class="serif">EAS runs the machine.<br>The receipt rides along.</h1>
         <p class="sub">Dev → preview → production. The store submission carries a 4.2 pre-flight evidence bundle — native affordances present, no wrapper markers, functionality beyond the WebView. That's the difference between "an app" and <em>an approvable app</em>.</p>
-        <div class="pipe" aria-label="EAS release pipeline">
+        <section class="pipe" aria-label="EAS release pipeline">
           <div class="pnode"><div class="pn-t">Development</div><div class="pn-d">dev client · live reload</div></div>
           <div class="pnode hot"><div class="pn-t">Preview</div><div class="pn-d">internal · APK / TestFlight</div></div>
           <div class="pnode"><div class="pn-t">Production</div><div class="pn-d">store tracks · OTA channel</div></div>
-        </div>
-        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>4.2 evidence:</b> native navigation (Expo Router), safe-area + status bar, haptics on meaningful actions, 48dp targets — compiled by the gate, listed in the receipt.</span></div>
-        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>No wrapper markers.</b> DOM components are quarantined under <code>'use dom'</code> and visible in the ledger — React Native WebView is not the product.</span></div>
-        <div class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span><b>Blocked on you:</b> <code>eas init</code> + Apple Developer Program membership for iOS device builds. EAS is your account, your cost, your call — we don't hold certificates.</span></div>
-        <div style="margin-top:16px"><button class="btn btn-primary" id="otaBtn">Push OTA parity update — v1.3.1</button></div>
+        </section>
+        <div class="check"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>4.2 evidence:</b> native navigation (Expo Router), safe-area + status bar, haptics on meaningful actions, 48dp targets — compiled by the gate, listed in the receipt.</span></div>
+        <div class="check"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>No wrapper markers.</b> DOM components are quarantined under <code>'use dom'</code> and visible in the ledger — React Native WebView is not the product.</span></div>
+        <div class="check"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span><b>Blocked on you:</b> <code>eas init</code> + Apple Developer Program membership for iOS device builds. EAS is your account, your cost, your call — we don't hold certificates.</span></div>
+        <div style="margin-top:16px"><button type="button" class="btn btn-primary" id="otaBtn">Push OTA parity update — v1.3.1</button></div>
       </section>
 
       <!-- S6 — retainer fleet -->
@@ -571,16 +572,16 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         <p class="kicker">Phase 2 · Design-partner only</p>
         <h1 class="serif">Describe it.<br>The IR disposes.</h1>
         <p class="sub">Create mode runs the same spine in reverse: your prompt fills a <em>closed vocabulary</em>. The model proposes; <code>buildDocument()</code> disposes. Invalid intent never becomes software.</p>
-        <div class="lock-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>PHASE 2 — services-first (DR-20). Create ships behind a design-partner flag after M3 revenue. This surface is designed, not public.</div>
+        <div class="lock-banner"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>PHASE 2 — services-first (DR-20). Create ships behind a design-partner flag after M3 revenue. This surface is designed, not public.</div>
         <div class="urlrow">
           <input type="text" value="a field service app for plumbers — job list, quote approval, offline-first" aria-label="Describe your app" disabled />
-          <button class="btn btn-primary" disabled>Generate</button>
+          <button type="button" class="btn btn-primary" disabled>Generate</button>
         </div>
-        <div class="ir-rows" aria-label="What the IR refused">
+        <section class="ir-rows" aria-label="What the IR refused">
           <div class="ir-row"><div><span class="rej">✗ raw hex #7C5CFF in a screen</span><div class="why">tokens only — the gate rejects untokened color before a human sees it</div></div><code class="mono" style="color:var(--danger)">IR_COLOR_RAW_HEX</code></div>
           <div class="ir-row"><div><span class="rej">✗ action: "refund customer" with no approval node</span><div class="why">closed action grammar — intent without a valid transition is unrepresentable</div></div><code class="mono" style="color:var(--danger)">IR_ACTION_GRAMMAR</code></div>
           <div class="ir-row"><div><span class="rej">✓ job list · quote approval · offline queue — accepted</span><div class="why">fields exist in the algebra → typed document → deterministic Expo Router emit</div></div><code class="mono" style="color:var(--ok)">buildDocument()</code></div>
-        </div>
+        </section>
         <p class="hint">Model-emitted code is how loops happen. We ship the artifact after the gate, or we show you the evidence for why not.</p>
       </section>
 
@@ -589,14 +590,14 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         <p class="kicker">Phase 2 · One artifact, two projections</p>
         <h1 class="serif">Projected, not imagined.</h1>
         <p class="sub">The IR is the artifact. The web preview and the Expo Go QR are the <em>same data</em> seen two ways — and both are gated before you ever lay eyes on either.</p>
-        <div class="lock-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>Wired in Phase 2 with the portal. Web export projection is real today (<code>expo export --platform web</code>); the QR hand-off is this mockup.</div>
+        <div class="lock-banner"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>Wired in Phase 2 with the portal. Web export projection is real today (<code>expo export --platform web</code>); the QR hand-off is this mockup.</div>
         <div class="preview-pair">
           <div class="browsermock"><div class="frame-bar"><i></i><i></i><i></i> preview.oneclick.expo — web projection</div>
             <div class="mock-body"><div class="skel w60"></div><div class="skel h"></div><div class="skel w80"></div><div class="skel w60"></div></div></div>
           <div class="phonemock"><div class="frame-bar" style="justify-content:center">Expo Go — scan</div>
             <div class="mock-body" style="justify-items:center">
               <div class="qr" role="img" aria-label="QR code placeholder for Expo Go preview">
-                <svg width="108" height="108" viewBox="0 0 21 21" shape-rendering="crispEdges">
+                <svg aria-hidden="true" width="108" height="108" viewBox="0 0 21 21" shape-rendering="crispEdges">
                   <rect width="21" height="21" fill="#F7F5EF"/>
                   <path fill="#1C1A14" d="M1 1h7v7H1zM3 3h3v3H3zM13 1h7v7h-7zM15 3h3v3h-3zM1 13h7v7H1zM3 15h3v3H3zM11 1h2v2h-2zM15 5h2v2h-2zM11 7h1v1h-1zM13 9h2v1h-2zM17 9h3v2h-3zM11 11h1v3h-1zM13 12h2v2h-2zM17 13h1v1h-1zM19 13h1v1h-1zM9 11h2v1h-2zM9 13h2v2h-2zM11 17h2v3h-2zM15 17h2v1h-2zM19 17h1v3h-1zM13 19h1v1h-1zM17 19h1v1h-1z"/>
                 </svg>
@@ -623,7 +624,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
         <div class="authcard">
           <div class="insp-label">OneClick Expo — workspace</div>
           <input type="email" placeholder="you@company.com" aria-label="Work email" disabled />
-          <button class="btn btn-primary" style="width:100%; justify-content:center" disabled>Email me a magic link</button>
+          <button type="button" class="btn btn-primary" style="width:100%; justify-content:center" disabled>Email me a magic link</button>
           <div class="blocker"><span>BLOCKED — A3 needs: (1) your Clerk free app + keys, (2) your sign-off on the mockup you're looking at right now. Both, then I build.</span></div>
         </div>
       </section>
@@ -649,7 +650,7 @@ h1.serif { font: 400 clamp(26px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -
       <div class="insp-label">Verification gate</div>
       <div class="score-ring">
         <div class="ring" role="img" aria-label="Migratability score 94 of 100">
-          <svg width="76" height="76" viewBox="0 0 76 76">
+          <svg aria-hidden="true" width="76" height="76" viewBox="0 0 76 76">
             <circle class="bgc" cx="38" cy="38" r="31" />
             <circle class="val" id="ringVal" cx="38" cy="38" r="31" stroke-dasharray="194.8" stroke-dashoffset="11.7" />
           </svg>
@@ -690,12 +691,12 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ————— station switching ————— */
 const go = (name) => {
-  $$(".station").forEach(s => s.classList.toggle("visible", s.dataset.station === name));
-  $$(".rail-item[data-go]").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === name)));
+  $$(".station").forEach(s => { s.classList.toggle("visible", s.dataset.station === name); });
+  $$(".rail-item[data-go]").forEach(b => { b.setAttribute("aria-current", String(b.dataset.go === name)); });
   if (name === "migration") replayFsm();
   $(".surface").scrollTop = 0;
 };
-$$("[data-go]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.go); }));
+$$("[data-go]").forEach(el => { el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.go); }); });
 
 /* ————— toast ————— */
 let toastTimer;

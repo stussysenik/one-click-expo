@@ -285,7 +285,7 @@
   <nav class="links"><span>Product</span><span>Pricing</span><span>Audit report</span><span>Docs</span></nav>
   <div class="spacer"></div>
   <span class="chip">v0.1 · design-partner preview</span>
-  <button class="signin">Sign in</button>
+  <button type="button" class="signin">Sign in</button>
 </header>
 
 <div class="layout">
@@ -295,21 +295,21 @@
     <p class="railsub">From "here's my website" (or "here's my idea") to a signed-off binary and a monthly retainer. Nine stations, one spine: evidence at every step.</p>
 
     <div class="group-label">Sell</div>
-    <button class="step active" data-go="0"><span class="num">01</span><span><span class="t">Landing — pick your door</span><span class="d">Drop-in mode (URL in, app out) or Create mode (describe it)</span></span></button>
-    <button class="step" data-go="1"><span class="num">02</span><span><span class="t">The audit runs</span><span class="d">ocex analyzes your web app — AST, routes, tokens, seams</span></span></button>
-    <button class="step" data-go="2"><span class="num">03</span><span><span class="t">The receipt (audit report)</span><span class="d">Migratability score, escalations with names and codes, price hold</span></span></button>
+    <button type="button" class="step active" data-go="0"><span class="num">01</span><span><span class="t">Landing — pick your door</span><span class="d">Drop-in mode (URL in, app out) or Create mode (describe it)</span></span></button>
+    <button type="button" class="step" data-go="1"><span class="num">02</span><span><span class="t">The audit runs</span><span class="d">ocex analyzes your web app — AST, routes, tokens, seams</span></span></button>
+    <button type="button" class="step" data-go="2"><span class="num">03</span><span><span class="t">The receipt (audit report)</span><span class="d">Migratability score, escalations with names and codes, price hold</span></span></button>
 
     <div class="group-label">Ship</div>
-    <button class="step" data-go="3"><span class="num">04</span><span><span class="t">Migration in flight</span><span class="d">Per-artifact FSM · bounded healer · escalations never auto-resolved</span></span></button>
-    <button class="step" data-go="4"><span class="num">05</span><span><span class="t">Before / after — token parity</span><span class="d">Same tokens, same 24px, same app — now native</span></span></button>
-    <button class="step" data-go="5"><span class="num">06</span><span><span class="t">Release machine</span><span class="d">EAS build → TestFlight / Play internal → 4.2 pre-flight → OTA</span></span></button>
+    <button type="button" class="step" data-go="3"><span class="num">04</span><span><span class="t">Migration in flight</span><span class="d">Per-artifact FSM · bounded healer · escalations never auto-resolved</span></span></button>
+    <button type="button" class="step" data-go="4"><span class="num">05</span><span><span class="t">Before / after — token parity</span><span class="d">Same tokens, same 24px, same app — now native</span></span></button>
+    <button type="button" class="step" data-go="5"><span class="num">06</span><span><span class="t">Release machine</span><span class="d">EAS build → TestFlight / Play internal → 4.2 pre-flight → OTA</span></span></button>
 
     <div class="group-label">Keep</div>
-    <button class="step" data-go="6"><span class="num">07</span><span><span class="t">Retainer — the fleet</span><span class="d">OTA updates, OS bumps, parity watch · $1.2–3k/mo per app</span></span></button>
+    <button type="button" class="step" data-go="6"><span class="num">07</span><span><span class="t">Retainer — the fleet</span><span class="d">OTA updates, OS bumps, parity watch · $1.2–3k/mo per app</span></span></button>
 
     <div class="group-label">Create mode</div>
-    <button class="step" data-go="7"><span class="num">08</span><span><span class="t">Describe it — IR disposes</span><span class="d">Prompt → closed-algebra IR → deterministic emit. Invalid intent dies here</span></span></button>
-    <button class="step" data-go="8"><span class="num">09</span><span><span class="t">Preview on your phone</span><span class="d">Instant projection: web preview + Expo Go QR, gated before you see it</span></span></button>
+    <button type="button" class="step" data-go="7"><span class="num">08</span><span><span class="t">Describe it — IR disposes</span><span class="d">Prompt → closed-algebra IR → deterministic emit. Invalid intent dies here</span></span></button>
+    <button type="button" class="step" data-go="8"><span class="num">09</span><span><span class="t">Preview on your phone</span><span class="d">Instant projection: web preview + Expo Go QR, gated before you see it</span></span></button>
   </aside>
 
   <main class="stage">
@@ -324,12 +324,12 @@
             <h1 class="mega">Your website,<br><span class="grad">finally a real app.</span></h1>
             <p class="sub">Not a wrapper. Not a rewrite. A fidelity migration — audited, token-exact, owned source. Or describe the app you want, and we project it into existence. Either way, it ships through the same gate.</p>
             <div class="modecards">
-              <button class="modecard" data-go="1">
-                <span class="modeicon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7.5 10 3l7 4.5-7 4.5-7-4.5Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12.5 10 17l7-4.5" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <button type="button" class="modecard" data-go="1">
+                <span class="modeicon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7.5 10 3l7 4.5-7 4.5-7-4.5Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12.5 10 17l7-4.5" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
                 <span><b>Drop-in — paste your web app</b><span>acme.com or any repo → native Expo app, same design system, owned source · from $500 audit</span></span>
               </button>
-              <button class="modecard" data-go="7">
-                <span class="modeicon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5v-7Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" stroke="#C7BEFF" stroke-width="1.5"/></svg></span>
+              <button type="button" class="modecard" data-go="7">
+                <span class="modeicon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5v-7Z" stroke="#C7BEFF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" stroke="#C7BEFF" stroke-width="1.5"/></svg></span>
                 <span><b>Create — describe the app</b><span>Prompt → typed IR → verified Expo app · closed vocabulary, no guessing · design partners only</span></span>
               </button>
             </div>
@@ -373,11 +373,11 @@
           <label class="mono" for="audit-target" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;">Web app to audit</label>
           <div style="display:flex;gap:10px;margin:8px 0 12px;">
             <input id="audit-target" class="prompt" style="min-height:0;padding:13px 14px;font-family:var(--mono);font-size:12px;" value="https://acme-field.example.com" spellcheck="false" />
-            <button class="btn btn-primary" id="run-audit">Run<span aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn-primary" id="run-audit">Run<span aria-hidden="true">→</span></button>
           </div>
           <div class="term" id="term" aria-live="polite"></div>
           <div class="navrow">
-            <button class="btn btn-ghost btn-small" id="to-receipt" disabled>View the receipt →</button>
+            <button type="button" class="btn btn-ghost btn-small" id="to-receipt" disabled>View the receipt →</button>
             <span class="mono" style="font-size:10px;color:var(--text-faint);">exit 1 on purpose — 4 escalations need a human</span>
           </div>
         </div>
@@ -401,7 +401,7 @@
             <div class="stamp">AUDITED</div>
             <h3>Fidelity Audit <small>ACME-FIELD · #0041</small></h3>
             <div class="score-ring">
-              <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Migratability score 84 of 100">
+              <svg aria-hidden="true" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Migratability score 84 of 100">
                 <circle cx="48" cy="48" r="40" stroke="#E7E5EF" stroke-width="11" fill="none"/>
                 <circle cx="48" cy="48" r="40" stroke="#6C4CF1" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="40" transform="rotate(-90 48 48)"/>
                 <text x="48" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="800" font-size="24" fill="#14121F">84</text>
@@ -423,8 +423,8 @@
             <div class="krow"><span>Severity-E diagnostics</span><b>3 (all escalated)</b></div>
             <div class="krow"><span>Price hold</span><b>audit credited · 30 days</b></div>
             <div class="receipt-cta">
-              <button class="btn btn-primary btn-small" data-go="3" style="flex:1;justify-content:center">Approve migration — $8,500</button>
-              <button class="btn btn-small" style="background:#fff;border:1px solid var(--paper-line);color:var(--paper-ink)" id="download-receipt">PDF</button>
+              <button type="button" class="btn btn-primary btn-small" data-go="3" style="flex:1;justify-content:center">Approve migration — $8,500</button>
+              <button type="button" class="btn btn-small" style="background:#fff;border:1px solid var(--paper-line);color:var(--paper-ink)" id="download-receipt">PDF</button>
             </div>
           </div>
         </div>
@@ -469,7 +469,7 @@
             <tr><td class="mono">services/storage.ts</td><td><span class="status" style="background:rgba(248,113,113,.12);color:var(--danger);border:1px solid rgba(248,113,113,.3)">NATIVE</span></td><td><span class="status st-escalated">escalated</span></td><td class="dim">E_WEB_API localStorage → SecureStore (recipe attached)</td></tr>
           </tbody>
         </table>
-        <div class="navrow"><button class="btn btn-ghost btn-small" id="rearm-demo">ocex rearm Pricing.tsx --fix=16</button><span class="mono" id="rearm-note" style="font-size:10px;color:var(--text-faint);">rearm is a human act — only after the root-cause fix</span></div>
+        <div class="navrow"><button type="button" class="btn btn-ghost btn-small" id="rearm-demo">ocex rearm Pricing.tsx --fix=16</button><span class="mono" id="rearm-note" style="font-size:10px;color:var(--text-faint);">rearm is a human act — only after the root-cause fix</span></div>
       </div>
       <div class="under"><b>Under the hood</b><code style="color:#C7BEFF">type ArtifactState = "pending"|"analyzed"|"planned"|"transformed"|"verified"|"healed"|"escalated"<br><span class="c">// illegal transitions throw (DR-1). healed must re-verify — never self-promotes.</span><br><span class="c">// escalated only re-arms via human after root-cause fix (ocex rearm).</span></code></div>
     </section>
@@ -525,7 +525,7 @@
           <span class="gchip">✓ reduced-motion respected</span>
         </div>
         <div class="navrow">
-          <button class="btn btn-primary" id="open-qr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="6" width="4" height="4" stroke="currentColor" stroke-width="1.3"/></svg>Preview on your phone</button>
+          <button type="button" class="btn btn-primary" id="open-qr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="6" width="4" height="4" stroke="currentColor" stroke-width="1.3"/></svg>Preview on your phone</button>
           <span class="mono" style="font-size:10px;color:var(--text-faint)">Expo Go · QR → live build, or TestFlight internal track</span>
         </div>
         <div id="qr-panel" style="display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
@@ -549,7 +549,7 @@
         <p class="step-sub">EAS runs the release machine — dev → preview → production — and the store submission carries a 4.2 pre-flight evidence bundle: native affordances, no wrapper markers, real functionality beyond the WebView.</p>
       </div>
       <div class="panel pad">
-        <svg viewBox="0 0 900 168" width="100%" role="img" aria-label="Release timeline: EAS build preview, TestFlight, store review, OTA">
+        <svg aria-hidden="true" viewBox="0 0 900 168" width="100%" role="img" aria-label="Release timeline: EAS build preview, TestFlight, store review, OTA">
           <line x1="40" y1="46" x2="780" y2="46" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="3 6"/>
           <g font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#9B98AC">
             <g><circle cx="70" cy="46" r="13" fill="#131219" stroke="#34D399" stroke-width="2"/><text x="70" y="50" text-anchor="middle" fill="#34D399" font-weight="700">1</text><text x="70" y="76" text-anchor="middle">eas build</text><text x="70" y="88" text-anchor="middle" fill="#ECEAF4">--profile preview</text><text x="70" y="100" text-anchor="middle">build #17 · 41s</text></g>
@@ -599,7 +599,7 @@
           <label class="mono" for="prompt" style="font-size:9px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase">Your app, one paragraph</label>
           <textarea class="prompt" id="prompt" spellcheck="false">A field-service quoting app. The tech sees today's jobs, taps into one, photographs the breakage, and generates a quote the customer signs on the phone.</textarea>
           <div class="navrow">
-            <button class="btn btn-primary" id="draft-app">Draft the app <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn-primary" id="draft-app">Draft the app <span aria-hidden="true">→</span></button>
             <span class="mono" style="font-size:10px;color:var(--text-faint)">design partners only · 10 slots</span>
           </div>
           <div id="ir-out" style="display:none;margin-top:14px">
@@ -613,7 +613,7 @@
               <div>· Quote — line items: stack[auto] · total: text[title] · sign: canvas → <span class="warn" style="color:var(--warn)">escalated: signature capture needs a native module — not in v1 vocabulary</span></div>
               <div>· actions — navigate:/jobs/:id ✓ · submit:quote ✓ (advisory until wired)</div>
             </div>
-            <div class="navrow"><button class="btn btn-primary btn-small" data-go="8">Emit &amp; preview →</button></div>
+            <div class="navrow"><button type="button" class="btn btn-primary btn-small" data-go="8">Emit &amp; preview →</button></div>
           </div>
         </div>
         <div class="panel pad" style="background:var(--panel-3)">
@@ -670,8 +670,8 @@
             </div>
           </div>
           <div style="display:grid;gap:8px;margin-top:14px">
-            <button class="btn btn-primary" data-go="5" style="justify-content:center">Ship via EAS — when it's yours</button>
-            <button class="btn btn-ghost" data-go="7" style="justify-content:center">Keep iterating — describe a change</button>
+            <button type="button" class="btn btn-primary" data-go="5" style="justify-content:center">Ship via EAS — when it's yours</button>
+            <button type="button" class="btn btn-ghost" data-go="7" style="justify-content:center">Keep iterating — describe a change</button>
           </div>
         </div>
       </div>
@@ -702,7 +702,7 @@
 
   function go(i) {
     current = Math.max(0, Math.min(N - 1, i));
-    sections.forEach((s, k) => s.classList.toggle("visible", k === current));
+    sections.forEach((s, k) => { s.classList.toggle("visible", k === current); });
     railSteps.forEach((b, k) => {
       b.classList.toggle("active", k === current);
       b.classList.toggle("done", k < current);
@@ -770,10 +770,10 @@
       auditComplete();
       return;
     }
-    LINES.forEach((line, i) => window.setTimeout(() => {
+    LINES.forEach((line, i) => { window.setTimeout(() => {
       renderLine(line);
       if (i === LINES.length - 1) auditComplete();
-    }, 260 * (i + 1)));
+    }, 260 * (i + 1)); });
   }
   // mockup default: show the completed audit — the screenshot/review state. Run replays it live.
   LINES.forEach(renderLine);

@@ -53,7 +53,7 @@ export function writeReport(
 
   push("## 2 · Priority queue (primitives first, screens by size)");
   push();
-  plan.priorityQueue.forEach((p, i) => push(`${i + 1}. \`${p}\``));
+  plan.priorityQueue.forEach((p, i) => { push(`${i + 1}. \`${p}\``); });
   push();
 
   push("## 3 · Verification (the fidelity gate)");

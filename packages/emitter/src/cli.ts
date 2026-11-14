@@ -37,7 +37,7 @@ try {
   process.exit(2);
 }
 
-let doc;
+let doc: ReturnType<typeof buildDocument>;
 try {
   doc = buildDocument(raw);
 } catch (err) {

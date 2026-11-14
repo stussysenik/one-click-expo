@@ -59,6 +59,7 @@ export default function DomDemo() {
           pixel-identical while the native rewrite proceeds.
         </p>
         <button
+          type="button"
           style={{
             background: "#6C4CF1",
             color: "#FFFFFF",

@@ -8,7 +8,8 @@
  * - Checkout handoff is the /checkout stub, not an external Shopify URL.
  * - Nothing persists across app restarts (offline demo; upstream persisted via cart cookie).
  */
-import React, { createContext, useContext, useMemo, useReducer } from "react";
+import type React from "react";
+import { createContext, useContext, useMemo, useReducer } from "react";
 import type { CatalogProduct } from "../lib/catalog";
 
 export type CartLine = {

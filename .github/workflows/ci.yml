@@ -12,26 +12,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
-      - name: Install (npm workspaces, hoisted)
-        run: npm ci --no-audit --no-fund
+      - name: Install (pnpm workspace)
+        run: pnpm install --frozen-lockfile
 
       - name: Build (tokens → pipeline → web apps)
-        run: npm run build
+        run: pnpm build
 
       - name: Unit tests (tokens + pipeline)
-        run: npm test
+        run: pnpm test
 
       - name: Typecheck (all workspaces, incl. Expo app)
-        run: npm run typecheck
+        run: pnpm typecheck
+
+      - name: Lint (biome)
+        run: pnpm lint
 
       - name: Pipeline gate — fixture must surface the known escalations
         run: |
-          npm run ocex -- run --project apps/fixture-web; code=$?
+          pnpm ocex run --project apps/fixture-web; code=$?
           echo "ocex exit=$code (expected 1 — unresolvable by deterministic transform)"
           test "$code" -eq 1
           grep -q "E_WEB_API" apps/fixture-web/.ocex/audit-report.md
@@ -51,13 +56,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install
-        run: npm ci --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       - name: EAS Build (preview profile, iOS + Android)
         working-directory: apps/mobile

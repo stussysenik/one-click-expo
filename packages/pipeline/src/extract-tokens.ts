@@ -22,7 +22,8 @@ export function extractTokens(projectRoot: string): ExtractedTokens {
     const text = readFileSync(cssPath, "utf8");
     let m: RegExpExecArray | null;
     let touched = false;
-    while ((m = CSS_VAR_RE.exec(text)) !== null) {
+    m = CSS_VAR_RE.exec(text);
+    while (m !== null) {
       const [, name, raw] = m;
       if (!name || raw === undefined) continue;
       const value = raw.trim();
@@ -36,6 +37,7 @@ export function extractTokens(projectRoot: string): ExtractedTokens {
           touched = true;
         }
       }
+      m = CSS_VAR_RE.exec(text);
     }
     if (touched) sources.push(relative(projectRoot, cssPath).split("\\").join("/"));
   }
@@ -47,8 +49,10 @@ export function extractTokens(projectRoot: string): ExtractedTokens {
     const text = readFileSync(confPath, "utf8");
     let m: RegExpExecArray | null;
     let i = 0;
-    while ((m = HEX_RE.exec(text)) !== null) {
+    m = HEX_RE.exec(text);
+    while (m !== null) {
       colors[`config-${i++}`] = m[0].toLowerCase();
+      m = HEX_RE.exec(text);
     }
     sources.push(confName);
   }

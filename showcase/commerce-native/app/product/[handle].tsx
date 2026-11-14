@@ -36,7 +36,7 @@ export default function ProductPage() {
         <Stack.Screen options={{ title: "Not found" }} />
         <Text style={styles.missingTitle}>Product not found</Text>
         <Text style={styles.missingBody}>No product matches “{handle ?? ""}”.</Text>
-        <Link href="/" style={styles.missingLink}>Back to shop</Link>
+        <Link href="/"><Text style={styles.missingLink}>Back to shop</Text></Link>
       </View>
     );
   }
@@ -91,8 +91,8 @@ export default function ProductPage() {
             />
             {images.length > 1 ? (
               <View style={styles.dots}>
-                {images.map((_, i) => (
-                  <View key={i} style={[styles.dot, i === imageIndex && styles.dotActive]} />
+                {images.map((img, i) => (
+                  <View key={img.url} style={[styles.dot, i === imageIndex && styles.dotActive]} />
                 ))}
               </View>
             ) : null}

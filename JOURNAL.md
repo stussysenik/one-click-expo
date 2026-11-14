@@ -28,3 +28,6 @@ Owner: "create the docs/mocks" — option 1: README codifies mock-first layout (
 
 ## 2026-11-14 — feat merged to main (owner: "Merge it")
 Fast-forward: main 6f1ec97 → 79609ce8 (all 38+ commits — showcase, strategy docs, tooling pass, remote setup, docs/mocks). No merge commit — linear history kept. pnpm CI runs on this push; main now carries the gate (pnpm/turbo/biome), not the old npm workflow. The feat branch remains on the remote for reference; deletion is a separate decision.
+
+## 2026-11-14 — CI gate: bash -e trap (found via the old main-CI failure, 43602158304)
+GitHub Actions runs steps with `bash -e`; `ocex run` exits 1 by design, so the -e shell dies before `code=$?` — the gate step never actually asserted. Same trap in the just-pushed pnpm workflow; fixed with `set +e … set -e` around the ocex invocation. Root cause of the legacy main CI red run. The iron law holds: the fixture gate must exit 1, and now CI proves it instead of dying on it.

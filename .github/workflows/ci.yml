@@ -36,7 +36,10 @@ jobs:
 
       - name: Pipeline gate — fixture must surface the known escalations
         run: |
-          pnpm ocex run --project apps/fixture-web; code=$?
+          set +e
+          pnpm ocex run --project apps/fixture-web
+          code=$?
+          set -e
           echo "ocex exit=$code (expected 1 — unresolvable by deterministic transform)"
           test "$code" -eq 1
           grep -q "E_WEB_API" apps/fixture-web/.ocex/audit-report.md

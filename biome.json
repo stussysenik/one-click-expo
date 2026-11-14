@@ -8,7 +8,8 @@
   "files": {
     "includes": [
       "**",
-      "!!showcase/commerce-web"
+      "!!showcase/commerce-web",
+      "!!docs/mocks"
     ]
   },
   "formatter": {

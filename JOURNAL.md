@@ -22,3 +22,6 @@ Owner-approved quoted diff: npm→pnpm in the Commands block, pnpm-separator not
 
 ## 2026-11-14 — GitHub remote created (M0.1 unblocked)
 Owner said push. Created private `stussysenik/one-click-expo`; pushed main (6f1ec97, as-is, no merge) and feat/showcase-vercel-commerce (all commits). main's existing npm-based ci.yml runs on push to main; pnpm+turbo+biome CI becomes live after the feat branch merges — merge itself is a separate owner decision. Failure of the legacy main CI is signal, not sabotage; the feat branch is the verified state.
+
+## 2026-11-14 — docs/mocks convention (decision 9 of the tooling pass)
+Owner: "create the docs/mocks" — option 1: README codifies mock-first layout (dated slug, self-contained, owner visual gate before production code, fiction labeling, never a fake `verified`); biome.json gains `!!docs/mocks`; pre-convention mockups remain in `docs/product/` (relocation is a separate decision — references are spread across ledger/journal/decisions). Why: same doctrine the owner runs in sentence-selection-expo — one decision per artifact, review happens on pixels.

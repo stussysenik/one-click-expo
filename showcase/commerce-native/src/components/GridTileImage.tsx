@@ -1,7 +1,7 @@
 import React from "react";
 import { Image } from "expo-image";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Link } from "expo-router";
+import { useRouter } from "expo-router";
 import { tokens } from "../theme/tokens.native";
 import { Price } from "./Price";
 import type { CatalogProduct } from "../lib/catalog";
@@ -18,13 +18,14 @@ export function GridTileImage({
   product: CatalogProduct;
   labelPosition?: "bottom" | "center";
 }) {
+  const router = useRouter();
   return (
-    <Link href={`/product/${product.handle}`} asChild>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={product.title}
-        style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-      >
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={product.title}
+      onPress={() => router.push(`/product/${product.handle}`)}
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+    >
         <Image
           source={{ uri: product.featuredImage.url }}
           accessibilityLabel={product.featuredImage.altText ?? product.title}
@@ -44,8 +45,7 @@ export function GridTileImage({
             />
           </View>
         </View>
-      </Pressable>
-    </Link>
+    </Pressable>
   );
 }
 

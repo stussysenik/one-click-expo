@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OneClick Expo — the vision lock (2026-11-14)</title>
+<meta name="description" content="The whole product, four screens, nothing invented. Light. Fiction is labeled. The pipeline underneath is real." />
+<!-- Vision lock mock, docs/mocks convention. Fiction: acme-commerce is a sample client; every number comes from the repo's fixture runs. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'><path fill='%236C4CF1' d='M21.5758 9.75769L16 0L0 28H11.6255L21.5758 9.75769Z'/><path fill='%236C4CF1' d='M26.2381 17.9167L20.7382 28H32L26.2381 17.9167Z'/></svg>" />
+<style>
+/* ————— OneClick Expo · vision lock —————
+   Type: Iowan Old Style (display + receipt voice) · Avenir Next (UI) · ui-monospace (data).
+   Tokens inlined from packages/design-tokens/dist/tokens.css (--oce-*). One accent: brand violet. */
+:root {
+  /* real tokens, inlined */
+  --oce-brand: #6C4CF1; --oce-brand-600: #5A3DE0; --oce-brand-700: #4A31C7;
+  --oce-ink: #0F0D1A; --oce-ink-600: #3F3B52; --oce-ink-400: #8A8699;
+  --oce-surface: #FFFFFF; --oce-surface-alt: #F6F5FA;
+  --oce-ok: #0E9F6E; --oce-warn: #C2410C; --oce-danger: #DC2626;
+  /* board layer */
+  --bg: #EFECE6; --panel: #FFFFFF; --frame: #FBFAF6;
+  --line: rgba(15,13,26,.10); --line-strong: rgba(15,13,26,.18);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --r: 14px;
+  --shadow: 0 1px 2px rgba(15,13,26,.05), 0 16px 40px rgba(15,13,26,.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--oce-ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--oce-brand); color: #fff; }
+:focus-visible { outline: 2px solid var(--oce-brand); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+
+/* ===== dot-grid board backdrop ===== */
+.board { max-width: 1160px; margin: 0 auto; padding: 0 28px 96px;
+  background-image: radial-gradient(rgba(15,13,26,.13) 1px, transparent 1.2px);
+  background-size: 22px 22px; background-position: 0 8px; }
+
+/* ===== board header ===== */
+.board-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 4px 10px; border-bottom: 1px solid var(--line-strong); }
+.wordmark { display: flex; align-items: center; gap: 12px; }
+.wordmark svg { width: 30px; height: auto; }
+.wordmark .name { font: 600 17px/1.15 var(--sans); letter-spacing: .01em; }
+.wordmark .name small { display: block; font: 400 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--oce-ink-400); margin-top: 4px; }
+.board-head .meta { text-align: right; }
+.board-head .verdict { font: italic 600 15px var(--serif); }
+.board-head .mono-line { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--oce-ink-400); margin-bottom: 5px; }
+.index { display: flex; gap: 8px; padding: 12px 4px 0; position: sticky; top: 0; background: linear-gradient(var(--bg) 82%, transparent); z-index: 5; }
+.index a { font: 11px var(--mono); letter-spacing: .06em; text-decoration: none; color: var(--oce-ink-600); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; background: rgba(255,255,255,.7); transition: all .18s var(--ease); }
+.index a:hover { border-color: var(--oce-brand); color: var(--oce-brand-700); transform: translateY(-1px); }
+
+/* ===== screen captions ===== */
+.caption { display: flex; align-items: baseline; gap: 16px; margin: 54px 4px 12px; }
+.caption .no { font: 11px var(--mono); letter-spacing: .22em; color: var(--oce-brand-700); }
+.caption h2 { font: 600 21px/1.2 var(--serif); letter-spacing: -.01em; }
+.caption p { font: 12px var(--sans); color: var(--oce-ink-600); margin-left: auto; max-width: 44ch; text-align: right; }
+
+/* ===== window frames ===== */
+.window { background: var(--frame); border: 1px solid var(--line-strong); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.chrome { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #ECEAE4; border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(15,13,26,.16); } .dots i:first-child { background: #E8A0A0; } .dots i:nth-child(2) { background: #EBC878; } .dots i:last-child { background: #9CD3B2; }
+.url { flex: 1; text-align: center; font: 11px var(--mono); color: var(--oce-ink-600); background: #FBFAF6; border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; max-width: 460px; margin: 0 auto; }
+
+/* ===== buttons ===== */
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; font-weight: 600; font-size: 13px; padding: 11px 18px; transition: all .18s var(--ease); white-space: nowrap; }
+.btn-solid { background: var(--oce-brand); color: #fff; box-shadow: 0 6px 18px rgba(108,76,241,.35); }
+.btn-solid:hover { background: var(--oce-brand-600); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--line-strong); color: var(--oce-ink-600); background: rgba(255,255,255,.6); }
+.btn-ghost:hover { border-color: var(--oce-brand); color: var(--oce-brand-700); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none !important; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; border: 1px solid var(--line-strong); color: var(--oce-ink-600); }
+.chip.ok { color: var(--oce-ok); border-color: rgba(14,159,110,.4); background: rgba(14,159,110,.08); }
+.chip.warn { color: var(--oce-warn); border-color: rgba(194,65,12,.4); background: rgba(194,65,12,.08); }
+.chip.bad { color: var(--oce-danger); border-color: rgba(220,38,38,.4); background: rgba(220,38,38,.08); }
+
+/* ============ SCREEN 01 · THE OFFER ============ */
+.land { background: var(--surface, #fff); background: var(--oce-surface); }
+.land-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 44px; border-bottom: 1px solid var(--line); }
+.land-nav .links { display: flex; gap: 26px; font-size: 13px; color: var(--oce-ink-600); }
+.land-nav .links a { color: inherit; text-decoration: none; } .land-nav .links a:hover { color: var(--oce-brand-700); }
+.land-nav .cta { display: flex; gap: 10px; align-items: center; }
+.land-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; padding: 64px 44px 44px; align-items: center; }
+.eyebrow { font: 10.5px var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--oce-brand-700); margin-bottom: 18px; }
+.land h1 { font: 600 54px/1.04 var(--serif); letter-spacing: -.022em; }
+.land h1 em { font-style: italic; color: var(--oce-brand-700); }
+.land .sub { margin: 20px 0 28px; font-size: 17px; color: var(--oce-ink-600); max-width: 52ch; }
+.land .sub b { color: var(--oce-ink); }
+.hero-ctas { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.hero-note { font: 11px var(--mono); color: var(--oce-ink-400); margin-top: 14px; }
+.receipt-tilt { justify-self: center; background: #FBFAF6; border: 1px solid var(--line-strong); border-radius: 4px; box-shadow: 0 24px 48px rgba(15,13,26,.18); transform: rotate(2.2deg); width: 250px; padding: 16px 16px 18px; font-family: var(--mono); font-size: 10.5px; color: #1C1A14; }
+.receipt-tilt h3 { font-size: 12px; letter-spacing: .16em; text-align: center; }
+.receipt-tilt .tag { text-align: center; font-size: 8px; color: rgba(28,26,20,.55); margin: 3px 0 10px; letter-spacing: .1em; }
+.receipt-tilt .stamp { border: 1.6px solid #1C1A14; text-align: center; border-radius: 3px; font-weight: 800; letter-spacing: .12em; font-size: 8.5px; padding: 4px 2px; transform: rotate(-1.5deg); margin: 10px 0 8px; }
+.receipt-tilt .rrow { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-top: 1px dashed rgba(28,26,20,.28); }
+.receipt-tilt .rrow:first-of-type { border-top: 0; }
+.band42 { margin: 0 44px; border: 1px solid rgba(194,65,12,.35); background: rgba(194,65,12,.06); border-radius: var(--r); padding: 14px 18px; display: flex; gap: 14px; align-items: baseline; font-size: 13px; color: #7A2E0E; }
+.band42 b { color: var(--oce-warn); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 38px 44px; }
+.step { border-left: 1px solid var(--line-strong); padding: 4px 26px 4px 22px; }
+.step:first-child { border-left: 0; padding-left: 4px; }
+.step .n { font: 11px var(--mono); color: var(--oce-brand-700); letter-spacing: .2em; }
+.step h4 { font: 600 19px var(--serif); margin: 6px 0 6px; }
+.step p { font-size: 12.5px; color: var(--oce-ink-600); }
+.step .price { display: inline-block; margin-top: 8px; font: 12px var(--mono); color: var(--oce-ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 8px; background: var(--oce-surface-alt); }
+.trust { display: flex; justify-content: space-between; gap: 24px; padding: 16px 44px 26px; border-top: 1px solid var(--line); margin-top: 4px; font-size: 12px; color: var(--oce-ink-600); }
+.trust b { color: var(--oce-ink); }
+.fiction { padding: 10px 44px 18px; font: 10.5px var(--mono); color: var(--oce-ink-400); letter-spacing: .04em; border-top: 1px dashed var(--line-strong); }
+
+/* ============ SCREEN 02 · THE WORKSPACE ============ */
+.app { display: grid; grid-template-columns: 216px 1fr; min-height: 560px; background: var(--oce-surface); }
+.rail { background: var(--oce-surface-alt); border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+.rail .mini { display: flex; align-items: center; gap: 8px; padding: 2px 6px 16px; font-weight: 700; font-size: 12.5px; }
+.rail .mini svg { width: 18px; }
+.ritem { display: flex; align-items: center; gap: 10px; border-radius: 8px; padding: 9px 10px; font-size: 13px; color: var(--oce-ink-600); text-decoration: none; transition: background .15s var(--ease); }
+.ritem svg { stroke: var(--oce-ink-400); flex: 0 0 15px; }
+.ritem:hover { background: #ECE9F5; color: var(--oce-ink); }
+.ritem[aria-current="true"] { background: rgba(108,76,241,.10); color: var(--oce-brand-700); font-weight: 600; }
+.ritem[aria-current="true"] svg { stroke: var(--oce-brand-700); }
+.ritem .count { margin-left: auto; font: 11px var(--mono); background: var(--oce-ink); color: #fff; border-radius: 6px; padding: 1px 7px; }
+.rail .spacer { flex: 1; } .rail .foot { font: 9.5px var(--mono); color: var(--oce-ink-400); letter-spacing: .06em; line-height: 1.7; border-top: 1px solid var(--line); padding-top: 12px; }
+.work { padding: 18px 22px 26px; }
+.work-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.crumbs { font: 11px var(--mono); color: var(--oce-ink-400); letter-spacing: .08em; text-transform: uppercase; }
+.crumbs b { color: var(--oce-ink); }
+.eas { display: flex; gap: 8px; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--oce-surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; }
+.stat .k { font: 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--oce-ink-400); }
+.stat .v { font: 700 26px/1.1 var(--serif); margin: 8px 0 2px; letter-spacing: -.01em; }
+.stat .v small { font-size: 11px; font-family: var(--mono); color: var(--oce-ink-400); font-weight: 400; }
+.stat .note { font-size: 11px; color: var(--oce-ink-600); }
+.stat.fail { border-color: rgba(220,38,38,.35); background: rgba(220,38,38,.05); } .stat.fail .v { color: var(--oce-danger); }
+.job { border: 1px solid var(--line-strong); border-radius: var(--r); padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; box-shadow: 0 2px 8px rgba(15,13,26,.04); }
+.job .row1 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.job .name { font: 600 17px var(--serif); }
+.job .meta { font: 11px var(--mono); color: var(--oce-ink-400); margin-top: 2px; }
+.routes { display: flex; gap: 8px; flex-wrap: wrap; }
+.route { display: inline-flex; align-items: center; gap: 7px; font: 11px var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; background: var(--oce-surface-alt); }
+.dot { width: 7px; height: 7px; border-radius: 50%; } .dot.ok { background: var(--oce-ok); } .dot.warn { background: var(--oce-warn); }
+.retainer { border: 1.5px dashed var(--line-strong); border-radius: var(--r); padding: 14px 18px; margin-top: 14px; font-size: 12.5px; color: var(--oce-ink-600); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.retainer b { color: var(--oce-ink); }
+
+/* ============ SCREEN 03 · THE GATE ============ */
+.gate-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 22px 24px; border-bottom: 1px solid var(--line); background: var(--oce-surface); }
+.gate-head h3 { font: 600 22px var(--serif); letter-spacing: -.01em; }
+.gate-head p { font-size: 12px; color: var(--oce-ink-600); max-width: 62ch; margin-top: 6px; }
+.gate-grid { display: grid; grid-template-columns: 1fr 340px; background: var(--oce-surface); }
+.ledger { padding: 16px 24px; border-right: 1px solid var(--line); }
+.diag { font: 10px var(--mono); letter-spacing: .1em; color: var(--oce-warn); text-transform: uppercase; margin: 10px 0 12px; padding: 7px 10px; background: rgba(194,65,12,.07); border-radius: 8px; display: inline-block; }
+table.files { width: 100%; border-collapse: collapse; font-size: 12px; }
+.files th { text-align: left; font: 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--oce-ink-400); padding: 6px 8px; border-bottom: 1px solid var(--line-strong); }
+.files td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.files td:first-child { font-family: var(--mono); font-size: 11.5px; }
+.verdict { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.verdict.v { color: var(--oce-ok); } .verdict.e { color: var(--oce-warn); }
+.gate-right { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; align-items: center; background: var(--oce-surface); }
+.ring-wrap { position: relative; width: 132px; height: 132px; margin: 4px auto 0; }
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-bg { stroke: #ECEAE4; } .ring-fg { stroke: var(--oce-brand); transition: stroke-dashoffset .8s var(--ease), stroke .8s var(--ease); }
+.ring-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-num .n { font: 700 34px var(--serif); letter-spacing: -.02em; }
+.ring-num .of { font: 9px var(--mono); letter-spacing: .2em; color: var(--oce-ink-400); text-transform: uppercase; margin-top: 2px; }
+.decisions { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.decision { border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: #fff; transition: all .25s var(--ease); }
+.decision header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.decision code { color: var(--oce-warn); font-size: 10.5px; font-weight: 700; }
+.decision .where { font-size: 11px; color: var(--oce-ink-600); margin: 4px 0 8px; }
+.decision .why { font-size: 11px; color: var(--oce-ink-400); margin-bottom: 8px; line-height: 1.45; }
+.decision button { font-size: 11.5px; font-weight: 600; border: 1px solid var(--oce-brand); color: var(--oce-brand-700); border-radius: 7px; padding: 6px 10px; width: 100%; transition: all .18s var(--ease); }
+.decision button:hover { background: var(--oce-brand); color: #fff; }
+.decision.signed { border-color: rgba(14,159,110,.45); background: rgba(14,159,110,.06); }
+.decision.signed code { color: var(--oce-ok); }
+.decision.signed button { border-color: rgba(14,159,110,.5); color: var(--oce-ok); background: transparent; cursor: default; }
+.gate-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 12px 24px; background: var(--oce-surface); }
+.gate-foot .honest { font-size: 11px; color: var(--oce-ink-400); font-style: italic; }
+#openReceipt { opacity: .35; pointer-events: none; transition: opacity .4s var(--ease); }
+#openReceipt.armed { opacity: 1; pointer-events: auto; }
+.reset { font: 10px var(--mono); color: var(--oce-ink-400); text-decoration: underline; text-underline-offset: 3px; }
+.reset:hover { color: var(--oce-ink); }
+
+/* ============ SCREEN 04 · THE RECEIPT ============ */
+.receipt-stage { background: #E3E1D8; padding: 44px 24px 52px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.audit-receipt { width: 380px; background: #FBFAF6; color: #1C1A14; padding: 24px 22px 26px; box-shadow: 0 24px 60px rgba(28,26,20,.3); font-family: var(--mono); font-size: 10px; line-height: 1.55; position: relative; }
+.audit-receipt h1 { font-size: 17px; letter-spacing: .2em; text-align: center; font-weight: 800; }
+.audit-receipt .tag { text-align: center; font-size: 8px; letter-spacing: .14em; color: rgba(28,26,20,.6); text-transform: uppercase; margin: 3px 0 12px; }
+.audit-receipt hr { border: 0; border-top: 1.4px solid #1C1A14; margin: 10px 0; }
+.audit-receipt hr.dashed { border-top: 1px dashed rgba(28,26,20,.4); }
+.audit-receipt .meta { display: flex; justify-content: space-between; font-size: 9px; color: rgba(28,26,20,.65); }
+.audit-receipt table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.audit-receipt td { padding: 2px 0; vertical-align: top; }
+.audit-receipt td:first-child { font-weight: 700; white-space: nowrap; padding-right: 10px; }
+.big-line { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 4px; }
+.big-line .l { font-weight: 800; font-size: 13px; letter-spacing: .06em; }
+.big-line .r { font-weight: 800; font-size: 16px; }
+.sign { margin: 12px 0 10px; }
+.sign .line { border-top: 1px solid #1C1A14; width: 62%; padding-top: 3px; font-size: 8px; color: rgba(28,26,20,.6); margin-top: 26px; letter-spacing: .1em; }
+.evidence { font-size: 8.5px; color: rgba(28,26,20,.8); }
+.evidence li { list-style: none; padding-left: 14px; position: relative; margin: 2px 0; }
+.evidence li::before { content: "✓"; position: absolute; left: 0; color: var(--oce-ok); font-weight: 700; }
+.stamp-final { border: 2px solid #1C1A14; border-radius: 4px; text-align: center; font-weight: 800; letter-spacing: .14em; font-size: 9px; padding: 6px 4px; transform: rotate(-1.6deg); margin: 12px 0; }
+.barcode { display: flex; gap: 2px; height: 34px; align-items: stretch; margin: 10px 22px 2px; }
+.barcode i { background: #1C1A14; }
+.bar-label { text-align: center; font-size: 7px; letter-spacing: .35em; color: rgba(28,26,20,.55); }
+.foot-note { font-size: 7.5px; text-align: center; color: rgba(28,26,20,.55); margin-top: 10px; }
+.print-row { display: flex; gap: 12px; }
+
+/* ===== footer ===== */
+.board-foot { margin-top: 64px; border-top: 1px solid var(--line-strong); padding: 18px 4px; display: flex; justify-content: space-between; gap: 20px; font: 10.5px var(--mono); color: var(--oce-ink-400); letter-spacing: .04em; }
+
+@media (max-width: 900px) {
+  .land-hero { grid-template-columns: 1fr; } .receipt-tilt { transform: rotate(0); }
+  .app { grid-template-columns: 1fr; } .rail { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); } .rail .foot, .rail .spacer { display: none; }
+  .gate-grid { grid-template-columns: 1fr; } .ledger { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stats { grid-template-columns: repeat(2, 1fr); } .caption { flex-direction: column; gap: 4px; } .caption p { margin-left: 0; text-align: left; }
+}
+@media print {
+  body { background: #fff; }
+  .board-head, .index, .caption, .window:not(#receiptWindow), .board-foot, .print-row { display: none !important; }
+  .window#receiptWindow { box-shadow: none; border: 0; }
+  .receipt-stage { background: #fff; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="board-head board" style="max-width:1160px">
+  <div class="wordmark">
+    <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#6C4CF1" d="M32.4 14.6L24 0 0 42h17.4L32.4 14.6Z"/><path fill="#6C4CF1" d="M39.4 26.9L31.1 42H48L39.4 26.9Z"/></svg>
+    <div class="name">OneClick Expo<small>Vision lock · 2026-11-14</small></div>
+  </div>
+  <div class="meta">
+    <div class="mono-line">4 screens · light · fiction labeled</div>
+    <div class="verdict">One product. Four screens. Nothing else exists yet.</div>
+  </div>
+</header>
+<nav class="index board" aria-label="Screens">
+  <a href="#offer">01 · The offer</a>
+  <a href="#workspace">02 · The workspace</a>
+  <a href="#gate">03 · The gate</a>
+  <a href="#receipt">04 · The receipt</a>
+</nav>
+
+<!-- ════════════ SCREEN 01 — THE OFFER ════════════ -->
+<section class="board" id="offer" aria-label="Screen 1: the offer">
+  <div class="caption"><span class="no">SCREEN 01</span><h2>The offer — what a stranger gets in five minutes</h2><p>What it is, who it's for, what it costs. The whole sales motion in one page.</p></div>
+  <div class="window">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">oneclickexpo.com</div><span style="width:46px"></span></div>
+    <div class="land">
+      <nav class="land-nav" aria-label="Site">
+        <div class="wordmark" style="gap:8px"><svg viewBox="0 0 48 42" width="22" aria-hidden="true"><path fill="#6C4CF1" d="M32.4 14.6L24 0 0 42h17.4L32.4 14.6Z"/><path fill="#6C4CF1" d="M39.4 26.9L31.1 42H48L39.4 26.9Z"/></svg><b style="font-size:14px">OneClick Expo</b></div>
+        <div class="links"><a href="#gate">How it works</a><a href="#pricing-strip">Pricing</a><a href="#receipt">Sample receipt</a></div>
+        <div class="cta"><a class="btn btn-ghost" href="#workspace" style="text-decoration:none;padding:9px 14px">Sign in</a><a class="btn btn-solid" href="#pricing-strip" style="text-decoration:none">Audit — $500</a></div>
+      </nav>
+
+      <div class="land-hero">
+        <div>
+          <p class="eyebrow">The native-app layer for B2B web software</p>
+          <h1>Not a wrapper.<br>Not a rewrite.<br><em>A migration with a receipt.</em></h1>
+          <p class="sub">Paste your web app's URL. We audit it for <b>$500 — credited toward the migration</b>. Your tokens, your code, native navigation, owned source. What we can't prove, we tell you <b>before</b> you pay.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-solid" href="#receipt" style="text-decoration:none">Start the $500 audit →</a>
+            <a class="btn btn-ghost" href="#receipt" style="text-decoration:none">See a sample receipt</a>
+          </div>
+          <p class="hero-note">credited against the migration · report is yours to keep either way</p>
+        </div>
+        <aside class="receipt-tilt" aria-label="Sample audit receipt, fiction">
+          <h3>ONECLICK EXPO</h3>
+          <div class="tag">audit receipt №0003 · acme-commerce</div>
+          <div class="rrow"><span>migratability</span><span><b>94 → 100</b></span></div>
+          <div class="rrow"><span>gate after sign-off</span><span><b>GREEN</b></span></div>
+          <div class="rrow"><span>E-diagnostics</span><span>18 · all decided</span></div>
+          <div class="rrow"><span>artifacts verified</span><span>46 / 46</span></div>
+          <div class="stamp">GATE GREEN OR IT DOESN'T SHIP</div>
+          <div style="text-align:center;font-size:8px;color:rgba(28,26,20,.55)">fiction · acme-commerce is a sample client</div>
+        </aside>
+      </div>
+
+      <div class="band42"><b>Apple 4.2</b><span>Repackaged websites get rejected. Our pre-flight compiles the evidence reviewers ask for — native nav, haptics, safe-area, touch targets — and it ships in the report, not as a promise.</span></div>
+
+      <div class="steps" id="pricing-strip">
+        <div class="step"><div class="n">01 — AUDIT</div><h4>The audit</h4><p>URL in. Route map, token extraction, feasibility report, hardest-screen proof. The report is the demo — and it's credited.</p><span class="price">$500–$1,500 · credited</span></div>
+        <div class="step"><div class="n">02 — MIGRATE</div><h4>The migration</h4><p>Web → Expo through the gate: typecheck, tokens, AST transform, escalation, EAS build. Same design system, native feel.</p><span class="price">$5,000–$15,000</span></div>
+        <div class="step"><div class="n">03 — RETAIN</div><h4>The retainer</h4><p>OTA parity, OS bumps, the monthly drift report. The boring annuity that keeps the app native.</p><span class="price">$1,200–$3,000 / mo</span></div>
+      </div>
+
+      <div class="trust"><span><b>68 tokens</b> · one source of truth</span><span><b>Every artifact</b> passes the gate</span><span><b>Escalations</b> are decisions, not debris</span></div>
+      <div class="fiction">fiction — acme-commerce is a sample client. the pipeline, codes and receipt format are real (fixture run 2026-11-13/14).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SCREEN 02 — THE WORKSPACE ════════════ -->
+<section class="board" id="workspace" aria-label="Screen 2: the workspace">
+  <div class="caption"><span class="no">SCREEN 02</span><h2>The workspace — what you see after you sign in</h2><p>Every number below is pipeline output. Nothing is typed by hand.</p></div>
+  <div class="window">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">app.oneclickexpo.com/app</div><span style="width:46px"></span></div>
+    <div class="app">
+      <aside class="rail" aria-label="Product navigation">
+        <div class="mini"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#6C4CF1" d="M32.4 14.6L24 0 0 42h17.4L32.4 14.6Z"/></svg>OneClick Expo</div>
+        <a class="ritem" aria-current="true" href="#workspace"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg>Overview</a>
+        <a class="ritem" href="#gate"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>Jobs<span class="count">1</span></a>
+        <a class="ritem" href="#gate"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z" stroke-linejoin="round"/></svg>Tokens</a>
+        <a class="ritem" href="#receipt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5" stroke-linejoin="round"/></svg>Report</a>
+        <a class="ritem" href="#receipt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.2c.6-.8 4.4-.9 4.4 1.2 0 2.3-4.3 1.4-4.3 3.6 0 2 4.2 1.8 4.9.6" stroke-linecap="round"/></svg>Billing</a>
+        <div class="spacer"></div>
+        <div class="foot">WORKSPACE · ACME-COMMERCE<br>auth: clerk (fiction)<br>sign-in is email-only this phase</div>
+      </aside>
+      <div class="work">
+        <div class="work-top">
+          <div class="crumbs">Workspace / <b>acme-commerce</b></div>
+          <div class="eas"><span class="chip ok">EAS · connected</span><a class="btn btn-solid" href="#gate" style="text-decoration:none">New audit</a></div>
+        </div>
+        <div class="stats">
+          <div class="stat fail"><div class="k">Migratability</div><div class="v">94<small> / 100</small></div><div class="note">gate: FAIL — by design. four decisions owe you.</div></div>
+          <div class="stat"><div class="k">Escalations owed</div><div class="v">4</div><div class="note">navigation ×2 · off-grid px · storage seam</div></div>
+          <div class="stat"><div class="k">Artifacts</div><div class="v">46<small> verified</small></div><div class="note">12 flagged → 4 human · 8 clean after review</div></div>
+          <div class="stat"><div class="k">Routes mapped</div><div class="v">4</div><div class="note">/ · /pricing · /settings · /dom-demo</div></div>
+        </div>
+        <div class="job">
+          <div>
+            <div class="row1"><span class="chip warn">Human · 4</span><div><div class="name">audit №0003 — acme-commerce</div><div class="meta">fork: vercel/commerce (MIT, pinned) · 64 artifacts · analyzed 2026-11-14 · ledger: pending your sign-off</div></div></div>
+            <div class="routes"><span class="route"><i class="dot ok"></i>/ home</span><span class="route"><i class="dot warn"></i>/pricing</span><span class="route"><i class="dot ok"></i>/settings</span><span class="route"><i class="dot ok"></i>/dom-demo</span></div>
+          </div>
+          <a class="btn btn-ghost" href="#gate" style="text-decoration:none">Review escalations →</a>
+        </div>
+        <div class="retainer"><span><b>No retainer yet.</b> It attaches at handoff — $1.2–3k/mo, OTA parity + OS bumps. The $500 audit is credited when you sign the migration.</span><a class="btn btn-ghost" href="#pricing-strip" style="text-decoration:none">What happens next →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SCREEN 03 — THE GATE ════════════ -->
+<section class="board" id="gate" aria-label="Screen 3: the gate">
+  <div class="caption"><span class="no">SCREEN 03</span><h2>The gate — the product's beating heart</h2><p>The differentiator. The machine proves what it can; a human decides the rest. Try it: sign the four.</p></div>
+  <div class="window">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">app.oneclickexpo.com/app/jobs/0003/gate</div><span style="width:46px"></span></div>
+    <div class="gate-head">
+      <div>
+        <h3>Audit №0003 — acme-commerce</h3>
+        <p>The pipeline ran clean where it could. <b>Four findings can't be proven, so they don't ship quietly.</b> Each needs your decision; each flips the ring; when the last one is signed the receipt unlocks.</p>
+      </div>
+      <span class="chip bad" id="gatePill" role="status" aria-live="polite">Gate: FAIL · 18 E</span>
+    </div>
+    <div class="gate-grid">
+      <div class="ledger">
+        <div class="diag">18 severity-E diagnostics — 13× E_OFFGRID_PX · 5× E_WEB_API — never auto-rounded</div>
+        <table class="files">
+          <thead><tr><th>Artifact</th><th>Mode</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>apps/mobile/app/index.tsx</td><td>native</td><td><span class="verdict v">verified</span></td></tr>
+            <tr><td>apps/mobile/app/settings.tsx</td><td>native</td><td><span class="verdict v">verified</span></td></tr>
+            <tr><td>apps/mobile/app/dom-demo.tsx</td><td>dom</td><td><span class="verdict v">verified</span></td></tr>
+            <tr><td>App.tsx</td><td>native</td><td><span class="verdict e">escalated · DR-9</span></td></tr>
+            <tr><td>main.tsx</td><td>native</td><td><span class="verdict e">escalated · DR-9</span></td></tr>
+            <tr><td>Pricing.tsx:58</td><td>native</td><td><span class="verdict e">escalated · DR-3</span></td></tr>
+            <tr><td>services/storage.ts:12</td><td>native</td><td><span class="verdict e">escalated · DR-11</span></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;font-size:11px;color:var(--oce-ink-400)">Per-file state machine: <code>pending → analyzed → planned → transformed → verified | escalated</code>. Healer max attempts: 2. <code>ocex rearm</code> only after a root-cause fix.</p>
+      </div>
+      <aside class="gate-right" aria-label="Score and decisions">
+        <div class="ring-wrap" role="img" aria-label="Migratability score, starts at 94 of 100">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle class="ring-bg" cx="66" cy="66" r="56" stroke-width="10" fill="none"/>
+            <circle class="ring-fg" id="ringFg" cx="66" cy="66" r="56" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="21.11"/>
+          </svg>
+          <div class="ring-num"><div><div class="n" id="ringNum" aria-live="polite">94</div><div class="of">/ 100</div></div></div>
+        </div>
+        <div class="decisions" id="decisions">
+          <div class="decision" data-i="0"><header><code>E_WEBONLY_IMPORT</code><span class="where">App.tsx:1</span></header><p class="why">react-router-dom — navigation rewrite is written by a human, never guessed call shapes (DR-9).</p><button type="button">Decide · owner rewrites navigation</button></div>
+          <div class="decision" data-i="1"><header><code>E_WEBONLY_IMPORT</code><span class="where">main.tsx:4</span></header><p class="why">same refusal — same reason. the pipeline will not guess your router.</p><button type="button">Decide · same — owner rewrites</button></div>
+          <div class="decision" data-i="2"><header><code>E_OFFGRID_PX</code><span class="where">Pricing.tsx:58</span></header><p class="why">p-[13px] is not on the 4px grid. owner decision so far: 16px (DR-3).</p><button type="button">Decide · 16px</button></div>
+          <div class="decision" data-i="3"><header><code>E_WEB_API</code><span class="where">services/storage.ts:12</span></header><p class="why">localStorage compiles and crashes on device. the seam moves to expo-secure-store (DR-11).</p><button type="button">Decide · SecureStore</button></div>
+        </div>
+      </aside>
+    </div>
+    <div class="gate-foot">
+      <span class="honest">The number never moves unless a human decides.</span>
+      <span style="display:flex;gap:14px;align-items:center"><button type="button" class="reset" id="resetGate">reset</button><a id="openReceipt" class="btn btn-solid" href="#receipt" style="text-decoration:none">Open the receipt →</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SCREEN 04 — THE RECEIPT ════════════ -->
+<section class="board" id="receipt" aria-label="Screen 4: the receipt">
+  <div class="caption"><span class="no">SCREEN 04</span><h2>The receipt — what the client holds at handoff</h2><p>Every figure is pipeline output. Cmd/Ctrl-P for paper.</p></div>
+  <div class="window" id="receiptWindow">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">app.oneclickexpo.com/app/jobs/0003/receipt</div><span style="width:46px"></span></div>
+    <div class="receipt-stage">
+      <main class="audit-receipt" aria-label="Audit receipt, fiction">
+        <h1>ONECLICK EXPO</h1>
+        <div class="tag">audit receipt · the native-app layer for B2B web software</div>
+        <div class="meta"><span>RECEIPT №0003</span><span>2026-11-14</span></div>
+        <div class="meta"><span>CLIENT · ACME-COMMERCE <em>(fiction)</em></span><span>FORK · VERCEL/COMMERCE</span></div>
+        <hr />
+        <div class="big-line"><span class="l">MIGRATABILITY</span><span class="r">94 → 100<span style="font-size:9px"> / 100</span></span></div>
+        <div style="font-size:8px;color:rgba(28,26,20,.65)">gate before sign-off: FAIL (18 E-diagnostics) · after 4 owner decisions: PASS · 0 severity-E remaining</div>
+        <hr class="dashed" />
+        <table>
+          <tr><td>13×</td><td>E_OFFGRID_PX — p-[13px]-class values; the 4px grid was kept. never auto-rounded; every one decided.</td></tr>
+          <tr><td>5×</td><td>E_WEB_API — localStorage seam → expo-secure-store. verified by code scan, not prose.</td></tr>
+          <tr><td>2×</td><td>E_WEBONLY_IMPORT — react-router-dom rewritten by hand (DR-9). the pipeline does not guess routers.</td></tr>
+          <tr><td>46</td><td>artifacts verified clean — Home, Settings, dom-demo, primitives, tokens.</td></tr>
+        </table>
+        <hr class="dashed" />
+        <div style="font-weight:700;letter-spacing:.1em;font-size:8px;margin-bottom:4px">4.2 PRE-FLIGHT — EVIDENCE, NOT PROMISES</div>
+        <ul class="evidence">
+          <li>tokens only — no raw hex in native output; 68 vars, one source</li>
+          <li>touch targets ≥ 48dp on every Pressable</li>
+          <li>native navigation via Expo Router — no web history APIs</li>
+          <li>safe-area + reduced-motion respected in every screen</li>
+          <li>SecureStore — no browser storage in the native seam</li>
+        </ul>
+        <hr class="dashed" />
+        <div class="big-line"><span class="l">AUDIT — $500</span><span class="r" style="font-size:10px">credited</span></div>
+        <div style="font-size:8px;color:rgba(28,26,20,.65)">migration band held: $5,000–15,000 — held until this receipt is signed. retainer: $1,200–3,000/mo at handoff.</div>
+        <div class="sign"><div class="line">CLIENT SIGNATURE / DATE</div></div>
+        <div class="stamp-final">GATE GREEN — ALL FOUR DECISIONS SIGNED</div>
+        <div class="barcode" aria-hidden="true"><i style="width:2px"></i><i style="width:5px"></i><i style="width:1px"></i><i style="width:7px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:8px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:7px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:6px"></i><i style="width:2px"></i></div>
+        <div class="bar-label">AUDIT-0003-ACME</div>
+        <p class="foot-note">generated from .ocex/ledger.json · no figure typed by hand<br>fiction — acme-commerce is a sample client</p>
+      </main>
+      <div class="print-row"><button type="button" class="btn btn-solid" onclick="window.print()">Print the receipt</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="board-foot board">
+  <span>ONE PRODUCT · FOUR SCREENS · 2026-11-14</span>
+  <span>fiction everywhere — the pipeline is real (fixture runs 2026-11-13/14)</span>
+</footer>
+
+<script>
+/* The gate moment: four human decisions move the ring 94 → 100. */
+(function () {
+  var CIRC = 351.86, MIN = 94, GAIN = 6, total = 4, signed = 0;
+  var ring = document.getElementById('ringFg');
+  var num = document.getElementById('ringNum');
+  var pill = document.getElementById('gatePill');
+  var openReceipt = document.getElementById('openReceipt');
+  var decisions = Array.prototype.slice.call(document.querySelectorAll('#decisions .decision'));
+
+  function paint() {
+    var score = MIN + Math.round((signed / total) * GAIN);
+    ring.style.strokeDashoffset = String(CIRC * (1 - score / 100));
+    num.textContent = String(score);
+    var green = signed === total;
+    ring.style.stroke = green ? 'var(--oce-ok)' : 'var(--oce-brand)';
+    pill.textContent = green ? 'Gate: GREEN · 0 E remaining' : 'Gate: FAIL · 18 E · ' + (total - signed) + ' to decide';
+    pill.className = 'chip ' + (green ? 'ok' : 'bad');
+    openReceipt.classList.toggle('armed', green);
+  }
+
+  decisions.forEach(function (card) {
+    var btn = card.querySelector('button');
+    btn.addEventListener('click', function () {
+      if (card.classList.contains('signed')) return;
+      card.classList.add('signed');
+      btn.textContent = 'Decided — recorded in the ledger';
+      signed += 1;
+      paint();
+    });
+  });
+
+  document.getElementById('resetGate').addEventListener('click', function () {
+    signed = 0;
+    decisions.forEach(function (card) {
+      card.classList.remove('signed');
+      card.querySelector('button').textContent = card.dataset.i === '0' ? 'Decide · owner rewrites navigation'
+        : card.dataset.i === '1' ? 'Decide · same — owner rewrites'
+        : card.dataset.i === '2' ? 'Decide · 16px'
+        : 'Decide · SecureStore';
+    });
+    paint();
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
